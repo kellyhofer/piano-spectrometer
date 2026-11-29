@@ -2,7 +2,7 @@
   "name": "Piano Spectrometer",
   "short_name": "Spectrometer",
   "description": "Piano-scale spectrum analyzer, waterfall and singing tools",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
