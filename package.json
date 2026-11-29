@@ -1,0 +1,13 @@
+{
+  "name": "piano-spectrometer",
+  "productName": "Piano Spectrometer",
+  "version": "1.0.0",
+  "description": "Live piano-scale spectrum analyzer and spectrogram",
+  "main": "main.js",
+  "author": "Kelly",
+  "license": "MIT",
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.5.0"
+  }
+}
