@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Piano Spectrometer</title>
+<meta name="theme-color" content="#111119">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#07070b;--panel:#111119;--panel2:#15151e;--fg:#e9e7f2;--mut:#8b88a3;--acc:#ffcc33;--line:#262636;--btn:#1d1d29;--btnb:#34344a}
 *{box-sizing:border-box}
@@ -151,6 +154,37 @@ svg.wires g.del{pointer-events:all;cursor:pointer}
 .ports.h .port .pdot{margin:0 0 -8px 0}
 .pdot.in.top{position:absolute;left:50%;top:-8px;margin-left:-6.5px;z-index:2}
 .node.ch.off .nh small{display:none}
+.mob{display:none}
+body.mobile .mob{display:inline-flex;align-items:center;justify-content:center}
+body.mobile .brand,body.mobile #selPreset,body.mobile #top #tabs,body.mobile #info{display:none}
+body.mobile #top{gap:4px;padding:4px 5px}
+body.mobile #selRange{max-width:112px}
+body.mobile .chip .cl{display:none}
+body.mobile .chip .lvl{width:22px}
+body.mobile button,body.mobile select{min-height:34px;padding:5px 9px}
+body.mobile .chip{padding:4px 8px}
+body.mobile #ro{font-size:11.5px;gap:8px;padding:2px 8px}
+body.mobile #ro .rc b{font-size:13px}
+body.mobile #ribbon{position:fixed;left:0;right:0;bottom:0;max-height:62vh;overflow-y:auto;overflow-x:hidden;z-index:40;border-top:1px solid #3a3a52;box-shadow:0 -10px 30px rgba(0,0,0,.55);touch-action:pan-y;padding-bottom:env(safe-area-inset-bottom)}
+body.mobile .sheethead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;background:#1a1a25;border-bottom:1px solid var(--line);padding:4px 6px;overflow-x:auto;scrollbar-width:none}
+body.mobile .sheethead::-webkit-scrollbar{display:none}
+body.mobile .sheethead .tb{background:transparent;border:none;border-bottom:2px solid transparent;border-radius:0;color:#cfcde0;flex:0 0 auto}
+body.mobile .sheethead .tb.act{color:var(--acc);border-bottom-color:var(--acc)}
+body.mobile .sheethead .x{margin-left:auto;flex:0 0 auto}
+body.mobile .pane{flex-direction:column;width:100%;padding:0}
+body.mobile .grp{border-right:none;border-bottom:1px solid var(--line);padding:8px 10px}
+body.mobile .gbody{display:flex;flex-wrap:wrap;gap:8px 16px}
+body.mobile .gcap{order:-1;text-align:left;color:var(--acc);padding:0 0 5px;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+body.mobile .it input[type=range]{width:130px!important}
+body.mobile .it.big{grid-row:auto}
+body.mobile .ltab{grid-template-columns:auto 1fr auto auto 62px auto;width:100%}
+body.mobile .txtnote{max-width:none}
+body.mobile #vpanel{position:fixed;left:0;right:0;bottom:0;top:auto;height:64vh;z-index:45;border-left:none;border-top:1px solid #3a3a52;box-shadow:0 -10px 30px rgba(0,0,0,.55);padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+@media (orientation:landscape){body.mobile #vpanel{left:auto;top:0;height:auto;width:min(320px,45vw);border-top:none;border-left:1px solid #3a3a52}body.mobile #ribbon{max-height:72vh}}
+body.mobile .grip{opacity:.55}
+body.mobile .split{flex-basis:10px}
+body.mobile .dlg{width:96vw;height:70vh;top:8vh}
+body.mobile #msg{top:8%;font-size:13px}
 </style>
 </head>
 <body>
@@ -163,6 +197,9 @@ svg.wires g.del{pointer-events:all;cursor:pointer}
     <select id="selRange" data-tip="Frequency range|Jump to a preset zoom. You can also drag sideways to pan, use the mouse wheel or pinch to zoom, and double-click to reset."></select>
     <select id="selPreset" data-tip="Setup preset|Loads a complete saved setup — routing, colours, layout, analysis and singing-tool settings. Manage presets in Home ▸ Setup presets."></select>
     <div id="tabs"></div>
+    <button id="bVoice" class="mob" data-tip="Voice panel|Shows or hides the singing tools (tuner, vibrato, overtones, vowels).">🎤</button>
+    <button id="bSet" class="mob" data-tip="Settings|Opens the settings sheet. The display stays visible above it so you can watch changes.">⚙</button>
+    <button id="bFull" class="mob" data-tip="Full screen|Hides the phone’s status and navigation bars.">⛶</button>
   </div>
   <div id="ribbon"></div>
   <div id="players"></div>
@@ -211,7 +248,8 @@ svg.wires g.del{pointer-events:all;cursor:pointer}
 (async()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const IS_ELECTRON=/Electron/i.test(navigator.userAgent),HOST=window.psHost||null,APPVER='4.0';
+const IS_ELECTRON=/Electron/i.test(navigator.userAgent),HOST=window.psHost||null,APPVER='4.1';
+const MOBILE=/[?#&]mobile/.test(location.href)||(!IS_ELECTRON&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900);if(MOBILE)document.body.classList.add('mobile');
 const BLACK=[0,1,0,1,0,0,1,0,1,0,1,0].map(Boolean);
 const NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 const CHN=8,CHL='ABCDEFGH'.split('');
@@ -239,6 +277,9 @@ const DEF={N:131072,pad:2,win:'hann',res:'adaptive',detail:1,cq:10,curve:DEF_CUR
  ch:[0,1,2,3,4,5,6,7].map(defCh),
  srcs:[{id:'mic1',type:'mic',dev:'',devLabel:'',nch:2},{id:'sys1',type:'system',nch:2},{id:'piano',type:'piano',nch:2},{id:'tone',type:'tone',nch:1}],
  routes:[{s:'mic1',p:-1,d:0},{s:'sys1',p:-1,d:1},{s:'piano',p:-1,d:'out'},{s:'tone',p:-1,d:'out'}]};
+if(MOBILE){Object.assign(DEF,{N:65536,pad:1,peaks:2,panel:false,ribbon:false,graphZoom:0.6,graphH:Math.round(innerHeight*0.42),range:'voice',
+  layout:[{id:'spec',show:true,h:Math.round(innerHeight*0.24),w:200,fill:false},{id:'freq',show:true,h:20,w:44,fill:false},{id:'keys',show:true,h:54,w:72,fill:false},{id:'wf',show:true,h:300,w:300,fill:true}],
+  srcs:[{id:'mic1',type:'mic',dev:'',devLabel:'',nch:1},{id:'piano',type:'piano',nch:2},{id:'tone',type:'tone',nch:1}],routes:[{s:'mic1',p:-1,d:0},{s:'piano',p:-1,d:'out'},{s:'tone',p:-1,d:'out'}]});DEF.ch[1].on=false}
 const TRANSIENT=['toneOn'];
 const clone=o=>JSON.parse(JSON.stringify(o));
 function mergeDef(def,obj){
@@ -361,11 +402,11 @@ async function rebuildCtx(){const was=V.running;stopDrone();for(const s of S.src
   for(const id in RT){const rt=RT[id];if(rt.el){rt.elSrc=null}if(id==='piano'||id==='tone')delete RT[id]}PN.cache.clear();routeNodes=[];
   if(was)await startAll();else{await ensureCtx()}refreshTop()}
 function srcNeeded(s){return S.routes.some(r=>r.s===s.id&&(r.d==='out'||S.ch[r.d].on))}
-async function startAll(){await ensureCtx();V.running=true;hideMsg();
+async function startAll(){await ensureCtx();V.running=true;hideMsg();wake(true);
   const need=S.srcs.filter(srcNeeded).sort((a,b)=>(b.type==='system')-(a.type==='system'));
   for(const s of need)await openSource(s);
   rebuildRouting();refreshTop();if(S.ribbon)buildRibbon()}
-async function stopAll(){for(const s of S.srcs)closeSource(s.id);V.running=false;rebuildRouting();refreshTop();if(S.ribbon)buildRibbon()}
+async function stopAll(){for(const s of S.srcs)closeSource(s.id);V.running=false;wake(false);rebuildRouting();refreshTop();if(S.ribbon)buildRibbon()}
 async function openSource(s){
   if(s.type==='piano'||s.type==='tone')return;await ensureCtx();
   let rt=RT[s.id];if(rt&&rt.live)return;rt=RT[s.id]=Object.assign(rt||{},{live:false,err:'',nodes:[],timer:null});
@@ -447,8 +488,8 @@ async function startDrone(){await ensureCtx();stopDrone(true);const g=ac.createG
 function stopDrone(){if(!drone)return;const{o,g}=drone;try{g.gain.setTargetAtTime(0,ac.currentTime,0.04);setTimeout(()=>{try{o.stop();g.disconnect()}catch(e){}},300)}catch(e){}drone=null}
 
 /* ================= piano (additive synthesis, rendered in a worker) ================= */
-function pianoSynth(m,a4,sr){
-  const cl=(v,a,b)=>v<a?a:v>b?b:v,f0=a4*Math.pow(2,(m-69)/12),dur=cl(10*Math.pow(2,-(m-21)/20)+1.4,1.8,10),N=Math.floor(dur*sr),L=new Float32Array(N),R=new Float32Array(N);
+function pianoSynth(m,a4,sr,md){
+  const cl=(v,a,b)=>v<a?a:v>b?b:v,f0=a4*Math.pow(2,(m-69)/12),dur=cl(10*Math.pow(2,-(m-21)/20)+1.4,1.8,md||10),N=Math.floor(dur*sr),L=new Float32Array(N),R=new Float32Array(N);
   const B=0.00016*Math.pow(2,(m-60)/13),ns=m<30?1:m<42?2:3,det=[[0],[-0.75,0.75],[-1.25,0.1,1.1]][ns-1],tau0=cl(15*Math.pow(2,-(m-21)/15),0.45,15);
   const nmax=Math.max(1,Math.min(m<40?44:60,Math.floor(Math.min(10000,sr*0.45)/f0))),strike=1/7.4,soft=cl((108-m)/88,0,1),pp=cl((m-64)/48,-0.85,0.85)*0.45;
   let seed=(m*7919+13)%2147483647;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -472,11 +513,12 @@ function makeIR(){const len=Math.floor(2.6*sr),b=ac.createBuffer(2,len,sr);
 function setPianoMix(){if(!pianoOut)return;pianoVolG.gain.value=S.pianoVol;pianoWet.gain.value=S.pianoRev*0.9;pianoDry.gain.value=1-0.45*S.pianoRev}
 function toBuf(L,R){const b=ac.createBuffer(2,L.length,sr);b.copyToChannel(L,0);b.copyToChannel(R,1);return b}
 function startPianoPrerender(){
-  if(!PN.worker){try{const code='const pianoSynth='+pianoSynth.toString()+';onmessage=e=>{const{m,a4,sr}=e.data;const[L,R]=pianoSynth(m,a4,sr);postMessage({m,a4,sr,L,R},[L.buffer,R.buffer])}';
-    PN.worker=new Worker('data:text/javascript;base64,'+btoa(unescape(encodeURIComponent(code))));PN.worker.onmessage=e=>{const{m,a4,sr:r,L,R}=e.data;if(ac&&r===sr&&a4===S.a4&&!PN.cache.has(pkey(m)))PN.cache.set(pkey(m),toBuf(L,R))};PN.worker.onerror=()=>{PN.worker=false}}catch(e){PN.worker=false}}
-  if(!PN.worker)return;const order=[];for(let d=0;d<=48;d++)for(const m of[60+d,59-d])if(m>=21&&m<=108)order.push(m);
-  for(const m of order){const k=pkey(m);if(!PN.cache.has(k)&&!PN.asked.has(k)){PN.asked.add(k);PN.worker.postMessage({m,a4:S.a4,sr})}}}
-function pianoBuf(m){const k=pkey(m);let b=PN.cache.get(k);if(!b){const[L,R]=pianoSynth(m,S.a4,sr);b=toBuf(L,R);PN.cache.set(k,b)}return b}
+  if(!PN.worker){try{const code='const pianoSynth='+pianoSynth.toString()+';onmessage=e=>{const{m,a4,sr,md}=e.data;const[L,R]=pianoSynth(m,a4,sr,md);postMessage({m,a4,sr,L,R},[L.buffer,R.buffer])}';
+    PN.worker=new Worker('data:text/javascript;base64,'+btoa(unescape(encodeURIComponent(code))));PN.worker.onmessage=e=>{const{m,a4,sr:r,L,R}=e.data;if(ac&&r===sr&&a4===S.a4&&!PN.cache.has(pkey(m)))cacheSet(pkey(m),toBuf(L,R))};PN.worker.onerror=()=>{PN.worker=false}}catch(e){PN.worker=false}}
+  if(!PN.worker)return;const order=[];for(let d=0;d<=(MOBILE?12:48);d++)for(const m of[60+d,59-d])if(m>=21&&m<=108)order.push(m);
+  for(const m of order){const k=pkey(m);if(!PN.cache.has(k)&&!PN.asked.has(k)){PN.asked.add(k);PN.worker.postMessage({m,a4:S.a4,sr,md:PMD})}}}
+const PMD=MOBILE?5:10;function cacheSet(k,b){PN.cache.set(k,b);if(MOBILE&&PN.cache.size>48)PN.cache.delete(PN.cache.keys().next().value)}
+function pianoBuf(m){const k=pkey(m);let b=PN.cache.get(k);if(!b){const[L,R]=pianoSynth(m,S.a4,sr,PMD);b=toBuf(L,R);cacheSet(k,b)}else if(MOBILE){PN.cache.delete(k);PN.cache.set(k,b)}return b}
 async function noteOn(m,vel,cents){await ensureCtx();const t=ac.currentTime+0.004,src=ac.createBufferSource();src.buffer=pianoBuf(m);if(cents)src.playbackRate.value=Math.pow(2,cents/1200);
   const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900+vel*vel*14000;lp.Q.value=0.4;const g=ac.createGain();g.gain.value=Math.pow(vel,1.5)*1.15;
   src.connect(lp);lp.connect(g);g.connect(pianoBus);const old=PN.voices.get(m);if(old)damp(old,0.04);src.start(t);const v={src,g};PN.voices.set(m,v);PN.held.delete(m);
@@ -667,10 +709,10 @@ const visPanels=()=>S.layout.filter(p=>p.show);
 function fillId(){const v=visPanels();return(v.find(p=>p.fill)||v[v.length-1]||{}).id}
 function buildStage(){const vert=VERT(),msg=$('msg'),dl=$('dropLine');stage.innerHTML='';stage.classList.toggle('rot',vert);dl.classList.toggle('v',vert);const v=visPanels(),fid=fillId();
   v.forEach((p,i)=>{if(i>0){const s=document.createElement('div');s.className='split'+(vert?' v':'');s.dataset.i=i-1;s.dataset.tip='Resize|Drag to resize the panels on either side.';stage.appendChild(s)}
-    const el=panelEl[p.id];el.classList.toggle('fill',p.id===fid);el.style.height='';el.style.width='';if(p.id!==fid){if(vert)el.style.width=clamp(p.w,PMIN[p.id],4000)+'px';else el.style.height=clamp(p.h,PMIN[p.id],4000)+'px'}stage.appendChild(el)});
+    const el=panelEl[p.id];el.classList.toggle('fill',p.id===fid);el.style.height='';el.style.width='';if(p.id!==fid){const cap=MOBILE?(vert?innerWidth:innerHeight-90)*({spec:0.32,freq:0.07,keys:0.15,wf:0.55}[p.id]):4000;if(vert)el.style.width=clamp(Math.min(p.w,cap),PMIN[p.id],4000)+'px';else el.style.height=clamp(Math.min(p.h,cap),PMIN[p.id],4000)+'px'}stage.appendChild(el)});
   if(!v.length){const d=document.createElement('div');d.className='txtnote';d.style.padding='20px';d.textContent='All panels are hidden — turn one on in Home ▸ Layout.';stage.appendChild(d)}
   stage.append(msg,dl);requestAnimationFrame(resize)}
-function resize(){dpr=window.devicePixelRatio||1;const vert=VERT(),vis=new Set(visPanels().map(p=>p.id)),dims={};
+function resize(){dpr=Math.min(window.devicePixelRatio||1,MOBILE?2:4);const vert=VERT(),vis=new Set(visPanels().map(p=>p.id)),dims={};
   for(const id of PIDS){if(!vis.has(id)){dims[id]=[0,0];continue}const r=cv[id].getBoundingClientRect();dims[id]=[Math.max(1,Math.round(r.width*dpr)),Math.max(1,Math.round(r.height*dpr))]}
   const st=stage.getBoundingClientRect(),fl=Math.max(2,...PIDS.map(id=>vert?dims[id][1]:dims[id][0]),Math.round((vert?st.height:st.width)*dpr));
   for(const id of PIDS)if(vis.has(id)){cv[id].width=dims[id][0];cv[id].height=dims[id][1]}
@@ -1057,13 +1099,15 @@ function panes_(){const isC=S.res==='curve';return{
   {name:'Settings',items:[btn('Reset all settings','Reset all settings|Restores every setting to its default (your presets are kept). Click twice to confirm.',b=>{if(b.dataset.c){applySetup({},'');}else{b.dataset.c=1;b.textContent='Click again to confirm'}},{keep:true})]},
   {name:'About',items:[el(()=>{const d=document.createElement('div');d.className='txtnote';d.textContent=`Piano Spectrometer ${APPVER} · ${IS_ELECTRON?'Windows app':'web'} · ${(navigator.userAgent.match(/Chrome\/[\d.]+/)||[''])[0]}`;return d})]}]}}
 function buildRibbon(){
-  const tabs=$('tabs');tabs.innerHTML='';for(const[k,t]of TABS){const b=document.createElement('button');b.textContent=t;if(k===S.tab&&S.ribbon)b.className='act';b.dataset.tip=t+'|'+TABTIP[k]+' Click the active tab again to hide the ribbon.';
-    b.onclick=()=>{if(S.tab===k&&S.ribbon)S.ribbon=false;else{S.tab=k;S.ribbon=true}save();buildRibbon()};tabs.appendChild(b)}
-  const rb=$('ribbon'),sx=rb.scrollLeft;rb.innerHTML='';rb.classList.toggle('open',!!S.ribbon);
+  const tabs=$('tabs');tabs.innerHTML='';const rb=$('ribbon'),sx=rb.scrollLeft,sy=rb.scrollTop;rb.innerHTML='';rb.classList.toggle('open',!!S.ribbon);
+  let tabHost=tabs;if(MOBILE&&S.ribbon){tabHost=document.createElement('div');tabHost.className='sheethead';rb.appendChild(tabHost)}
+  for(const[k,t]of TABS){const b=document.createElement('button');b.textContent=t;b.className=(MOBILE?'tb':'')+(k===S.tab&&S.ribbon?' act':'');b.dataset.tip=t+'|'+TABTIP[k]+(MOBILE?'':' Click the active tab again to hide the ribbon.');
+    b.onclick=()=>{if(S.tab===k&&S.ribbon&&!MOBILE)S.ribbon=false;else{S.tab=k;S.ribbon=true}save();buildRibbon();if(MOBILE)rb.scrollTop=0};tabHost.appendChild(b)}
+  if(MOBILE&&S.ribbon){const x=document.createElement('button');x.className='x';x.textContent='✕ Close';x.onclick=()=>{S.ribbon=false;save();buildRibbon()};tabHost.appendChild(x)}
   if(S.ribbon){if(S.tab==='sources')buildGraph(rb);else{const pane=document.createElement('div');pane.className='pane';
     for(const grp of panes_()[S.tab]){const on=!grp.on||grp.on(),g=document.createElement('div');g.className='grp'+(on?'':' off');const body=document.createElement('div');body.className='gbody';
       for(const d of grp.items){if(d.show&&!d.show())continue;if(!on&&!d.head)continue;body.appendChild(mkItem(d))}const cap=document.createElement('div');cap.className='gcap';cap.textContent=grp.name;g.append(body,cap);pane.appendChild(g)}
-    rb.appendChild(pane);rb.scrollLeft=sx}}
+    rb.appendChild(pane);rb.scrollLeft=sx;if(MOBILE)rb.scrollTop=sy}}
   refreshTop();requestAnimationFrame(resize)}
 function onSetting(k){
   const m=k.match(/^ch\.(\d)\.(\w+)$/);
@@ -1082,10 +1126,10 @@ function resetStats(){if(VT.u)VT.u.fill(NaN);VT.count=0;VS.run=0;VS.best=0;VS.tr
 function takeSnapshot(){if(!ac||!NM)return;for(let c=0;c<CHN;c++){if(!chLive(c)){snap[c]=null;continue}const a=new Float32Array(NM);masterRow(c,a,true);snap[c]=a}}
 function zoom(f){updPhi();zoomAt(V.cursor!==null?clamp(X(V.cursor)/W,0,1):0.5,f)}
 function togglePause(){V.paused=!V.paused;refreshTop();if(S.tab==='home'&&S.ribbon)buildRibbon()}
-function refreshTop(){const b=$('bStart');b.textContent=V.running?'■ Stop':'▶ Start';b.classList.toggle('on',V.running);const p=$('bPause');p.textContent=V.paused?'▶ Resume':'⏸ Freeze';p.classList.toggle('on',V.paused)}
+function refreshTop(){const b=$('bStart');b.textContent=V.running?'■ Stop':'▶ Start';b.classList.toggle('on',V.running);const p=$('bPause');p.textContent=MOBILE?(V.paused?'▶':'⏸'):(V.paused?'▶ Resume':'⏸ Freeze');p.classList.toggle('on',V.paused)}
 function renderChips(){const box=$('chips');box.innerHTML='';for(let c=0;c<CHN;c++){if(!S.ch[c].on)continue;const errSrc=S.routes.filter(r=>r.d===c).map(r=>RT[r.s]).find(rt=>rt&&rt.err),d=document.createElement('div');
   d.className='chip'+(S.ch[c].vis?'':' hid')+(errSrc?' err':'');d.dataset.tip=`Channel ${CHL[c]} · ${chLabel(c)}|${errSrc?'⚠ '+errSrc.err+'. ':''}Click to show or hide this channel on the charts (it keeps running). The bar shows its level. Wiring and colours are in the Sources tab.`;
-  d.innerHTML=`<span class="dot" style="background:${S.ch[c].line}"></span><span>${CHL[c]} · ${chLabel(c)}</span><span class="lvl"><i id="lv${c}" style="background:${S.ch[c].line}"></i></span>`;d.onclick=()=>{S.ch[c].vis=!S.ch[c].vis;save();wfDirty=true;renderChips()};box.appendChild(d)}}
+  d.innerHTML=`<span class="dot" style="background:${S.ch[c].line}"></span><span>${CHL[c]}<span class="cl"> · ${chLabel(c)}</span></span><span class="lvl"><i id="lv${c}" style="background:${S.ch[c].line}"></i></span>`;d.onclick=()=>{S.ch[c].vis=!S.ch[c].vis;save();wfDirty=true;renderChips()};box.appendChild(d)}}
 
 /* ================= routing graph (top-to-bottom) ================= */
 let selWire=null,graphRO=null;
@@ -1096,7 +1140,7 @@ function buildGraph(host){
   const bar=document.createElement('div');bar.className='gbar';
   const add=document.createElement('button');add.className='mini';add.textContent='＋ Add source';add.dataset.tip='Add source|Add another microphone or audio interface, Windows sound, an audio file or a demo.';
   add.onclick=e=>{e.stopPropagation();const old=bar.querySelector('.menu');if(old){old.remove();return}const m=document.createElement('div');m.className='menu';m.style.left='10px';m.style.right='auto';m.style.top='30px';
-    for(const t of['mic','system','file','demo','demov']){const b=document.createElement('button');b.textContent=SRCICO[t]+'  '+SRCTYPES[t];b.onclick=()=>{m.remove();addSource(t)};m.appendChild(b)}bar.appendChild(m);setTimeout(()=>document.addEventListener('click',()=>m.remove(),{once:true}),0)};
+    for(const t of(MOBILE?['mic','file','demo','demov']:['mic','system','file','demo','demov'])){const b=document.createElement('button');b.textContent=SRCICO[t]+'  '+SRCTYPES[t];b.onclick=()=>{m.remove();addSource(t)};m.appendChild(b)}bar.appendChild(m);setTimeout(()=>document.addEventListener('click',()=>m.remove(),{once:true}),0)};
   const zb=(t,tip,fn)=>{const b=document.createElement('button');b.className='mini';b.textContent=t;b.dataset.tip=tip;b.onclick=fn;return b};
   const zl=document.createElement('span');zl.id='gzl';zl.className='txtnote';zl.style.minWidth='38px';zl.style.textAlign='center';zl.textContent=Math.round(gz()*100)+'%';
   const hint=document.createElement('span');hint.className='txtnote';hint.style.maxWidth='none';hint.textContent='Drag from a ● port down to a channel or Speakers · click a wire then ✕ (or Delete) to remove · Ctrl + wheel to zoom';
@@ -1121,7 +1165,7 @@ function srcNode(s){const rt=RT[s.id]||{},d=document.createElement('div');d.clas
   const nb=document.createElement('div');nb.className='nb';const note=t=>{const e=document.createElement('div');e.className='txtnote';e.textContent=t;nb.appendChild(e)};
   if(s.type==='mic'){nb.appendChild(mkItem(sel('','Device','Input device|Which microphone or audio interface. “Windows default” follows the default recording device in Windows settings.',()=>[['','Windows default']].concat(devs.map(x=>[x.id,x.label])).concat(s.dev&&!devs.find(x=>x.id===s.dev)?[[s.dev,s.devLabel||'Saved device']]:[]),
     {get:()=>s.dev,set:async v=>{s.dev=v;const dv=devs.find(x=>x.id===v);s.devLabel=dv?dv.label:'';save();if(RT[s.id]&&RT[s.id].live){closeSource(s.id);await openSource(s);rebuildRouting()}}})));note(`${s.nch} channel${s.nch>1?'s':''} detected`)}
-  else if(s.type==='system')note(IS_ELECTRON?'Everything playing on this PC. Don’t wire it to Speakers (echo).':'Your browser will ask which tab or screen to share — tick “share audio”.');
+  else if(s.type==='system')note(IS_ELECTRON?'Everything playing on this PC. Don’t wire it to Speakers (echo).':MOBILE?'Phones don’t let apps capture other apps’ sound — use the microphone instead.':'Your browser will ask which tab or screen to share — tick “share audio”.');
   else if(s.type==='file'){const b=document.createElement('button');b.className='mini';b.textContent='📂 Open file…';b.onclick=()=>openFileFor(s);b.dataset.tip='Open file|Choose an audio or video file. A player bar appears above the chart.';nb.appendChild(b)}
   else if(s.type==='demo'||s.type==='demov')note(s.type==='demo'?'Synthetic piano notes across the keyboard.':'A synthetic singer with vibrato and changing vowels.');
   else if(s.type==='piano'){nb.appendChild(mkItem(num('pianoVol','Volume','Piano volume|Loudness of the on-screen piano keys and the cursor’s play button. Up to 400%; a limiter stops it distorting.',{min:0,max:4,step:0.01,fmt:v=>Math.round(v*100)+'%',parse:s=>parseFloat(s)/100,w:80})));
@@ -1214,7 +1258,8 @@ function showTip(el){const t=el.dataset.tip;if(!t)return;const i=t.indexOf('|'),
   const r=el.getBoundingClientRect(),tw=tipEl.offsetWidth,th=tipEl.offsetHeight;let x=clamp(r.left,6,innerWidth-tw-6),y=r.bottom+8;if(y+th>innerHeight-6)y=Math.max(6,r.top-th-8);tipEl.style.left=x+'px';tipEl.style.top=y+'px'}
 function hideTip(){clearTimeout(tipT);tipEl.style.display='none';tipFor=null}
 document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el===tipFor)return;hideTip();if(!el||!S.tips)return;tipFor=el;tipT=setTimeout(()=>showTip(el),e.pointerType==='touch'?550:420)});
-document.addEventListener('pointerout',e=>{if(tipFor&&!tipFor.contains(e.relatedTarget))hideTip()});document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')hideTip()});
+document.addEventListener('pointerout',e=>{if(e.pointerType!=='touch'&&tipFor&&!tipFor.contains(e.relatedTarget))hideTip()});
+document.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;if(tipEl.style.display==='block')setTimeout(hideTip,2600);else{clearTimeout(tipT);tipFor=null}});document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')hideTip()});
 let msgT=null;function showMsg(h,ms){const m=$('msg');m.innerHTML=h;m.classList.remove('hide');clearTimeout(msgT);if(ms)msgT=setTimeout(hideMsg,ms)}
 function hideMsg(){$('msg').classList.add('hide')}
 function showGuide(){$('modalBox').innerHTML=`<button class="close" id="gClose">Close</button><h2>Quick guide</h2>
@@ -1253,9 +1298,10 @@ function endG(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
 stage.addEventListener('pointerup',endG);stage.addEventListener('pointercancel',endG);
 stage.addEventListener('wheel',e=>{const t=e.target;if(!isView(t)&&t!==cv.keys)return;e.preventDefault();const fr=clamp(fpos(t,e.clientX,e.clientY)/W,0,1);
   if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey)panBy((e.deltaX||e.deltaY)*dpr/W*(VERT()?-1:1));else zoomAt(fr,Math.exp(e.deltaY*0.0015))},{passive:false});
-cv.keys.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();cv.keys.setPointerCapture(e.pointerId);const k=keyAt(e);kbDown={id:e.pointerId,m:k.m};pressKey(k.m,k.vel)});
-cv.keys.addEventListener('pointermove',e=>{if(!kbDown||kbDown.id!==e.pointerId)return;const k=keyAt(e);if(k.m!==kbDown.m){releaseKey(kbDown.m);kbDown.m=k.m;pressKey(k.m,k.vel)}});
-const kbUp=e=>{if(kbDown&&kbDown.id===e.pointerId){releaseKey(kbDown.m);kbDown=null}};cv.keys.addEventListener('pointerup',kbUp);cv.keys.addEventListener('pointercancel',kbUp);
+const kbMap=new Map();
+cv.keys.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();cv.keys.setPointerCapture(e.pointerId);const k=keyAt(e);kbMap.set(e.pointerId,k.m);pressKey(k.m,k.vel)});
+cv.keys.addEventListener('pointermove',e=>{const m0=kbMap.get(e.pointerId);if(m0===undefined)return;const k=keyAt(e);if(k.m!==m0){releaseKey(m0);kbMap.set(e.pointerId,k.m);pressKey(k.m,k.vel)}});
+const kbUp=e=>{const m0=kbMap.get(e.pointerId);if(m0!==undefined){releaseKey(m0);kbMap.delete(e.pointerId)}};cv.keys.addEventListener('pointerup',kbUp);cv.keys.addEventListener('pointercancel',kbUp);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b)b.blur()});
 document.addEventListener('keydown',e=>{if(e.key==='Shift'&&!e.repeat){setPedal(true);return}const tg=e.target.tagName;if(tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA')return;
   if(e.code==='Space'){e.preventDefault();togglePause()}else if(e.key==='+'||e.key==='=')zoom(0.7);else if(e.key==='-')zoom(1/0.7);else if(e.key==='0'){V.cursor=null;setRange('piano')}
@@ -1265,6 +1311,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Shift'&&!e.repeat){setPedal(
 document.addEventListener('keyup',e=>{if(e.key==='Shift')setPedal(false)});
 window.addEventListener('blur',()=>setPedal(false));
 $('bStart').onclick=()=>V.running?stopAll():startAll();$('bPause').onclick=togglePause;
+let orT=null;if(MOBILE)window.addEventListener('resize',()=>{clearTimeout(orT);orT=setTimeout(buildStage,250)});
+$('bSet').onclick=()=>{S.ribbon=!S.ribbon;save();buildRibbon()};$('bVoice').onclick=()=>{setS('panel',!S.panel);$('bVoice').classList.toggle('on',!!S.panel)};
+$('bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'})}catch(e){}};
+let wakeLock=null;async function wake(on){try{if(on&&'wakeLock'in navigator&&!wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null})}else if(!on&&wakeLock){await wakeLock.release();wakeLock=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&V.running)wake(true)});
 {const s=$('selRange');for(const[k,v]of Object.entries(RANGES)){const o=document.createElement('option');o.value=k;o.textContent=v[0];if(k==='custom')o.hidden=true;s.appendChild(o)}s.onchange=()=>setRange(s.value)}
 
 /* ================= main loop ================= */
@@ -1272,10 +1323,10 @@ let lastT=performance.now(),cpu=0,fcount=0,statT=0;
 function frame(t){updPhi();const dt=Math.min(0.25,(t-lastT)/1000);lastT=t;const t0=performance.now();let added=0;
   try{
   if(ac&&NM){if(mapsDirty){rebuildMaps();if(V.paused){updateLevels(true);computeDisplay()}}
-    if(!V.paused&&pendBlocks>0){const nb=pendBlocks;pendBlocks=0;runPitch();updateLevels(false);computeDisplay();added=pushRows(nb);
+    if(!V.paused&&pendBlocks>0&&!(MOBILE&&cpu>16&&(fcount&1))){const nb=pendBlocks;pendBlocks=0;runPitch();updateLevels(false);computeDisplay();added=pushRows(nb);
       for(let c=0;c<CHN;c++){if(!chLive(c))continue;const mx=colMax[c],h=hold[c],a=avg[c];if(S.holdOn){const dec=S.holdRate>0?S.holdRate*dt:0;for(let x=0;x<W;x++)h[x]=Math.max(mx[x],h[x]-dec)}
         if(S.avgOn){const k=Math.exp(-dt/S.avgSec);for(let x=0;x<W;x++)a[x]=a[x]<-299?mx[x]:k*a[x]+(1-k)*mx[x]}}
-      if(S.panel||S.harm)voiceSpectrum();if(S.formants&&(fcount&1))formants()}
+      if(S.panel||S.harm)voiceSpectrum();if(S.formants&&(fcount%(MOBILE?3:2)===1))formants()}
     updateWaterfall(added)}
   drawSpectrum();drawFreq();drawKeys();drawWaterfall();
   if(t-statT>120){statT=t;updateStats();if(S.panel)drawVoice();const ct=$('cpuTxt');if(ct)ct.textContent=`Load: ${cpu.toFixed(1)} ms per frame`;if($('curveDlg').classList.contains('show'))drawCurveDlg();if(graphDirty&&S.tab==='sources'&&S.ribbon){graphDirty=false;buildRibbon()}}
@@ -1291,6 +1342,8 @@ $('selRange').value=S.range;$('vpanel').classList.toggle('show',!!S.panel);
 buildStage();buildRibbon();renderChips();await refreshPresetList();
 if(navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices)listDevices();
 showMsg(`<b>Press ▶ Start to begin.</b><br>${S.ch.map((c,i)=>c.on?`<span style="color:${c.line}">${CHL[i]}</span>: ${chLabel(i)}`:'').filter(Boolean).join(' · ')}<br><span style="color:#8b88a3;font-size:12px">Rest the mouse on any control for help · click the piano keys to play · Help ▸ Quick guide</span>`);
+if(location.protocol==='https:'){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if(MOBILE)$('bVoice').classList.toggle('on',!!S.panel);
 requestAnimationFrame(frame);
 window.__ps={keyAt,get W(){return W},X,mAtX,get S(){return S},V,RT,VS,get ac(){return ac},startAll,setS,lastP,applySetup,serialize,openCurve,PN,openFileFor,srcById,loadPreset};
 })();
