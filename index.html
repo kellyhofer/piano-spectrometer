@@ -73,28 +73,24 @@ input.num:focus,input.txt:focus{outline:none;border-color:var(--acc)}
 #dropLine{position:absolute;left:0;right:0;height:3px;background:var(--acc);display:none;z-index:5;box-shadow:0 0 8px var(--acc)}
 #msg{position:absolute;left:50%;top:12%;transform:translateX(-50%);max-width:min(580px,90%);background:rgba(16,16,23,.96);border:1px solid #3a3a52;border-radius:10px;padding:14px 16px;text-align:center;pointer-events:none;transition:opacity .3s;z-index:6;line-height:1.5}
 #msg.hide{opacity:0}
-#vpanel{flex:0 0 310px;border-left:1px solid var(--line);background:#0c0c12;overflow-y:auto;padding:8px 10px 16px;display:none}
-#vpanel.show{display:block}
-.vp-h{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--mut);font-size:11px}
-#vTop{display:flex;align-items:baseline;gap:10px;margin:4px 0 2px}
-#vNote{font-size:44px;font-weight:800;line-height:1;color:#fff;min-width:96px}
-#vCents{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
-#vHz{color:var(--mut);font-variant-numeric:tabular-nums}
-.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:8px 0}
-.vgrid>div{background:#13131b;border:1px solid #20202c;border-radius:6px;padding:4px 7px}
-.vgrid label{display:block;font-size:10.5px;color:var(--mut)}
-.vgrid b{font-size:13.5px;font-variant-numeric:tabular-nums;font-weight:600}
-#vpanel h4{margin:10px 0 4px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);display:flex;justify-content:space-between}
-#vpanel h4 small{color:var(--mut);letter-spacing:0;text-transform:none;font-weight:400}
-#vpanel canvas{display:block;width:100%;border-radius:6px;background:#08080d;border:1px solid #1e1e2a}
-#vMeter{height:46px}#vHist{height:150px}#vHarm{height:112px}#vVowel{height:200px}
 #tip{position:fixed;z-index:90;max-width:340px;background:#1b1b28;border:1px solid #4d4d6b;border-radius:8px;padding:8px 11px;color:#e6e4f2;box-shadow:0 8px 28px rgba(0,0,0,.55);pointer-events:none;display:none;font-size:12px;line-height:1.5}
 #tip b{color:var(--acc);display:block;margin-bottom:2px;font-size:12.5px}
 #modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center}
 #modal.show{display:flex}
 #modal .box{width:min(780px,94vw);max-height:88vh;overflow-y:auto;background:#12121a;border:1px solid #3a3a52;border-radius:12px;padding:18px 22px;line-height:1.55;user-select:text;-webkit-user-select:text}
 #modal h2{margin:0 0 8px;font-size:18px}#modal h3{margin:16px 0 4px;font-size:14px;color:var(--acc)}
-#modal p,#modal li{color:#d6d4e6}#modal .close{float:right}
+#modal p,#modal li{color:#d6d4e6}
+.mhead{position:sticky;top:-18px;z-index:1;display:flex;align-items:center;gap:10px;background:#12121a;margin:-18px -22px 6px;padding:12px 22px 8px;border-bottom:1px solid var(--line)}.mhead h2{margin:0;flex:1}
+body.mobile #modal .box{width:100%;height:100%;max-height:none;border-radius:0;border:none;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}body.mobile .mhead{margin:-18px -16px 6px;padding:10px 16px 8px}
+#tabs .tclose{margin-left:8px;padding:3px 10px;border:1px solid var(--btnb);border-radius:6px;border-bottom-width:1px}
+.it.span3{grid-row:span 3;align-items:flex-start}
+.chips2{display:flex;flex-wrap:wrap;gap:5px;max-width:380px}.chips2 button{padding:3px 9px;border-radius:13px;font-size:11.5px}
+body.mobile .chips2{max-width:none}body.mobile .chips2 button{min-height:32px}
+.grp.flash{animation:gflash 1.4s ease-out}@keyframes gflash{0%,30%{background:#3a2f0a}100%{background:transparent}}
+.menu .cancel{color:var(--mut);border-top:1px solid #33334a;margin-top:3px}
+.chrow{display:flex;align-items:center;gap:6px}.chrow .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+body.mobile #players .pl{width:100%}body.mobile #players audio{flex:1;width:auto;min-width:0}
+
 /* routing graph */
 .graph{position:relative;display:flex;flex-direction:column}
 .gscroll{flex:1;overflow:auto;min-height:0}
@@ -133,11 +129,13 @@ svg.wires g.del{pointer-events:all;cursor:pointer}
 .menu button{border:none;background:transparent;text-align:left;padding:6px 9px}
 .menu button:hover{background:#2a2a3e}
 /* curve dialog */
-.dlg{position:fixed;left:50%;top:80px;transform:translateX(-50%);width:min(940px,94vw);height:460px;background:#12121a;border:1px solid #3a3a52;border-radius:10px;z-index:70;display:none;flex-direction:column;box-shadow:0 14px 40px rgba(0,0,0,.6);resize:both;overflow:hidden;min-width:480px;min-height:280px}
+.dlg{position:fixed;left:50%;top:80px;transform:translateX(-50%);width:min(940px,94vw);height:460px;background:#12121a;border:1px solid #3a3a52;border-radius:10px;z-index:70;display:none;flex-direction:column;box-shadow:0 14px 40px rgba(0,0,0,.6);resize:both;overflow:hidden;min-width:min(480px,96vw);min-height:280px}
 .dlg.show{display:flex}
 .dh{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line);cursor:move;flex:0 0 auto}
 .dh b{font-size:13.5px}.dh .sp{flex:1}
-#cvCanvas{flex:1 1 0;width:100%;min-height:0;display:block;cursor:crosshair}
+#cvCanvas{flex:1 1 0;width:100%;min-height:0;display:block;cursor:crosshair;touch-action:none}
+.dtools{display:flex;align-items:center;gap:8px;padding:5px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap;flex:0 0 auto}.dtools .sp{flex:1}
+.xbtn{min-width:38px;font-weight:700}
 .df{padding:5px 10px;color:var(--mut);font-size:11.5px;border-top:1px solid var(--line);flex:0 0 auto;min-height:24px}
 #cvMini{width:160px;height:58px;border:1px solid #2e2e44;border-radius:5px;cursor:pointer;background:#0b0b12;grid-row:span 3}
 #stage.rot{flex-direction:row}
@@ -166,11 +164,14 @@ body.mobile .chip{padding:4px 8px}
 body.mobile #ro{font-size:11.5px;gap:8px;padding:2px 8px}
 body.mobile #ro .rc b{font-size:13px}
 body.mobile #ribbon{position:fixed;left:0;right:0;bottom:0;max-height:62vh;overflow-y:auto;overflow-x:hidden;z-index:40;border-top:1px solid #3a3a52;box-shadow:0 -10px 30px rgba(0,0,0,.55);touch-action:pan-y;padding-bottom:env(safe-area-inset-bottom)}
-body.mobile .sheethead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;background:#1a1a25;border-bottom:1px solid var(--line);padding:4px 6px;overflow-x:auto;scrollbar-width:none}
-body.mobile .sheethead::-webkit-scrollbar{display:none}
-body.mobile .sheethead .tb{background:transparent;border:none;border-bottom:2px solid transparent;border-radius:0;color:#cfcde0;flex:0 0 auto}
-body.mobile .sheethead .tb.act{color:var(--acc);border-bottom-color:var(--acc)}
-body.mobile .sheethead .x{margin-left:auto;flex:0 0 auto}
+body.mobile .sheethead{position:sticky;top:0;z-index:3;background:#1a1a25;border-bottom:1px solid var(--line)}
+body.mobile .sheettop{display:flex;align-items:center;gap:8px;padding:9px 8px 4px 12px;position:relative;touch-action:none}
+body.mobile .sheettop::before{content:'';position:absolute;left:50%;top:3px;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:#4a4a66}
+body.mobile .sheettop b{font-size:14.5px;flex:1}
+body.mobile .sheettabs{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:0 4px}
+body.mobile .sheettabs .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 2px;font-size:11px;background:transparent;border:none;border-bottom:2px solid transparent;border-radius:0;color:#cfcde0;min-height:46px;white-space:nowrap}
+body.mobile .sheettabs .tb .ic{font-size:17px;line-height:1.15}
+body.mobile .sheettabs .tb.act{color:var(--acc);border-bottom-color:var(--acc);background:#23232f}
 body.mobile .pane{flex-direction:column;width:100%;padding:0}
 body.mobile .grp{border-right:none;border-bottom:1px solid var(--line);padding:8px 10px}
 body.mobile .gbody{display:flex;flex-wrap:wrap;gap:8px 16px}
@@ -179,11 +180,14 @@ body.mobile .it input[type=range]{width:130px!important}
 body.mobile .it.big{grid-row:auto}
 body.mobile .ltab{grid-template-columns:auto 1fr auto auto 62px auto;width:100%}
 body.mobile .txtnote{max-width:none}
-body.mobile #vpanel{position:fixed;left:0;right:0;bottom:0;top:auto;height:64vh;z-index:45;border-left:none;border-top:1px solid #3a3a52;box-shadow:0 -10px 30px rgba(0,0,0,.55);padding-bottom:calc(16px + env(safe-area-inset-bottom))}
-@media (orientation:landscape){body.mobile #vpanel{left:auto;top:0;height:auto;width:min(320px,45vw);border-top:none;border-left:1px solid #3a3a52}body.mobile #ribbon{max-height:72vh}}
-body.mobile .grip{opacity:.55}
+@media (orientation:landscape){body.mobile #ribbon{left:auto;top:0;width:min(460px,58vw);max-height:none;border-top:none;border-left:1px solid #3a3a52;box-shadow:-10px 0 30px rgba(0,0,0,.55)}body.mobile .sheettabs .tb{min-height:38px}}
+body.mobile .grip{opacity:.5;left:4px;transform:none}
+body.mobile #bFull{display:none}
+body.mobile #bSet,body.mobile #bNote{position:sticky;z-index:3;width:40px;padding:5px 0;flex:0 0 auto;box-shadow:0 0 0 3px var(--panel)}body.mobile #bSet{right:0}body.mobile #bNote{right:45px}
+body.mobile .sheettop .fs{min-width:38px}
 body.mobile .split{flex-basis:10px}
-body.mobile .dlg{width:96vw;height:70vh;top:8vh}
+body.mobile .dlg{left:0;top:0;width:100%;height:100%;transform:none;border-radius:0;min-width:0;min-height:0;resize:none;border:none;padding-bottom:env(safe-area-inset-bottom)}
+body.mobile .dh{cursor:default}body.mobile .dh .sub{display:none}
 body.mobile #msg{top:8%;font-size:13px}
 </style>
 </head>
@@ -191,13 +195,13 @@ body.mobile #msg{top:8%;font-size:13px}
 <div id="app">
   <div id="top">
     <span class="brand">🎹 Piano Spectrometer</span>
-    <button id="bStart" class="primary" data-tip="Start / stop listening|Opens every source that is wired to an enabled channel (see the Sources tab) and starts analysing.">▶ Start</button>
+    <button id="bStart" class="primary" data-tip="Start / stop listening|Opens every source that is wired to an enabled channel (see Inputs) and starts analysing.">▶ Start</button>
     <div id="chips"></div>
     <button id="bPause" data-tip="Freeze (Space)|Holds the picture still so you can study it. Zoom, pan and the cursor still work on the frozen image.">⏸ Freeze</button>
     <select id="selRange" data-tip="Frequency range|Jump to a preset zoom. You can also drag sideways to pan, use the mouse wheel or pinch to zoom, and double-click to reset."></select>
-    <select id="selPreset" data-tip="Setup preset|Loads a complete saved setup — routing, colours, layout, analysis and singing-tool settings. Manage presets in Home ▸ Setup presets."></select>
+    <button id="bNote" data-tip="Note readout|Shows or hides the note label at the leading end of the pitch line in the waterfall. Tap the label itself to choose what it shows.">♪ Note</button>
+    <select id="selPreset" data-tip="Setup preset|Loads a complete saved setup — routing, colours, layout, analysis and singing-tool settings. Manage presets in Setup & help ▸ Saved setups."></select>
     <div id="tabs"></div>
-    <button id="bVoice" class="mob" data-tip="Voice panel|Shows or hides the singing tools (tuner, vibrato, overtones, vowels).">🎤</button>
     <button id="bSet" class="mob" data-tip="Settings|Opens the settings sheet. The display stays visible above it so you can watch changes.">⚙</button>
     <button id="bFull" class="mob" data-tip="Full screen|Hides the phone’s status and navigation bars.">⛶</button>
   </div>
@@ -206,41 +210,19 @@ body.mobile #msg{top:8%;font-size:13px}
   <div id="ro"><span id="roCh"></span><span id="info"></span></div>
   <div id="main">
     <div id="stage"><div id="msg"></div><div id="dropLine"></div></div>
-    <aside id="vpanel">
-      <div class="vp-h"><span data-tip="Voice channel|Which channel the singing tools are analysing. Change it in the Voice tab or on a channel in the Sources tab.">VOICE · <span id="vChName"></span></span><span id="vState"></span></div>
-      <div id="vTop" data-tip="Sung pitch|The note you are singing right now, how many cents you are from it (100 cents = 1 semitone) and the exact frequency."><span id="vNote">—</span><span id="vCents"></span></div>
-      <div id="vHz">&nbsp;</div>
-      <canvas id="vMeter" data-tip="Tuning meter|How far you are from the target note, from 50 cents flat (left) to 50 cents sharp (right). The coloured bar is the centre of your pitch (averaged over 0.2 s, so vibrato doesn't make it jump); the thin white line is the instant pitch. The green zone is your in-tune window."></canvas>
-      <div class="vgrid">
-        <div data-tip="In tune|Percentage of your singing in the last 10 seconds inside the in-tune window, measured on the centre of your vibrato the way listeners hear it."><label>In tune (10 s)</label><b id="mTune">—</b></div>
-        <div data-tip="Tendency|Your average error over the last 10 seconds. A steady minus value means you tend to sing flat, plus means sharp."><label>Tendency</label><b id="mTend">—</b></div>
-        <div data-tip="Steadiness|How much your pitch wanders on the current note over the last second (standard deviation in cents). Under ±10¢ is very steady on a straight tone; vibrato raises it."><label>Steadiness</label><b id="mSteady">—</b></div>
-        <div data-tip="Vibrato|Speed (cycles per second) and width (± cents) of your vibrato. Typical classical vibrato is about 5–7 Hz and ±30–100¢; pop and musical theatre often use less."><label>Vibrato</label><b id="mVib">—</b></div>
-        <div data-tip="Clarity (harmonics-to-noise ratio)|How much of your sound is clear tone compared with breath noise. Above about 20 dB is clean and focused; below about 10 dB sounds breathy or hoarse."><label>Clarity (HNR)</label><b id="mHnr">—</b></div>
-        <div data-tip="Ring (singing power ratio)|Energy in the 2–4 kHz 'singer's formant' compared with the strongest energy below 2 kHz. Closer to 0 = more ring and projection. Trained classical voices often reach −10 to −20 dB."><label>Ring (SPR)</label><b id="mSpr">—</b></div>
-        <div data-tip="Brightness|The spectral 'centre of gravity' of your voice. Higher = brighter, more forward tone; lower = darker, warmer tone."><label>Brightness</label><b id="mCent">—</b></div>
-        <div data-tip="Level|How loud the voice channel is, in dB below digital full scale. Keep peaks below about −6 dB."><label>Level</label><b id="mLoud">—</b></div>
-        <div data-tip="Sustain|How long your current note has lasted, and your longest note this session."><label>Sustain / best</label><b id="mSus">—</b></div>
-        <div data-tip="Range|The lowest and highest notes you have held steadily (at least a third of a second). Also shown as a bar on the frequency scale."><label>Range</label><b id="mRange">—</b></div>
-      </div>
-      <h4 data-tip="Pitch history|Your pitch over the last 8 seconds, like a piano roll. Green = inside the in-tune window, orange = outside.">Pitch history <small>last 8 s</small></h4>
-      <canvas id="vHist"></canvas>
-      <h4 data-tip="Overtone ladder|Strength of each harmonic of your voice (1 = the note you sing). The shape of these bars is your tone colour. For overtone singing choose a target overtone in the Voice tab.">Overtones <small id="hInfo"></small></h4>
-      <canvas id="vHarm"></canvas>
-      <h4 data-tip="Vowel map|Your first two vocal-tract resonances (F1, F2) on a vowel chart. F1 rises as the jaw opens; F2 rises as the tongue moves forward.">Vowel map <small id="fInfo"></small></h4>
-      <canvas id="vVowel"></canvas>
-    </aside>
   </div>
 </div>
 <div id="tip"></div>
 <div id="modal"><div class="box" id="modalBox"></div></div>
 <div id="curveDlg" class="dlg">
-  <div class="dh" id="cvHead"><b>FFT window curve</b><span class="txtnote" style="max-width:none">frequency → window length</span><span class="sp"></span>
+  <div class="dh" id="cvHead"><b>FFT window curve</b><span class="txtnote sub" style="max-width:none">frequency → window length</span><span class="sp"></span><button id="cvX" class="xbtn" data-tip="Close|Closes the curve editor. Your changes are kept.">✕</button></div>
+  <div class="dtools">
     <label class="it"><span class="lab">Shape</span><select id="cvMode" data-tip="Curve shape|LINEAR: straight lines between points. SMOOTH SPLINE: a smooth curve through every point (like Photoshop Curves). BÉZIER: smooth curve with draggable handles on the selected point for full control."><option value="linear">Linear</option><option value="spline">Smooth spline</option><option value="bezier">Bézier (handles)</option></select></label>
     <select id="cvPreset" data-tip="Curve presets|Starting shapes you can then adjust."></select>
-    <button id="cvClose">Done</button></div>
+    <button id="cvDel" disabled data-tip="Delete point|Removes the selected point (you can also double-click it).">🗑 Delete point</button><span class="sp"></span>
+    <button id="cvClose" class="primary">✓ Done</button></div>
   <canvas id="cvCanvas"></canvas>
-  <div class="df" id="cvInfo">Click to add a point · drag points to adjust · double-click or right-click a point to delete · the dashed steps are the FFT sizes actually used</div>
+  <div class="df" id="cvInfo">Tap or click to add a point · drag points to adjust · select a point and press 🗑 to delete · the dashed steps are the FFT sizes actually used</div>
 </div>
 <input type="file" id="fileIn" accept="audio/*,video/*" style="display:none">
 <input type="file" id="setupIn" accept=".json,application/json,text/plain" style="display:none">
@@ -248,7 +230,7 @@ body.mobile #msg{top:8%;font-size:13px}
 (async()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const IS_ELECTRON=/Electron/i.test(navigator.userAgent),HOST=window.psHost||null,APPVER='4.1';
+const IS_ELECTRON=/Electron/i.test(navigator.userAgent),HOST=window.psHost||null,APPVER='4.2';
 const MOBILE=/[?#&]mobile/.test(location.href)||(!IS_ELECTRON&&navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900);if(MOBILE)document.body.classList.add('mobile');
 const BLACK=[0,1,0,1,0,0,1,0,1,0,1,0].map(Boolean);
 const NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
@@ -260,26 +242,31 @@ const PRESET_OPTS=[['fire','Fire'],['ice','Ice'],['lime','Lime'],['magenta','Mag
 const RANGES={piano:['Piano A0–C8',20.5,108.5],voice:['Voice C2–C6',35.5,84.5],full:['Full audio',11.5,999],bass:['Bass A0–C4',20.5,60.5],mid:['Middle C3–C6',47.5,84.5],treble:['Treble C5–C8',71.5,108.5],high:['Above piano',100.5,999],custom:['Custom zoom',0,0]};
 const LINECOL=['#ffcc33','#4fd2ff','#a8ff60','#ff6ad5','#ffa040','#b48cff','#40ffd0','#e0e0e0'],DEFPRE=['fire','ice','lime','magenta','gold','violet','aqua','gray'];
 const PNAME={spec:'Spectrum chart',freq:'Frequency scale',keys:'Piano',wf:'Waterfall'},PMIN={spec:40,freq:12,keys:12,wf:40};
-const SRCTYPES={mic:'Microphone / line in',system:IS_ELECTRON?'Windows sound':'Tab / system sound',file:'Audio / video file',demo:'Demo: piano',demov:'Demo: singer',piano:'Piano keys',tone:'Reference tone'};
-const SRCICO={mic:'🎤',system:'🔊',file:'📂',demo:'🎹',demov:'🗣',piano:'🎹',tone:'🎵'};
+const SRCTYPES={mic:'Microphone / line in',system:IS_ELECTRON?'Windows sound':'Tab / system sound',spk:MOBILE?'Phone speaker output':'App speaker output',file:'Audio / video file',demo:'Demo: piano',demov:'Demo: singer',piano:'Piano keys',tone:'Reference tone'};
+const SRCICO={mic:'🎤',system:'💻',spk:'🔊',file:'📂',demo:'🎹',demov:'🗣',piano:'🎹',tone:'🎵'};
+const BLENDS=[['add','Add light (overlaps turn white)'],['screen','Screen (soft add, never harsh)'],['max','Brightest channel wins'],['lighten','Lighten (brightest of each colour)'],['avg','Average (even mix)'],['top','Voice on top (voice channel covers others)'],['diff','Difference (shows where they differ)']];
+const GRADMODES=[['linear','Linear (straight RGB)'],['smooth','Smooth (eased steps)'],['oklab','Perceptual (even brightness)'],['hue','Hue sweep (vivid rainbow path)'],['soft','Soft glow (quiet detail lifted)'],['hard','Hard (dark quiet, bright peaks)']];
+const TABS=[['inputs','Inputs','🎛'],['view','View','👁'],['colours','Colours','🎨'],['sing','Singing','🎤'],['setup','Setup & help','⚙']];
 
 /* ================= settings (plain JSON, forward compatible) ================= */
 function defCh(i){return{on:i<2,vis:true,gain:0,preset:DEFPRE[i],stops:null,line:LINECOL[i],spec:true,wf:true,trail:i===0}}
 const DEF_CURVE={mode:'spline',pts:[{f:20,n:262144},{f:90,n:131072},{f:300,n:32768},{f:1200,n:8192},{f:5000,n:4096},{f:20000,n:2048}]};
 const DEF={N:131072,pad:2,win:'hann',res:'adaptive',detail:1,cq:10,curve:DEF_CURVE,rate:0,a4:440,
  top:0,floor:-120,tilt:0,lineMode:'raw',fill:true,holdOn:true,holdRate:6,avgOn:false,avgSec:1,peaks:3,harm:false,semis:true,fftBand:false,
- wfLayout:'overlay',blend:'add',wfBasis:'even',wfDir:'down',wfSideAxis:false,rotFlip:false,fscale:'log',bassK:150,speed:1,gamma:1,
+ wfLayout:'overlay',blend:'add',gradMode:'linear',bands:0,wfBasis:'even',wfDir:'down',wfSideAxis:false,rotFlip:false,fscale:'log',bassK:150,speed:1,gamma:1,
+ curInfo:'full',curPlay:true,ver:42,
+ nr:{on:true,who:'voice',pos:'side',size:1,colorBy:'tune',cents:true,hz:true,meter:true,vib:false,steady:false,tune:false,hnr:false,ring:false,bright:false,level:false,vowel:false,sus:false,range:false,ovt:false},
  layout:[{id:'spec',show:true,h:230,w:300,fill:false},{id:'freq',show:true,h:24,w:58,fill:false},{id:'keys',show:true,h:50,w:96,fill:false},{id:'wf',show:true,h:300,w:400,fill:true}],
- panel:true,tab:'home',ribbon:true,tips:true,range:'piano',graphH:400,graphZoom:0.9,presetName:'',
+ tab:'view',ribbon:true,tips:true,range:'piano',graphH:400,graphZoom:0.9,presetName:'',
  vch:0,voiceFocus:true,vRange:'auto',vLo:40,vHi:84,vClar:0.8,vGate:-55,tol:10,target:'note',root:0,scale:'off',guides:true,scaleDots:true,
  hFollow:true,hCount:12,hTarget:0,hCents:true,formants:true,vtype:'m',
  toneOn:false,refNote:57,refWave:'warm',refVol:0.2,pianoVol:1.5,pianoRev:0.28,sustain:false,
  ch:[0,1,2,3,4,5,6,7].map(defCh),
  srcs:[{id:'mic1',type:'mic',dev:'',devLabel:'',nch:2},{id:'sys1',type:'system',nch:2},{id:'piano',type:'piano',nch:2},{id:'tone',type:'tone',nch:1}],
  routes:[{s:'mic1',p:-1,d:0},{s:'sys1',p:-1,d:1},{s:'piano',p:-1,d:'out'},{s:'tone',p:-1,d:'out'}]};
-if(MOBILE){Object.assign(DEF,{N:65536,pad:1,peaks:2,panel:false,ribbon:false,graphZoom:0.6,graphH:Math.round(innerHeight*0.42),range:'voice',
+if(MOBILE){Object.assign(DEF,{N:65536,pad:1,peaks:2,ribbon:false,graphZoom:0.6,graphH:Math.round(innerHeight*0.42),range:'voice',
   layout:[{id:'spec',show:true,h:Math.round(innerHeight*0.24),w:200,fill:false},{id:'freq',show:true,h:20,w:44,fill:false},{id:'keys',show:true,h:54,w:72,fill:false},{id:'wf',show:true,h:300,w:300,fill:true}],
-  srcs:[{id:'mic1',type:'mic',dev:'',devLabel:'',nch:1},{id:'piano',type:'piano',nch:2},{id:'tone',type:'tone',nch:1}],routes:[{s:'mic1',p:-1,d:0},{s:'piano',p:-1,d:'out'},{s:'tone',p:-1,d:'out'}]});DEF.ch[1].on=false}
+  srcs:[{id:'mic1',type:'mic',dev:'',devLabel:'',nch:1},{id:'spk',type:'spk',nch:2},{id:'piano',type:'piano',nch:2},{id:'tone',type:'tone',nch:1}],routes:[{s:'mic1',p:-1,d:0},{s:'spk',p:-1,d:1},{s:'piano',p:-1,d:'out'},{s:'tone',p:-1,d:'out'}]})}
 const TRANSIENT=['toneOn'];
 const clone=o=>JSON.parse(JSON.stringify(o));
 function mergeDef(def,obj){
@@ -290,10 +277,11 @@ function normalize(o){
   o=o||{};const s=mergeDef(DEF,o);
   s.ch=DEF.ch.map((d,i)=>mergeDef(d,(Array.isArray(o.ch)&&o.ch[i])||{}));
   s.srcs=(Array.isArray(s.srcs)?s.srcs:[]).filter(x=>x&&typeof x.id==='string'&&SRCTYPES[x.type]).map(x=>Object.assign({nch:x.type==='demo'||x.type==='demov'||x.type==='tone'?1:2},x));
+  {let sp=false;s.srcs=s.srcs.filter(x=>{if(x.type!=='spk')return true;if(sp)return false;sp=true;if(x.id!=='spk'){for(const r of(Array.isArray(s.routes)?s.routes:[]))if(r&&r.s===x.id)r.s='spk';x.id='spk'}return true})}
   if(!s.srcs.find(x=>x.id==='piano'))s.srcs.push({id:'piano',type:'piano',nch:2});
   if(!s.srcs.find(x=>x.id==='tone'))s.srcs.push({id:'tone',type:'tone',nch:1});
   const ids=new Set(s.srcs.map(x=>x.id));
-  s.routes=(Array.isArray(s.routes)?s.routes:[]).filter(r=>r&&ids.has(r.s)&&Number.isInteger(r.p)&&(r.d==='out'||(Number.isInteger(r.d)&&r.d>=0&&r.d<CHN)));
+  s.routes=(Array.isArray(s.routes)?s.routes:[]).filter(r=>r&&ids.has(r.s)&&Number.isInteger(r.p)&&(r.d==='out'||(Number.isInteger(r.d)&&r.d>=0&&r.d<CHN))&&!(r.s==='spk'&&r.d==='out'));
   const L=[];for(const p of(Array.isArray(s.layout)?s.layout:[]))if(p&&PNAME[p.id]&&!L.find(q=>q.id===p.id))L.push(Object.assign({show:true,h:100,w:120,fill:false},DEF.layout.find(q=>q.id===p.id),p));
   for(const d of DEF.layout)if(!L.find(q=>q.id===d.id))L.push(clone(d));s.layout=L;
   if(!s.curve||!Array.isArray(s.curve.pts))s.curve=clone(DEF_CURVE);
@@ -302,6 +290,9 @@ function normalize(o){
   if(!['adaptive','cq','fixed','curve'].includes(s.res))s.res='adaptive';
   if(!['down','left','right'].includes(s.wfDir))s.wfDir='down';if(!['log','warp','mel','erb','bark','linear'].includes(s.fscale))s.fscale='log';if(!['auto','bass','baritone','tenor','alto','mezzo','soprano','custom'].includes(s.vRange))s.vRange='auto';
   if(!(s.vch>=0&&s.vch<CHN))s.vch=0;if(!SCALES.hasOwnProperty(s.scale))s.scale='off';
+  if(!BLENDS.find(b=>b[0]===s.blend))s.blend='add';if(!GRADMODES.find(b=>b[0]===s.gradMode))s.gradMode='linear';s.bands=Math.max(0,Math.min(32,Math.round(s.bands)||0));if(s.bands===1)s.bands=0;
+  if(!['full','short','line'].includes(s.curInfo))s.curInfo='full';if(!['voice','all'].includes(s.nr.who))s.nr.who='voice';if(!['side','cap'].includes(s.nr.pos))s.nr.pos='side';if(!['tune','channel'].includes(s.nr.colorBy))s.nr.colorBy='tune';s.nr.size=Math.max(0.6,Math.min(2.5,+s.nr.size||1));
+  s.tab=({home:'view',sources:'inputs',analysis:'setup',display:'colours',waterfall:'colours',voice:'sing',help:'setup'})[s.tab]||s.tab;if(!TABS.find(t=>t[0]===s.tab))s.tab='view';delete s.panel;
   s.toneOn=false;return s}
 function migrateV2(o){const s={};
   for(const k of['a4','tol','root','scale','guides','top','floor','tilt','lineMode','fill','peaks','harm','semis','wfLayout','blend','wfBasis','speed','gamma','vch','vClar','vGate','target','hFollow','hCount','hTarget','hCents','formants','vtype','refNote','refWave','refVol','N','pad','win','cq','tips','panel'])if(o[k]!==undefined)s[k]=o[k];
@@ -315,6 +306,8 @@ function migrateV2(o){const s={};
       routes.push({s:src.id,p:-1,d:i});if(['demo','demov','file'].includes(type)&&!routes.find(r=>r.s===src.id&&r.d==='out'))routes.push({s:src.id,p:-1,d:'out'})});
     if(srcs.length){s.srcs=srcs;s.routes=routes.concat([{s:'piano',p:-1,d:'out'},{s:'tone',p:-1,d:'out'}])}}
   return s}
+function migrate42(s){if(!MOBILE)return;const sys=s.srcs.filter(x=>x.type==='system').map(x=>x.id);s.srcs=s.srcs.filter(x=>x.type!=='system');s.routes=s.routes.filter(r=>!sys.includes(r.s));
+  if(!s.srcs.find(x=>x.type==='spk')){s.srcs.splice(Math.max(0,s.srcs.findIndex(x=>x.type==='piano')),0,{id:'spk',type:'spk',nch:2});let c=1;if(s.routes.some(r=>r.d===1)){c=null;for(let k=1;k<CHN;k++)if(!s.routes.some(r=>r.d===k)){c=k;break}}if(c!==null){s.routes.push({s:'spk',p:-1,d:c});s.ch[c].on=true;s.ch[c].trail=false}}}
 const LSK='pianoSpec4';
 function serialize(name){const s=clone(S);for(const k of TRANSIENT)delete s[k];return JSON.stringify({format:'piano-spectrometer-setup',formatVersion:1,app:'Piano Spectrometer '+APPVER,saved:new Date().toISOString(),name:name||'Current settings',settings:s},null,2)}
 function parseSetup(text){const o=JSON.parse(text);if(o&&o.format==='piano-spectrometer-setup'&&o.settings&&typeof o.settings==='object')return{name:o.name||'',settings:o.settings};
@@ -322,7 +315,7 @@ function parseSetup(text){const o=JSON.parse(text);if(o&&o.format==='piano-spect
 let S=normalize({}),saveT=null;
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{const t=serialize('Current settings');try{localStorage.setItem(LSK,t)}catch(e){}if(HOST)HOST.writeSettings(t).catch(()=>{})},400)}
 async function loadInitial(){let t=null;if(HOST){try{t=await HOST.readSettings()}catch(e){}}if(!t){try{t=localStorage.getItem(LSK)}catch(e){}}
-  if(t){try{return normalize(parseSetup(t).settings)}catch(e){console.warn(e)}}
+  if(t){try{const raw=parseSetup(t).settings,s=normalize(raw);if(!(raw.ver>=42))migrate42(s);s.ver=42;return s}catch(e){console.warn(e)}}
   let v2=null;try{v2=JSON.parse(localStorage.getItem('pianoSpec3')||'null')}catch(e){}return normalize(v2?migrateV2(v2):{})}
 const GP=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],S);
 function SP(p,v){const a=p.split('.');let o=S;for(let i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
@@ -340,6 +333,19 @@ const hex2rgb=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h
 const rgb2hex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
 const rgba=(h,a)=>{const c=hex2rgb(h);return`rgba(${c[0]},${c[1]},${c[2]},${a})`};
 function sampleStops(st,t){const n=st.length-1,k=Math.min(n-1,Math.floor(t*n)),u=t*n-k,a=hex2rgb(st[k]),b=hex2rgb(st[k+1]);return a.map((v,i)=>v+(b[i]-v)*u)}
+const s2l=v=>{v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)},l2s=v=>255*(v<=0.0031308?12.92*v:1.055*Math.pow(Math.max(0,v),1/2.4)-0.055);
+function toOk(c){const r=s2l(c[0]),g=s2l(c[1]),b=s2l(c[2]),l=Math.cbrt(0.4122214708*r+0.5363325363*g+0.0514459929*b),m=Math.cbrt(0.2119034982*r+0.6806995451*g+0.1073969566*b),s=Math.cbrt(0.0883024619*r+0.2817188376*g+0.6299787005*b);return[0.2104542553*l+0.793617785*m-0.0040720468*s,1.9779984951*l-2.428592205*m+0.4505937099*s,0.0259040371*l+0.7827717662*m-0.808675766*s]}
+function fromOk(o){const l=Math.pow(o[0]+0.3963377774*o[1]+0.2158037573*o[2],3),m=Math.pow(o[0]-0.1055613458*o[1]-0.0638541728*o[2],3),s=Math.pow(o[0]-0.0894841775*o[1]-1.291485548*o[2],3);return[l2s(4.0767416621*l-3.3077115913*m+0.2309699292*s),l2s(-1.2684380046*l+2.6097574011*m-0.3413193965*s),l2s(-0.0041960863*l-0.7034186147*m+1.707614701*s)].map(v=>clamp(v,0,255))}
+function toHsv(c){const r=c[0]/255,g=c[1]/255,b=c[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=NaN;if(d>1e-4){h=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,mx?d/mx:0,mx]}
+function fromHsv(h,s,v){h=((h%360)+360)%360;const c=v*s,x=c*(1-Math.abs((h/60)%2-1)),m=v-c,k=Math.floor(h/60),t=[[c,x,0],[x,c,0],[0,c,x],[0,x,c],[x,0,c],[c,0,x]][k%6];return[(t[0]+m)*255,(t[1]+m)*255,(t[2]+m)*255]}
+/* colour of a waterfall gradient at level t (0 = quiet, 1 = loud) using the chosen blend mode and banding */
+function sampleGrad(st,t){t=clamp(t,0,1);const B=S.bands;if(B>1)t=Math.min(B-1,Math.floor(t*B))/(B-1);const md=S.gradMode;if(md==='soft')t=Math.sqrt(t);else if(md==='hard')t=t*t;
+  const n=st.length-1,k=Math.min(n-1,Math.floor(t*n));let u=t*n-k;const a=hex2rgb(st[k]),b=hex2rgb(st[k+1]);
+  if(md==='smooth')u=u*u*(3-2*u);
+  if(md==='oklab'){const A=toOk(a),Bk=toOk(b);return fromOk(A.map((v,i)=>v+(Bk[i]-v)*u))}
+  if(md==='hue'){const A=toHsv(a),Bh=toHsv(b);let h0=A[0],h1=Bh[0];if(isNaN(h0))h0=isNaN(h1)?0:h1;if(isNaN(h1))h1=h0;let dh=h1-h0;if(dh>180)dh-=360;if(dh<-180)dh+=360;return fromHsv(h0+dh*u,A[1]+(Bh[1]-A[1])*u,A[2]+(Bh[2]-A[2])*u)}
+  return a.map((v,i)=>v+(b[i]-v)*u)}
+function gradCss(c){const st=getStops(c),a=[];for(let i=0;i<=32;i++)a.push(rgb2hex(sampleGrad(st,i/32)));return`linear-gradient(90deg,${a.join(',')})`}
 function getStops(c){const ch=S.ch[c];return ch.preset==='custom'&&ch.stops?ch.stops:PRESETS[ch.preset]||PRESETS.fire}
 function stops4(c){const ch=S.ch[c];if(ch.preset==='custom'&&ch.stops)return ch.stops;const st=getStops(c);return[0,1/3,2/3,1].map(t=>rgb2hex(sampleStops(st,t)))}
 function inScale(m){const sc=SCALES[S.scale];return!!sc&&sc.includes((((Math.round(m)-S.root)%12)+12)%12)}
@@ -348,7 +354,7 @@ function parseNote(s){s=String(s).trim();const m=s.match(/^([A-Ga-g])\s*([#♯b�
 const srcById=id=>S.srcs.find(s=>s.id===id);
 function portName(s,p){if(p<0)return s.nch>1?'Mix':'Out';return s.nch===2?(p?'R':'L'):'Ch '+(p+1)}
 function srcShort(s){if(!s)return'?';if(s.type==='mic'){const d=devs.find(x=>x.id===s.dev);return d?d.label.replace(/\s*\(.*?\)\s*$/,'').slice(0,22):(s.devLabel?s.devLabel.slice(0,22):'Microphone')}
-  if(s.type==='file'){const rt=RT[s.id];return rt&&rt.fname?rt.fname.slice(0,22):'Audio file'}return{system:IS_ELECTRON?'Windows sound':'System sound',demo:'Piano demo',demov:'Singer demo',piano:'Piano keys',tone:'Reference tone'}[s.type]}
+  if(s.type==='file'){const rt=RT[s.id];return rt&&rt.fname?rt.fname.slice(0,22):'Audio file'}return{spk:MOBILE?'Phone speaker':'App speaker',system:IS_ELECTRON?'Windows sound':'System sound',demo:'Piano demo',demov:'Singer demo',piano:'Piano keys',tone:'Reference tone'}[s.type]}
 function chLabel(c){const r=S.routes.filter(r=>r.d===c);if(!r.length)return'no input';return r.map(x=>{const s=srcById(x.s);return srcShort(s)+(x.p>=0?' '+portName(s,x.p):'')}).join(' + ')}
 
 /* ================= frequency-axis scaling ================= */
@@ -369,7 +375,7 @@ const RING=1<<21,MASK=RING-1,NMIN=1024,QMIN=-180,QSTEP=200/254,RES=40,U0=0;
 let ac=null,sr=48000,cap=null,merger=null,chIn=[],rings=Array(CHN).fill(null),wpos=0,totalS=0,pendBlocks=0;
 const chRms=new Float32Array(CHN).fill(-120),RT={},liveCh=Array(CHN).fill(false);let routeNodes=[];
 const V={lo:20.5,hi:108.5,cursor:null,paused:false,running:false};
-let devs=[],pianoBus=null,pianoOut=null,pianoDry=null,pianoWet=null,pianoVolG=null,toneOut=null;
+let devs=[],pianoBus=null,pianoOut=null,pianoDry=null,pianoWet=null,pianoVolG=null,toneOut=null,spkBus=null;
 async function ensureCtx(){
   if(ac){if(ac.state==='suspended')await ac.resume();return}
   const AC=window.AudioContext||window.webkitAudioContext;
@@ -387,7 +393,8 @@ async function ensureCtx(){
   pianoBus=ac.createGain();pianoDry=ac.createGain();pianoWet=ac.createGain();const conv=ac.createConvolver();conv.buffer=makeIR();pianoVolG=ac.createGain();const lim=ac.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=2;lim.ratio.value=20;lim.attack.value=0.002;lim.release.value=0.15;pianoOut=ac.createGain();
   pianoBus.connect(pianoDry);pianoBus.connect(conv);conv.connect(pianoWet);pianoDry.connect(pianoVolG);pianoWet.connect(pianoVolG);pianoVolG.connect(lim);lim.connect(pianoOut);setPianoMix();
   toneOut=ac.createGain();
-  RT.piano={out:pianoOut,live:true,nch:2,nodes:[]};RT.tone={out:toneOut,live:true,nch:1,nodes:[]};makeSplit('piano');makeSplit('tone');
+  spkBus=ac.createGain();spkBus.channelCount=2;spkBus.channelCountMode='explicit';spkBus.connect(ac.destination);
+  RT.piano={out:pianoOut,live:true,nch:2,nodes:[]};RT.tone={out:toneOut,live:true,nch:1,nodes:[]};RT.spk=Object.assign(RT.spk||{},{out:spkBus,live:true,nch:2,nodes:[],split:null});makeSplit('piano');makeSplit('tone');makeSplit('spk');spkAttach();
   setupAnalysis();rebuildRouting();startPianoPrerender();if(S.toneOn)startDrone();
 }
 function onBlock(b){
@@ -399,7 +406,7 @@ function onBlock(b){
 }
 async function rebuildCtx(){const was=V.running;stopDrone();for(const s of S.srcs)closeSource(s.id);V.running=false;
   if(ac){try{await ac.close()}catch(e){}ac=null}
-  for(const id in RT){const rt=RT[id];if(rt.el){rt.elSrc=null}if(id==='piano'||id==='tone')delete RT[id]}PN.cache.clear();routeNodes=[];
+  for(const id in RT){const rt=RT[id];if(rt.el&&rt.elSrc){const o=rt.el,n=document.createElement('audio');n.controls=true;n.preload='auto';n.loop=o.loop;if(o.src){n.src=o.src;try{n.currentTime=o.currentTime}catch(e){}}o.pause();o.remove();rt.el=n;rt.elSrc=null}if(id==='piano'||id==='tone')delete RT[id]}PN.cache.clear();routeNodes=[];
   if(was)await startAll();else{await ensureCtx()}refreshTop()}
 function srcNeeded(s){return S.routes.some(r=>r.s===s.id&&(r.d==='out'||S.ch[r.d].on))}
 async function startAll(){await ensureCtx();V.running=true;hideMsg();wake(true);
@@ -408,13 +415,13 @@ async function startAll(){await ensureCtx();V.running=true;hideMsg();wake(true);
   rebuildRouting();refreshTop();if(S.ribbon)buildRibbon()}
 async function stopAll(){for(const s of S.srcs)closeSource(s.id);V.running=false;wake(false);rebuildRouting();refreshTop();if(S.ribbon)buildRibbon()}
 async function openSource(s){
-  if(s.type==='piano'||s.type==='tone')return;await ensureCtx();
+  if(s.type==='piano'||s.type==='tone'||s.type==='spk')return;await ensureCtx();
   let rt=RT[s.id];if(rt&&rt.live)return;rt=RT[s.id]=Object.assign(rt||{},{live:false,err:'',nodes:[],timer:null});
   try{
     if(s.type==='mic'){
       if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Microphones need the Windows app or an https page');
       let dev=s.dev;if(dev&&devs.length&&!devs.find(d=>d.id===dev)&&s.devLabel){const m=devs.find(d=>d.label===s.devLabel);dev=m?m.id:''}
-      const a={echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:8}};if(dev)a.deviceId={exact:dev};
+      const a={echoCancellation:!!s.aec,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:s.aec?1:8}};if(dev)a.deviceId={exact:dev};
       let st;try{st=await navigator.mediaDevices.getUserMedia({audio:a})}catch(e){if(dev){delete a.deviceId;st=await navigator.mediaDevices.getUserMedia({audio:a})}else throw e}
       rt.stream=st;rt.out=ac.createMediaStreamSource(st);const tr=st.getAudioTracks()[0],set=tr.getSettings();setNch(s,set.channelCount||1);
       if(set.deviceId&&!s.dev){}if(tr.label&&s.dev)s.devLabel=tr.label;listDevices();
@@ -434,7 +441,7 @@ async function openSource(s){
 function makeSplit(id){const rt=RT[id],s=srcById(id);if(!rt||!rt.out)return;const n=(s&&s.nch)||rt.nch||1;rt.nch=n;if(rt.split){try{rt.out.disconnect(rt.split)}catch(e){}rt.split=null}
   if(n>1){rt.split=ac.createChannelSplitter(n);rt.out.connect(rt.split)}}
 function setNch(s,n){n=clamp(n|0,1,8);if(s.nch!==n){s.nch=n;save();graphDirty=true}}
-function closeSource(id){const rt=RT[id];if(!rt||id==='piano'||id==='tone')return;rt.live=false;
+function closeSource(id){const rt=RT[id];if(!rt||id==='piano'||id==='tone')return;if(id==='spk'){if(rt.el)rt.el.pause();return}rt.live=false;
   if(rt.stream){rt.stream.getTracks().forEach(t=>t.stop());rt.stream=null}
   if(rt.timer){clearInterval(rt.timer);rt.timer=null}
   (rt.nodes||[]).forEach(n=>{try{n.stop&&n.stop()}catch(e){}try{n.disconnect()}catch(e){}});rt.nodes=[];
@@ -445,25 +452,31 @@ function rebuildRouting(){
   if(!ac)return;
   for(const r of routeNodes){try{r.from.disconnect(r.g,r.o)}catch(e){}try{r.g.disconnect()}catch(e){}}routeNodes=[];liveCh.fill(false);
   for(const r of S.routes){const s=srcById(r.s),rt=RT[r.s];if(!s||!rt||!rt.live||!rt.out)continue;let dest;
-    if(r.d==='out')dest=ac.destination;else{if(!V.running||!S.ch[r.d].on)continue;dest=chIn[r.d];liveCh[r.d]=true}
+    if(r.d==='out')dest=spkBus||ac.destination;else{if(!V.running||!S.ch[r.d].on)continue;dest=chIn[r.d];liveCh[r.d]=true}
     let from=rt.out,o=0;if(r.p>=0){if(!rt.split||r.p>=rt.nch)continue;from=rt.split;o=r.p}
     const g=ac.createGain();from.connect(g,o);g.connect(dest);routeNodes.push({from,g,o})}
   for(let c=0;c<CHN;c++)if(liveCh[c]&&S.ch[c].on){if(!rings[c])rings[c]=new Float32Array(RING);if(!hist[c]&&NM)hist[c]=new Uint8Array(HIST*NM)}
   renderChips();renderPlayers();graphStatus();wfDirty=true;
 }
-async function routesChanged(){save();if(ac){if(V.running)for(const s of S.srcs)if(srcNeeded(s)&&!(RT[s.id]&&RT[s.id].live))await openSource(s);rebuildRouting()}renderChips();if(S.tab==='sources'&&S.ribbon)buildRibbon()}
+async function routesChanged(){save();if(ac){if(V.running)for(const s of S.srcs)if(srcNeeded(s)&&!(RT[s.id]&&RT[s.id].live))await openSource(s);rebuildRouting()}renderChips();if(S.tab==='inputs'&&S.ribbon)buildRibbon()}
 async function getSystemAudio(){let err;
   if(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia){try{return await navigator.mediaDevices.getDisplayMedia({audio:true,video:{width:{max:320},height:{max:240},frameRate:{max:1}}})}catch(e){err=e;if(!IS_ELECTRON)throw e}}
   try{return await navigator.mediaDevices.getUserMedia({audio:{mandatory:{chromeMediaSource:'desktop'}},video:{mandatory:{chromeMediaSource:'desktop',maxWidth:320,maxHeight:240,maxFrameRate:1}}})}catch(e){throw err||e}}
 async function listDevices(){try{const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='audioinput'&&x.deviceId!=='default'&&x.deviceId!=='communications');
   const nd=d.map((x,k)=>({id:x.deviceId,label:x.label||('Microphone '+(k+1))}));if(JSON.stringify(nd)!==JSON.stringify(devs)){devs=nd;graphDirty=true;renderChips()}}catch(e){}}
+/* the speaker output source: everything this app plays (songs, piano, tone, files) is analysed exactly as it leaves the speaker */
+function spkAttach(){const rt=RT.spk;if(!rt||!ac||!spkBus||!rt.el||!rt.el.src)return;if(!rt.elSrc){rt.elSrc=ac.createMediaElementSource(rt.el);rt.elSrc.connect(spkBus)}}
+function chooseSong(){const fi=$('fileIn');fi.onchange=async()=>{const f=fi.files[0];fi.value='';if(!f)return;await ensureCtx();const rt=RT.spk||(RT.spk={live:true,nodes:[],nch:2});
+  if(!rt.el){rt.el=document.createElement('audio');rt.el.controls=true;rt.el.preload='auto'}if(rt.el.src)URL.revokeObjectURL(rt.el.src);rt.el.src=URL.createObjectURL(f);rt.fname=f.name;spkAttach();
+  if(!srcById('spk'))addSource('spk');if(!V.running)await startAll();rt.el.play().catch(()=>{});renderPlayers();if(S.tab==='inputs'&&S.ribbon)buildRibbon()};fi.click()}
 function openFileFor(s){const fi=$('fileIn');fi.onchange=async()=>{const f=fi.files[0];fi.value='';if(!f)return;await ensureCtx();
   const rt=RT[s.id]||(RT[s.id]={live:false,nodes:[]});if(!rt.el){rt.el=document.createElement('audio');rt.el.controls=true}
   if(rt.el.src)URL.revokeObjectURL(rt.el.src);rt.el.src=URL.createObjectURL(f);rt.fname=f.name;rt.err='';
-  if(!V.running)await startAll();else{closeSource(s.id);await openSource(s);rebuildRouting()}renderPlayers();if(S.tab==='sources')buildRibbon()};fi.click()}
+  if(!V.running)await startAll();else{closeSource(s.id);await openSource(s);rebuildRouting()}renderPlayers();if(S.tab==='inputs'&&S.ribbon)buildRibbon()};fi.click()}
 function renderPlayers(){const p=$('players');p.innerHTML='';let any=false;
-  for(const s of S.srcs){const rt=RT[s.id];if(s.type!=='file'||!rt||!rt.el||!rt.el.src)continue;any=true;const d=document.createElement('div');d.className='pl';
-    const cols=S.routes.filter(r=>r.s===s.id&&r.d!=='out').map(r=>`<span style="color:${S.ch[r.d].line}">●</span>`).join('');d.innerHTML=`${cols}<span>${rt.fname}</span>`;d.appendChild(rt.el);p.appendChild(d)}
+  for(const s of S.srcs){const rt=RT[s.id];if((s.type!=='file'&&s.type!=='spk')||!rt||!rt.el||!rt.el.src)continue;any=true;const d=document.createElement('div');d.className='pl';
+    const cols=S.routes.filter(r=>r.s===s.id&&r.d!=='out').map(r=>`<span style="color:${S.ch[r.d].line}">●</span>`).join('');d.innerHTML=`${cols}<span>${s.type==='spk'?'🔊 ':''}${(rt.fname||'').slice(0,MOBILE?18:40)}</span>`;d.appendChild(rt.el);
+    if(s.type==='spk'){const x=document.createElement('button');x.className='mini';x.textContent='✕';x.dataset.tip='Close song|Stops the song and hides this player.';x.onclick=()=>{rt.el.pause();URL.revokeObjectURL(rt.el.src);rt.el.removeAttribute('src');rt.el.load();rt.fname='';renderPlayers()};d.appendChild(x)}p.appendChild(d)}
   const was=p.classList.contains('show');p.classList.toggle('show',any);if(was!==any)requestAnimationFrame(resize)}
 /* demos */
 function startDemoPiano(rt){const seq=[[36,48,52,55],[60],[64],[67],[72],[76],[79],[84],[33,45,57,60,64],[21],[28],[69],[81],[93],[29,41,53,57,60],[65,69,72],[100],[108]];
@@ -703,14 +716,14 @@ function formants(){const c=S.vch;if(!chLive(c)||isNaN(lastP[c]))return;const D=
 /* ================= panels & layout ================= */
 const stage=$('stage'),panelEl={},cv={},ctx={},PIDS=['spec','freq','keys','wf'];
 for(const id of PIDS){const p=document.createElement('div');p.className='panel';p.dataset.id=id;const c=document.createElement('canvas');const g=document.createElement('div');g.className='grip';g.textContent='⠿ '+PNAME[id];
-  g.dataset.tip=PNAME[id]+'|Drag this handle to move the panel. Drag the bars between panels to resize them. Show, hide and size panels in Home ▸ Layout.';p.append(c,g);panelEl[id]=p;cv[id]=c;ctx[id]=c.getContext('2d')}
+  g.dataset.tip=PNAME[id]+'|Drag this handle to move the panel. Drag the bars between panels to resize them. Show, hide and size panels in View ▸ Panels.';p.append(c,g);panelEl[id]=p;cv[id]=c;ctx[id]=c.getContext('2d')}
 const sg=document.createElement('canvas'),xsg=sg.getContext('2d');let wfImg=null,WFW=0,WFH=0,TL=0;
 const visPanels=()=>S.layout.filter(p=>p.show);
 function fillId(){const v=visPanels();return(v.find(p=>p.fill)||v[v.length-1]||{}).id}
 function buildStage(){const vert=VERT(),msg=$('msg'),dl=$('dropLine');stage.innerHTML='';stage.classList.toggle('rot',vert);dl.classList.toggle('v',vert);const v=visPanels(),fid=fillId();
   v.forEach((p,i)=>{if(i>0){const s=document.createElement('div');s.className='split'+(vert?' v':'');s.dataset.i=i-1;s.dataset.tip='Resize|Drag to resize the panels on either side.';stage.appendChild(s)}
     const el=panelEl[p.id];el.classList.toggle('fill',p.id===fid);el.style.height='';el.style.width='';if(p.id!==fid){const cap=MOBILE?(vert?innerWidth:innerHeight-90)*({spec:0.32,freq:0.07,keys:0.15,wf:0.55}[p.id]):4000;if(vert)el.style.width=clamp(Math.min(p.w,cap),PMIN[p.id],4000)+'px';else el.style.height=clamp(Math.min(p.h,cap),PMIN[p.id],4000)+'px'}stage.appendChild(el)});
-  if(!v.length){const d=document.createElement('div');d.className='txtnote';d.style.padding='20px';d.textContent='All panels are hidden — turn one on in Home ▸ Layout.';stage.appendChild(d)}
+  if(!v.length){const d=document.createElement('div');d.className='txtnote';d.style.padding='20px';d.textContent='All panels are hidden — turn one on in View ▸ Panels.';stage.appendChild(d)}
   stage.append(msg,dl);requestAnimationFrame(resize)}
 function resize(){dpr=Math.min(window.devicePixelRatio||1,MOBILE?2:4);const vert=VERT(),vis=new Set(visPanels().map(p=>p.id)),dims={};
   for(const id of PIDS){if(!vis.has(id)){dims[id]=[0,0];continue}const r=cv[id].getBoundingClientRect();dims[id]=[Math.max(1,Math.round(r.width*dpr)),Math.max(1,Math.round(r.height*dpr))]}
@@ -720,18 +733,17 @@ function resize(){dpr=Math.min(window.devicePixelRatio||1,MOBILE?2:4);const vert
   if(fl!==W||!colMax.length){W=fl;colMax=[...Array(CHN)].map(()=>new Float32Array(W).fill(-300));colMin=colMax.map(()=>new Float32Array(W).fill(-300));hold=colMax.map(()=>new Float32Array(W).fill(-300));avg=colMax.map(()=>new Float32Array(W).fill(-300));
     dLv=new Uint8Array(W);dB0=new Float64Array(W);dB1=new Float64Array(W);dT=new Float32Array(W)}
   sg.width=Math.max(1,WFW);sg.height=Math.max(1,WFH);wfImg=xsg.createImageData(sg.width,sg.height);
-  for(const c of document.querySelectorAll('#vpanel canvas')){const r=c.getBoundingClientRect();c.width=Math.max(2,Math.round(r.width*dpr));c.height=Math.max(2,Math.round(r.height*dpr))}
   clampView();mapsDirty=true;wfDirty=true;if(ac&&V.paused&&NM){rebuildMaps();updateLevels(true);computeDisplay()}}
-new ResizeObserver(()=>requestAnimationFrame(resize)).observe(stage);new ResizeObserver(()=>requestAnimationFrame(resize)).observe($('vpanel'));
+new ResizeObserver(()=>requestAnimationFrame(resize)).observe(stage);
 const tbls=[...Array(CHN)].map(()=>new Uint8Array(256*3));
-function buildTables(){for(let c=0;c<CHN;c++){const st=getStops(c),t=tbls[c];for(let q=1;q<256;q++){const d=QMIN+(q-1)*QSTEP;let u=clamp((d-S.floor)/(S.top-S.floor),0,1);u=Math.pow(u,S.gamma);const col=sampleStops(st,u);t[q*3]=col[0];t[q*3+1]=col[1];t[q*3+2]=col[2]}}wfDirty=true}
+function buildTables(){for(let c=0;c<CHN;c++){const st=getStops(c),t=tbls[c];for(let q=1;q<256;q++){const d=QMIN+(q-1)*QSTEP;let u=clamp((d-S.floor)/(S.top-S.floor),0,1);u=Math.pow(u,S.gamma);const col=sampleGrad(st,u);t[q*3]=col[0];t[q*3+1]=col[1];t[q*3+2]=col[2]}}wfDirty=true}
 /* splitter + reorder (works in both orientations) */
 stage.addEventListener('pointerdown',e=>{const vert=VERT();
   const sp=e.target.closest('.split');
   if(sp){e.preventDefault();sp.setPointerCapture(e.pointerId);sp.classList.add('drag');const v=visPanels(),i=+sp.dataset.i,fid=fillId(),a=v[i],b=v[i+1],tgt=a.id!==fid?a:b,sign=a.id!==fid?1:-1,key=vert?'w':'h',
       r0=panelEl[tgt.id].getBoundingClientRect(),h0=vert?r0.width:r0.height,p0=vert?e.clientX:e.clientY,sr0=stage.getBoundingClientRect(),maxS=(vert?sr0.width:sr0.height)-60;
     const mv=ev=>{tgt[key]=Math.round(clamp(h0+sign*((vert?ev.clientX:ev.clientY)-p0),PMIN[tgt.id],maxS));panelEl[tgt.id].style[vert?'width':'height']=tgt[key]+'px'};
-    const up=()=>{sp.classList.remove('drag');sp.removeEventListener('pointermove',mv);sp.removeEventListener('pointerup',up);save();if(S.tab==='home'&&S.ribbon)buildRibbon()};sp.addEventListener('pointermove',mv);sp.addEventListener('pointerup',up);return}
+    const up=()=>{sp.classList.remove('drag');sp.removeEventListener('pointermove',mv);sp.removeEventListener('pointerup',up);save();if(S.tab==='view'&&S.ribbon)buildRibbon()};sp.addEventListener('pointermove',mv);sp.addEventListener('pointerup',up);return}
   const gr=e.target.closest('.grip');
   if(gr){e.preventDefault();e.stopPropagation();gr.setPointerCapture(e.pointerId);const id=gr.parentElement.dataset.id,dl=$('dropLine');let target=null;
     const mv=ev=>{const v=visPanels(),st=stage.getBoundingClientRect(),pos=vert?ev.clientX:ev.clientY;let idx=v.length;
@@ -739,7 +751,7 @@ stage.addEventListener('pointerdown',e=>{const vert=VERT();
       const ref=idx<v.length?panelEl[v[idx].id].getBoundingClientRect():null,last=panelEl[v[v.length-1].id].getBoundingClientRect();dl.style.display='block';
       if(vert){dl.style.top='0';dl.style.left=((ref?ref.left:last.right)-st.left-1)+'px'}else{dl.style.left='0';dl.style.top=((ref?ref.top:last.bottom)-st.top-1)+'px'}};
     const up=()=>{dl.style.display='none';gr.removeEventListener('pointermove',mv);gr.removeEventListener('pointerup',up);if(target===null)return;const v=visPanels().map(p=>p.id),from=v.indexOf(id);v.splice(from,1);v.splice(target>from?target-1:target,0,id);
-      const hidden=S.layout.filter(p=>!p.show);S.layout=v.map(x=>S.layout.find(p=>p.id===x)).concat(hidden);save();buildStage();if(S.tab==='home'&&S.ribbon)buildRibbon()};
+      const hidden=S.layout.filter(p=>!p.show);S.layout=v.map(x=>S.layout.find(p=>p.id===x)).concat(hidden);save();buildStage();if(S.tab==='view'&&S.ribbon)buildRibbon()};
     gr.addEventListener('pointermove',mv);gr.addEventListener('pointerup',up)}},true);
 
 /* ================= drawing ================= */
@@ -806,10 +818,11 @@ function drawSpectrum(){if(!HS)return;const g=ctx.spec;beginPanel(g,cv.spec.widt
     g.restore()}}
   endPanel(g)}
 function drawCursor(g){cursorBtns.spec=null;if(V.cursor===null)return null;const x=Math.round(X(V.cursor))+0.5;if(x<0||x>W)return null;g.strokeStyle='#7fd3ff';g.lineWidth=1.5*dpr;g.beginPath();g.moveTo(x,0);g.lineTo(x,HS);g.stroke();
-  const f=m2f(V.cursor),xi=clamp(Math.round(x),0,W-1),lines=[{t:fmtHz(f),c:'#bfe9ff'},{t:noteName(V.cursor)+' '+centsStr((V.cursor-Math.round(V.cursor))*100),c:'#7fd3ff'}];
-  if(ac&&NM&&dLv){for(let c=0;c<CHN;c++){if(!shownSpec(c))continue;const v=colMax[c][xi];lines.push({t:CHL[c]+'  '+(v>=S.floor?v.toFixed(1)+' dB':'— dB'),c:S.ch[c].line});if(v>=S.floor){g.fillStyle=S.ch[c].line;g.beginPath();g.arc(x,yOf(v),3.5*dpr,0,Math.PI*2);g.fill()}}
-    const n=nOf(dLv[xi]);lines.push({t:`FFT ${fmtN(n)} · ${fmtT(n/sr)} · Δf ${(sr/n).toFixed(2)} Hz`,c:'#8aa6b8'})}
-  const res=RV?boxP(g,lines,RF?CWp:4*dpr,W-x,'#7fd3ff','u','🎹  Play this pitch'):boxP(g,lines,x,4*dpr,'#7fd3ff','r','🎹  Play this pitch');cursorBtns.spec=res.b;return res.r}
+  const ci=S.curInfo,f=m2f(V.cursor),xi=clamp(Math.round(x),0,W-1),lines=ci==='line'?[]:[{t:fmtHz(f),c:'#bfe9ff'},{t:noteName(V.cursor)+' '+centsStr((V.cursor-Math.round(V.cursor))*100),c:'#7fd3ff'}];
+  if(ac&&NM&&dLv&&ci!=='line'){for(let c=0;c<CHN;c++){if(!shownSpec(c))continue;const v=colMax[c][xi];if(ci==='full')lines.push({t:CHL[c]+'  '+(v>=S.floor?v.toFixed(1)+' dB':'— dB'),c:S.ch[c].line});if(v>=S.floor){g.fillStyle=S.ch[c].line;g.beginPath();g.arc(x,yOf(v),3.5*dpr,0,Math.PI*2);g.fill()}}
+    if(ci==='full'){const n=nOf(dLv[xi]);lines.push({t:`FFT ${fmtN(n)} · ${fmtT(n/sr)} · Δf ${(sr/n).toFixed(2)} Hz`,c:'#8aa6b8'})}}
+  if(!lines.length&&!S.curPlay)return null;const bt=S.curPlay?(lines.length?'🎹  Play this pitch':'🎹 Play'):null;
+  const res=RV?boxP(g,lines,RF?CWp:4*dpr,W-x,'#7fd3ff','u',bt):boxP(g,lines,x,4*dpr,'#7fd3ff','r',bt);cursorBtns.spec=res.b;return res.r}
 function freqTicks(lo,hi){const out=[];if(hi/lo>2.2){for(let d=Math.floor(Math.log10(lo));d<=Math.ceil(Math.log10(hi));d++){const b=Math.pow(10,d);for(let m=1;m<10;m++){const f=m*b;if(f>=lo&&f<=hi)out.push({f,major:m===1||m===2||m===5,pri:m===1?0:m===5?1:m===2?2:3+m})}}}
   else{const raw=(hi-lo)/8,p=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,5,10].map(k=>k*p).find(s=>s>=raw)||10*p;for(let f=Math.ceil(lo/st)*st;f<=hi;f+=st)out.push({f,major:true,pri:Math.abs(f/(st*5)-Math.round(f/(st*5)))<1e-6?0:1});
     const ms=st/5;for(let f=Math.ceil(lo/ms)*ms;f<=hi;f+=ms)if(Math.abs(f/st-Math.round(f/st))>1e-6)out.push({f,major:false,pri:99})}return out}
@@ -820,20 +833,20 @@ function drawFreq(){if(!HF)return;const g=ctx.freq,cw=cv.freq.width,ch=cv.freq.h
   if(!vert){let top=0;
     if(S.fftBand&&ac&&dLv&&NM){const bh=Math.max(3*dpr,Math.round(ch*0.22));for(let x=0;x<W;x++){g.fillStyle=band(clamp((Math.log2(nOf(dLv[x]))-10)/9,0,1));g.fillRect(x,0,1,bh)}top=bh}
     for(const t of ticks){const x=Math.round(X(f2m(t.f)))+0.5;g.fillStyle=t.major?'rgba(230,228,245,0.8)':'rgba(160,158,180,0.4)';g.fillRect(x-dpr*0.5,top,dpr,(t.major?0.38:0.2)*(ch-top))}
-    g.textBaseline='bottom';const placed=[];if(V.cursor!==null){const x=X(V.cursor),w=g.measureText(fmtHz(m2f(V.cursor))).width+8*dpr,bx=clamp(x-w/2,1,W-w-1);placed.push([bx,bx+w])}
+    g.textBaseline='bottom';const placed=[];if(V.cursor!==null&&S.curInfo!=='line'){const x=X(V.cursor),w=g.measureText(fmtHz(m2f(V.cursor))).width+8*dpr,bx=clamp(x-w/2,1,W-w-1);placed.push([bx,bx+w])}
     for(const t of ticks.filter(t=>t.pri<50).sort((a,b)=>a.pri-b.pri)){const x=X(f2m(t.f)),s=fmtTick(t.f),w=g.measureText(s).width,x0=x-w/2;if(x0<2||x0+w>W-2)continue;if(placed.some(p=>x0<p[1]+6*dpr&&x0+w>p[0]-6*dpr))continue;placed.push([x0,x0+w]);g.fillStyle=t.pri===0?'#e8e6f5':'#a9a7c0';g.fillText(s,x0,ch-2*dpr)}
     g.fillStyle='#6d6b86';g.textAlign='right';g.fillText('Hz',W-3*dpr,ch-2*dpr);g.textAlign='left';
     if(VS.lo!==null){const x0=X(VS.lo-0.5),x1=X(VS.hi+0.5);g.fillStyle=rgba(S.ch[S.vch].line,0.9);g.fillRect(x0,top,x1-x0,2.5*dpr)}
-    if(V.cursor!==null){const x=X(V.cursor);if(x>=0&&x<=W){g.fillStyle='#7fd3ff';g.beginPath();g.moveTo(x,top);g.lineTo(x-4*dpr,top+6*dpr);g.lineTo(x+4*dpr,top+6*dpr);g.fill();const s=fmtHz(m2f(V.cursor)),w=g.measureText(s).width+8*dpr,bx=clamp(x-w/2,1,W-w-1);
+    if(V.cursor!==null){const x=X(V.cursor);if(x>=0&&x<=W){g.fillStyle='#7fd3ff';g.beginPath();g.moveTo(x,top);g.lineTo(x-4*dpr,top+6*dpr);g.lineTo(x+4*dpr,top+6*dpr);g.fill();if(S.curInfo==='line')return;const s=fmtHz(m2f(V.cursor)),w=g.measureText(s).width+8*dpr,bx=clamp(x-w/2,1,W-w-1);
       g.fillStyle='rgba(6,20,30,0.95)';g.fillRect(bx,ch-(fs+4)*dpr,w,(fs+4)*dpr);g.fillStyle='#7fd3ff';g.fillText(s,bx+4*dpr,ch-2*dpr)}}return}
   const flip=!!S.rotFlip;let off=0;const yF=m=>W-X(m);
   if(S.fftBand&&ac&&dLv&&NM){const bw=Math.max(3*dpr,Math.round(cw*0.14));for(let x=0;x<W;x++){g.fillStyle=band(clamp((Math.log2(nOf(dLv[x]))-10)/9,0,1));g.fillRect(flip?cw-bw:0,W-1-x,bw,1)}off=bw}
   for(const t of ticks){const y=Math.round(yF(f2m(t.f)))+0.5,len=(t.major?0.3:0.16)*(cw-off);g.fillStyle=t.major?'rgba(230,228,245,0.8)':'rgba(160,158,180,0.4)';g.fillRect(flip?cw-off-len:off,y-dpr*0.5,len,dpr)}
-  g.textBaseline='middle';g.textAlign=flip?'left':'right';const lx=flip?3*dpr:cw-3*dpr,placed=[],lh=(fs+3)*dpr;if(V.cursor!==null)placed.push(yF(V.cursor));
+  g.textBaseline='middle';g.textAlign=flip?'left':'right';const lx=flip?3*dpr:cw-3*dpr,placed=[],lh=(fs+3)*dpr;if(V.cursor!==null&&S.curInfo!=='line')placed.push(yF(V.cursor));
   for(const t of ticks.filter(t=>t.pri<50).sort((a,b)=>a.pri-b.pri)){const y=yF(f2m(t.f));if(y<lh/2||y>W-lh/2)continue;if(placed.some(p=>Math.abs(p-y)<lh))continue;placed.push(y);g.fillStyle=t.pri===0?'#e8e6f5':'#a9a7c0';g.fillText(fmtTick(t.f),lx,y)}
   g.fillStyle='#6d6b86';g.fillText('Hz',lx,7*dpr);
   if(VS.lo!==null){const y1=yF(VS.hi+0.5),y0=yF(VS.lo-0.5);g.fillStyle=rgba(S.ch[S.vch].line,0.9);g.fillRect(flip?cw-off-3*dpr:off,y1,3*dpr,y0-y1)}
-  if(V.cursor!==null){const y=yF(V.cursor);if(y>=0&&y<=W){const ex=flip?cw-off:off,dir=flip?-1:1;g.fillStyle='#7fd3ff';g.beginPath();g.moveTo(ex,y);g.lineTo(ex+dir*7*dpr,y-4*dpr);g.lineTo(ex+dir*7*dpr,y+4*dpr);g.fill();
+  if(V.cursor!==null){const y=yF(V.cursor);if(y>=0&&y<=W){const ex=flip?cw-off:off,dir=flip?-1:1;g.fillStyle='#7fd3ff';g.beginPath();g.moveTo(ex,y);g.lineTo(ex+dir*7*dpr,y-4*dpr);g.lineTo(ex+dir*7*dpr,y+4*dpr);g.fill();if(S.curInfo==='line'){g.textAlign='left';return}
     const s=fmtHz(m2f(V.cursor)),w=g.measureText(s).width+8*dpr,bx=flip?2*dpr:cw-w-2*dpr;g.fillStyle='rgba(6,20,30,0.95)';g.fillRect(bx,y-lh/2,w,lh);g.fillStyle='#7fd3ff';g.textAlign='left';g.fillText(s,bx+4*dpr,y)}}g.textAlign='left'}
 /* piano: realistic layout — white keys tile the axis, black keys sit on top; each point belongs to exactly one key */
 const isBlk=m=>BLACK[((m%12)+12)%12];
@@ -856,16 +869,21 @@ function keyAt(e){const r=cv.keys.getBoundingClientRect();let lx,d;if(VERT()){lx
 /* waterfall */
 let panes=[];
 function layoutPanes(){const vis=[...Array(CHN).keys()].filter(c=>S.ch[c].on&&S.ch[c].vis&&S.ch[c].wf),n=TL;
+  if(S.blend==='top'){const i=vis.indexOf(S.vch);if(i>0){vis.splice(i,1);vis.unshift(S.vch)}}
   if(S.wfLayout==='stack'&&vis.length>1){const k=Math.floor(n/vis.length);panes=vis.map((c,i)=>({o:i*k,n:i===vis.length-1?n-i*k:k,chs:[c]}))}else panes=[{o:0,n,chs:vis}]}
 const PX=[0,0,0];
-function pix(chs,base,a,b,f,tqv,add){let R=0,G=0,B=0;if(a>=0){for(let k=0;k<chs.length;k++){const c=chs[k],h=hist[c];if(!h)continue;let q;
+let BM=0;const BMI={add:0,max:1,screen:2,lighten:3,avg:4,top:5,diff:6};
+function pix(chs,base,a,b,f,tqv){let R=0,G=0,B=0,n=0;if(a>=0){for(let k=0;k<chs.length;k++){const c=chs[k],h=hist[c];if(!h)continue;let q;
   if(b>=0){q=h[base+a];for(let j=a+1;j<=b;j++){const v=h[base+j];if(v>q)q=v}}else{const q0=h[base+a],q1=h[base+a+1];q=(q0&&q1)?((q0*(1-f)+q1*f+0.5)|0):(f<0.5?q0:q1)}
-  if(!q)continue;q+=tqv;q=q<1?1:q>255?255:q;const t=tbls[c],i=q*3;if(add){R+=t[i];G+=t[i+1];B+=t[i+2]}else if(t[i]+t[i+1]+t[i+2]>R+G+B){R=t[i];G=t[i+1];B=t[i+2]}}}PX[0]=R>255?255:R;PX[1]=G>255?255:G;PX[2]=B>255?255:B}
-function renderDown(p,r0,r1,data,yOff){const add=S.blend==='add',{a,b,f,tq}=XM;for(let r=r0;r<r1;r++){let o=((r-r0+yOff)*W)*4;
+  if(!q)continue;q+=tqv;q=q<1?1:q>255?255:q;const t=tbls[c],i=q*3,r=t[i],g=t[i+1],bl=t[i+2];
+  switch(BM){case 0:R+=r;G+=g;B+=bl;break;case 1:if(r+g+bl>R+G+B){R=r;G=g;B=bl}break;case 2:R=255-(255-R)*(255-r)/255;G=255-(255-G)*(255-g)/255;B=255-(255-B)*(255-bl)/255;break;
+    case 3:if(r>R)R=r;if(g>G)G=g;if(bl>B)B=bl;break;case 4:R+=r;G+=g;B+=bl;n++;break;case 5:if(r+g+bl>45){R=r;G=g;B=bl;k=chs.length}else if(r+g+bl>R+G+B){R=r;G=g;B=bl}break;default:R=Math.abs(R-r);G=Math.abs(G-g);B=Math.abs(B-bl)}}
+  if(n>1){R/=n;G/=n;B/=n}}PX[0]=R>255?255:R;PX[1]=G>255?255:G;PX[2]=B>255?255:B}
+function renderDown(p,r0,r1,data,yOff){BM=BMI[S.blend]||0;const{a,b,f,tq}=XM;for(let r=r0;r<r1;r++){let o=((r-r0+yOff)*W)*4;
   if(r>=hCount||!p.chs.length){for(let x=0;x<W;x++){data[o]=data[o+1]=data[o+2]=0;data[o+3]=255;o+=4}continue}const base=((hHead-r+HIST)%HIST)*NM;
-  for(let x=0;x<W;x++){pix(p.chs,base,a[x],b[x],f[x],tq[x],add);data[o]=PX[0];data[o+1]=PX[1];data[o+2]=PX[2];data[o+3]=255;o+=4}}}
-function renderRot(p,r0,r1,data,dw,colOf){const add=S.blend==='add',{a,b,f,tq}=XM,H=Math.min(W,WFH);for(let r=r0;r<r1;r++){const lx=colOf(r);if(lx<0||lx>=dw)continue;const ok=r<hCount&&p.chs.length,base=((hHead-r+HIST)%HIST)*NM;
-  for(let y=0;y<H;y++){const j=W-1-y,o=(y*dw+lx)*4;if(ok){pix(p.chs,base,a[j],b[j],f[j],tq[j],add);data[o]=PX[0];data[o+1]=PX[1];data[o+2]=PX[2]}else{data[o]=data[o+1]=data[o+2]=0}data[o+3]=255}}}
+  for(let x=0;x<W;x++){pix(p.chs,base,a[x],b[x],f[x],tq[x]);data[o]=PX[0];data[o+1]=PX[1];data[o+2]=PX[2];data[o+3]=255;o+=4}}}
+function renderRot(p,r0,r1,data,dw,colOf){BM=BMI[S.blend]||0;const{a,b,f,tq}=XM,H=Math.min(W,WFH);for(let r=r0;r<r1;r++){const lx=colOf(r);if(lx<0||lx>=dw)continue;const ok=r<hCount&&p.chs.length,base=((hHead-r+HIST)%HIST)*NM;
+  for(let y=0;y<H;y++){const j=W-1-y,o=(y*dw+lx)*4;if(ok){pix(p.chs,base,a[j],b[j],f[j],tq[j]);data[o]=PX[0];data[o+1]=PX[1];data[o+2]=PX[2]}else{data[o]=data[o+1]=data[o+2]=0}data[o+3]=255}}}
 const smallImgs={};
 function updateWaterfall(added){if(!ac||!NM||!TL||!XM)return;const rot=VERT(),L=S.wfDir==='left';
   if(wfDirty){layoutPanes();const d=wfImg.data;
@@ -890,39 +908,44 @@ function drawWaterfall(){cursorBtns.wf=null;if(!TL)return;const g=ctx.wf,rot=VER
   if(rot&&S.wfSideAxis){const kw=10*dpr,x0=L?0:cw-kw;for(let m=Math.floor(V.lo);m<=Math.ceil(V.hi);m++){const ya=W-X(m+0.5),yb=W-X(m-0.5);g.fillStyle=isBlk(m)?'#1a1a22':'#d8d6ce';g.fillRect(x0,ya,kw,Math.max(1,yb-ya-(yb-ya>3?0.5:0)))}
     g.font=`600 ${9.5*dpr}px "Segoe UI",sans-serif`;g.textBaseline='middle';g.textAlign=L?'left':'right';const lx=L?kw+3*dpr:cw-kw-3*dpr;let last=-1e9;
     for(let m=Math.ceil(V.lo);m<=V.hi;m++){if(((m%12)+12)%12!==0)continue;const y=W-X(m);if(Math.abs(y-last)<11*dpr)continue;last=y;const t=noteName(m)+'  '+fmtTick(Math.round(m2f(m)*10)/10),w=g.measureText(t).width;g.fillStyle='rgba(6,6,12,0.7)';g.fillRect(L?lx-2*dpr:lx-w-2*dpr,y-6*dpr,w+4*dpr,12*dpr);g.fillStyle='#ffe9a8';g.fillText(t,lx,y)}g.textAlign='left'}
+  drawNoteReadout(g,rot,L,cw,ch);
   if(V.cursor!==null){const q=Math.round(fp(V.cursor))+0.5;g.strokeStyle='rgba(127,211,255,0.85)';g.lineWidth=1.3*dpr;g.beginPath();if(rot){g.moveTo(0,q);g.lineTo(cw,q)}else{g.moveTo(q,0);g.lineTo(q,ch)}g.stroke();
-    const lines=[{t:fmtHz(m2f(V.cursor))+'  '+noteName(V.cursor),c:'#7fd3ff'}],res=rot?boxP(g,lines,L?6*dpr:cw,q,'#7fd3ff','u','🎹  Play'):boxP(g,lines,q,3*dpr,'#7fd3ff','r','🎹  Play');cursorBtns.wf=res.b}}
-/* voice panel */
-function vcan(id){const c=$(id);return[c,c.getContext('2d'),c.width,c.height]}
-function drawVoice(){if(!S.panel)return;const c=S.vch,u=lastP[c],uo=uoff(),live=chLive(c);$('vChName').textContent=CHL[c]+' · '+chLabel(c);$('vChName').style.color=S.ch[c].line;let err=null,inst=null;
-  if(live&&!isNaN(u)){const hw=Math.round(0.18/(512/sr));let s2=0,c2=0;for(let k=0;k<hw;k++){const v=vtGet(k);if(!isNaN(v)){s2+=v;c2++}}const mc=(c2?s2/c2:u)-uo,n=targetOf(mc);err=(mc-n)*100;inst=(u-uo-n)*100;
-    $('vNote').textContent=noteName(n);$('vNote').style.opacity=1;$('vCents').textContent=centsStr(err);$('vCents').style.color=Math.abs(err)<=S.tol?'#2ee86e':'#ff9d2e';$('vHz').textContent=fmtHz(440*Math.pow(2,(u-69)/12))+'  ·  '+(SCALES[S.scale]&&S.target==='scale'?'nearest scale note':'nearest note')}
-  else{$('vCents').textContent='';$('vHz').textContent=live?'listening…':'channel not running';$('vNote').style.opacity=0.35}$('vState').textContent=live?(isNaN(u)?'':'● voiced'):'';
-  {const[,g,w,h]=vcan('vMeter');g.clearRect(0,0,w,h);const pad=10*dpr,cx=v=>pad+(v+50)/100*(w-2*pad);g.fillStyle='#15151f';g.fillRect(pad,h*0.3,w-2*pad,h*0.3);g.fillStyle='rgba(46,232,110,0.35)';g.fillRect(cx(-S.tol),h*0.3,cx(S.tol)-cx(-S.tol),h*0.3);
-   g.fillStyle='#777';g.font=`${9*dpr}px "Segoe UI",sans-serif`;g.textBaseline='top';g.textAlign='center';for(const v of[-50,-25,0,25,50]){g.fillRect(cx(v)-dpr*0.5,h*0.62,dpr,h*0.1);g.fillText((v>0?'+':'')+v,cx(v),h*0.74)}g.textAlign='left';
-   if(inst!==null){const xi=cx(clamp(inst,-50,50));g.fillStyle='rgba(255,255,255,0.45)';g.fillRect(xi-dpr*0.5,h*0.2,dpr,h*0.48)}if(err!==null){const x=cx(clamp(err,-50,50));g.fillStyle=Math.abs(err)<=S.tol?'#2ee86e':'#ff9d2e';g.fillRect(x-2*dpr,h*0.12,4*dpr,h*0.56)}
-   g.fillStyle='#8b88a3';g.fillText('flat',pad,1*dpr);g.textAlign='right';g.fillText('sharp',w-pad,1*dpr);g.textAlign='left'}
-  {const[,g,w,h]=vcan('vHist');g.fillStyle='#08080d';g.fillRect(0,0,w,h);const dt=512/sr,n=Math.min(VT.count,Math.round(8/dt)),vals=[];for(let k=0;k<n;k++){const v=vtGet(k);if(!isNaN(v))vals.push(v-uo)}
-   let center=VS.hc||60;if(vals.length){const s=vals.slice().sort((a,b)=>a-b);center=s[s.length>>1]}VS.hc=(VS.hc||center)+(center-(VS.hc||center))*0.08;const span=14,lo=VS.hc-span/2,yv=m=>h-(m-lo)/span*h;
-   for(let m=Math.floor(lo);m<=lo+span+1;m++){const y0=yv(m+0.5),y1=yv(m-0.5),pc=((m%12)+12)%12;g.fillStyle=inScale(m)?'rgba(60,200,110,0.12)':BLACK[pc]?'#0b0b11':'#111119';g.fillRect(0,y0,w,y1-y0);g.fillStyle='rgba(255,255,255,0.05)';g.fillRect(0,y1-dpr*0.5,w,dpr*0.5);
-     if(pc===0||h/span>13*dpr){g.fillStyle=pc===0?'#ffe9a8':'#666';g.font=`${8.5*dpr}px "Segoe UI",sans-serif`;g.textBaseline='middle';g.fillText(noteName(m),3*dpr,yv(m))}}
-   const tot=Math.round(8/dt);let prev=null;for(let k=0;k<n;k++){const v=vtGet(k),x=w-(k/tot)*w;if(isNaN(v)){prev=null;continue}const m=v-uo,e=(m-targetOf(m))*100,y=yv(m);g.strokeStyle=Math.abs(e)<=S.tol?'#2ee86e':'#ff9d2e';g.lineWidth=2.2*dpr;if(prev){g.beginPath();g.moveTo(prev[0],prev[1]);g.lineTo(x,y);g.stroke()}prev=[x,y]}}
-  {const[,g,w,h]=vcan('vHarm');g.fillStyle='#08080d';g.fillRect(0,0,w,h);const H=VS.harm;
-   if(H&&H.hs.length){const mx=Math.max(...H.hs),n=H.hs.length,bw=w/n,base=h-14*dpr;let strong=n>1?1:0;for(let i=1;i<n;i++)if(H.hs[i]>H.hs[strong])strong=i;
-     for(let i=0;i<n;i++){const v=clamp((H.hs[i]-mx+60)/60,0,1),bh=v*(base-6*dpr),tgt=i+1===S.hTarget;g.fillStyle=tgt?'#ff7bff':i===0?S.ch[c].line:'rgba(150,255,170,0.8)';g.fillRect(i*bw+bw*0.15,base-bh,bw*0.7,bh);g.fillStyle='#8b88a3';g.font=`${8.5*dpr}px "Segoe UI",sans-serif`;g.textBaseline='bottom';g.textAlign='center';g.fillText(String(i+1),i*bw+bw/2,h-1*dpr);g.textAlign='left'}
-     const sm=f2m(H.f0*(strong+1));$('hInfo').textContent=n>1?`strongest overtone: ${strong+1} (${noteName(sm)}) ${H.hs[strong]-H.hs[0]>=0?'+':''}${(H.hs[strong]-H.hs[0]).toFixed(0)} dB`+(S.hTarget?` · target ${S.hTarget}: ${H.hs[S.hTarget-1]!==undefined?(H.hs[S.hTarget-1]-H.hs[0]).toFixed(0)+' dB':'—'}`:''):''}
-   else{$('hInfo').textContent='';g.fillStyle='#55536a';g.font=`${10*dpr}px "Segoe UI",sans-serif`;g.textBaseline='middle';g.fillText('Sing a note to see its overtones',8*dpr,h/2)}}
-  {const[,g,w,h]=vcan('vVowel');g.fillStyle='#08080d';g.fillRect(0,0,w,h);const sc={m:1,f:1.17,c:1.32}[S.vtype]||1,pad=16*dpr,f2lo=500*sc,f2hi=3000*sc,f1lo=180*sc,f1hi=1050*sc,X2=f=>pad+(Math.log(f2hi)-Math.log(f))/(Math.log(f2hi)-Math.log(f2lo))*(w-2*pad),Y1=f=>pad+(f-f1lo)/(f1hi-f1lo)*(h-2*pad);
-   g.strokeStyle='rgba(255,255,255,0.06)';g.lineWidth=dpr;g.strokeRect(pad,pad,w-2*pad,h-2*pad);g.font=`600 ${10*dpr}px "Segoe UI",sans-serif`;g.textBaseline='middle';g.textAlign='center';
-   for(const[l,a,b]of[['ee',270,2290],['ih',390,1990],['eh',530,1840],['a',660,1720],['ah',730,1090],['aw',570,840],['oh',450,830],['oo',300,870],['uh',640,1190],['er',490,1350]]){const x=X2(b*sc),y=Y1(a*sc);g.fillStyle='rgba(255,255,255,0.08)';g.beginPath();g.arc(x,y,13*dpr,0,Math.PI*2);g.fill();g.fillStyle='#9a98b2';g.fillText(l,x,y)}
-   g.fillStyle='#55536a';g.font=`${8.5*dpr}px "Segoe UI",sans-serif`;g.fillText('← tongue forward (F2)        tongue back →',w/2,h-6*dpr);g.save();g.translate(7*dpr,h/2);g.rotate(-Math.PI/2);g.fillText('jaw open (F1) →',0,0);g.restore();g.textAlign='left';
-   if(S.formants&&VS.trail.length&&VS.Ft&&performance.now()-VS.Ft<4000){VS.trail.forEach((p,i)=>{const last=i===VS.trail.length-1;g.fillStyle=last?S.ch[c].line:rgba(S.ch[c].line,0.12+0.5*i/VS.trail.length);g.beginPath();g.arc(X2(p[1]),Y1(p[0]),(last?6:3)*dpr,0,Math.PI*2);g.fill()});
-     $('fInfo').textContent=`F1 ${Math.round(VS.F[0])} · F2 ${Math.round(VS.F[1])}`+(VS.F[2]?` · F3 ${Math.round(VS.F[2])} Hz`:' Hz')}else $('fInfo').textContent=S.formants?'':'turn on Formants (Voice tab)'}}
-function updateStats(){const st=voiceStats(),f=(v,fn)=>v===null||v===undefined?'—':fn(v);
-  $('mTune').textContent=f(st.tune,v=>v.toFixed(0)+' %');$('mTend').textContent=f(st.tend,v=>centsStr(v)+(Math.abs(v)<4?' ✓':v<0?' flat':' sharp'));$('mSteady').textContent=f(st.steady,v=>'±'+v.toFixed(0)+'¢');
-  $('mVib').textContent=st.vib==='straight'?'straight':f(st.vib,v=>v.rate.toFixed(1)+' Hz ±'+v.ext.toFixed(0)+'¢');$('mHnr').textContent=f(st.hnr,v=>v.toFixed(0)+' dB');$('mSpr').textContent=f(VS.spr,v=>v.toFixed(0)+' dB');
-  $('mCent').textContent=f(VS.cent,v=>v>=1000?(v/1000).toFixed(2)+' kHz':v.toFixed(0)+' Hz');$('mLoud').textContent=chLive(S.vch)?chRms[S.vch].toFixed(0)+' dBFS':'—';$('mSus').textContent=VS.best?VS.run.toFixed(1)+' / '+VS.best.toFixed(1)+' s':'—';
-  $('mRange').textContent=VS.lo!==null?`${noteName(VS.lo)}–${noteName(VS.hi)} (${VS.hi-VS.lo} st)`:'—';
+    const lines=S.curInfo==='line'?[]:[{t:fmtHz(m2f(V.cursor))+'  '+noteName(V.cursor),c:'#7fd3ff'}];if(lines.length||S.curPlay){const bt=S.curPlay?'🎹  Play':null,res=rot?boxP(g,lines,L?6*dpr:cw,q,'#7fd3ff','u',bt):boxP(g,lines,q,3*dpr,'#7fd3ff','r',bt);cursorBtns.wf=res.b}}}
+/* note readout: a label riding on the newest end of the pitch line */
+const NRS=[...Array(CHN)].map(()=>({u:NaN,t:0})),nrHits=[];let lastStats={};
+const VOWELS=[['ee',270,2290],['ih',390,1990],['eh',530,1840],['a',660,1720],['ah',730,1090],['aw',570,840],['oh',450,830],['oo',300,870],['uh',640,1190],['er',490,1350]];
+const NRF=[['cents','Cents ±'],['hz','Frequency'],['meter','Tuning meter'],['vib','Vibrato'],['steady','Steadiness'],['tune','In-tune %'],['hnr','Clarity'],['ring','Ring'],['bright','Brightness'],['level','Level'],['vowel','Vowel'],['sus','Held time'],['range','Range'],['ovt','Overtone target']];
+const NRTIP={cents:'How far you are from the note, in cents (100 = a semitone).',hz:'Exact frequency of the pitch.',meter:'A small bar from 50¢ flat to 50¢ sharp; the green zone is your in-tune window.',vib:'Vibrato speed and width (voice channel).',steady:'How much the pitch wanders on the current note over the last second.',tune:'Share of the last 10 s that was in tune.',hnr:'Clear tone vs breath noise (harmonics-to-noise). Above ~20 dB is clean.',ring:'Singer’s ring: 2–4 kHz energy against the strongest lower energy.',bright:'Spectral centre of gravity — higher sounds brighter.',level:'Channel loudness in dB below full scale.',vowel:'Nearest vowel from your formants (turn on Formants).',sus:'How long the current note has lasted, and your best.',range:'Lowest and highest notes held so far.',ovt:'Strength of the target overtone (set one under Overtones).'};
+function nrChannels(){const out=[];for(let c=0;c<CHN;c++){if(!chLive(c)||!S.ch[c].on||!S.ch[c].vis)continue;if(S.nr.who==='voice'?c===S.vch:(S.ch[c].trail||c===S.vch))out.push(c)}return out}
+function nrValue(c,now){const st=NRS[c],u=lastP[c];if(!isNaN(u)){if(isNaN(st.u)||Math.abs(u-st.u)>0.6)st.u=u;else st.u+=(u-st.u)*0.3;st.t=now}else if(now-st.t>900)st.u=NaN;return st.u}
+function vowelOf(F){if(!F)return null;const sc={m:1,f:1.17,c:1.32}[S.vtype]||1;let best=null,bd=1e9;for(const[l,a,b]of VOWELS){const d=Math.hypot(2*Math.log(F[0]/(a*sc)),Math.log(F[1]/(b*sc)));if(d<bd){bd=d;best=l}}return best}
+function nrLines(c,u){const N=S.nr,m=u-uoff(),n=targetOf(m),err=(m-n)*100,ok=Math.abs(err)<=S.tol,st=c===S.vch?lastStats:{},x=[];
+  if(N.hz)x.push(fmtHz(440*Math.pow(2,(u-69)/12)));
+  if(c===S.vch){if(N.vib&&st.vib)x.push(st.vib==='straight'?'Vibrato: straight tone':`Vibrato ${st.vib.rate.toFixed(1)} Hz ±${st.vib.ext.toFixed(0)}¢`);
+    if(N.steady&&st.steady!=null)x.push(`Steadiness ±${st.steady.toFixed(0)}¢`);if(N.tune&&st.tune!=null)x.push(`In tune ${st.tune.toFixed(0)}% (last 10 s)`);
+    if(N.hnr&&st.hnr!=null)x.push(`Clarity ${st.hnr.toFixed(0)} dB`);if(N.ring&&VS.spr!=null)x.push(`Ring ${VS.spr.toFixed(0)} dB`);
+    if(N.bright&&VS.cent!=null)x.push('Brightness '+(VS.cent>=1000?(VS.cent/1000).toFixed(2)+' kHz':VS.cent.toFixed(0)+' Hz'));
+    if(N.vowel&&S.formants&&VS.F&&performance.now()-VS.Ft<1500){const v=vowelOf(VS.F);if(v)x.push(`Vowel “${v}” · F1 ${Math.round(VS.F[0])} F2 ${Math.round(VS.F[1])}`)}
+    if(N.sus&&VS.best)x.push(`Held ${VS.run.toFixed(1)} s · best ${VS.best.toFixed(1)} s`);if(N.range&&VS.lo!==null)x.push(`Range ${noteName(VS.lo)}–${noteName(VS.hi)}`);
+    if(N.ovt&&S.hTarget&&VS.harm&&VS.harm.hs[S.hTarget-1]!==undefined)x.push(`Overtone ${S.hTarget}: ${(VS.harm.hs[S.hTarget-1]-VS.harm.hs[0]).toFixed(0)} dB`)}
+  if(N.level)x.push(chRms[c].toFixed(0)+' dBFS');return{note:noteName(n),err,ok,x}}
+function drawNoteReadout(g,rot,L,cw,ch){nrHits.length=0;if(!S.nr.on||!ac||!NM||!panes.length)return;const now=performance.now(),N=S.nr,sz=N.size*dpr,want=nrChannels();if(!want.length)return;
+  for(const p of panes)for(const c of p.chs){if(!want.includes(c))continue;const u=nrValue(c,now);if(isNaN(u))continue;const info=nrLines(c,u),m=u-uoff(),hx=rot?(L?p.o+p.n-1:p.o):X(m),hy=rot?W-X(m):p.o;if(rot?(hy<0||hy>ch):(hx<0||hx>cw))continue;
+    const fBig=`800 ${19*sz}px "Segoe UI",system-ui,sans-serif`,fMid=`700 ${12.5*sz}px "Segoe UI",system-ui,sans-serif`,fSm=`600 ${10.5*sz}px "Segoe UI",system-ui,sans-serif`,cs=centsStr(info.err);
+    g.save();g.globalAlpha=now-NRS[c].t>150?0.55:1;g.textAlign='left';g.textBaseline='alphabetic';g.font=fBig;const wn=g.measureText(info.note).width;let wc=0;if(N.cents){g.font=fMid;wc=g.measureText(cs).width+6*sz}
+    g.font=fSm;let wx=0;for(const t of info.x)wx=Math.max(wx,g.measureText(t).width);
+    const pad=6*sz,lh=13*sz,mh=N.meter?8*sz:0,w=Math.max(wn+wc,wx,N.meter?86*sz:0)+2*pad,h=pad+19*sz+(N.meter?mh+6*sz:0)+info.x.length*lh+pad*0.8,gap=8*dpr;let bx,by;
+    if(!rot){if(N.pos==='cap'){bx=hx-w/2;by=p.o+gap}else{bx=hx+gap;by=p.o+3*dpr;if(bx+w>cw-2)bx=hx-gap-w}}
+    else{const e=L?p.o+p.n-1:p.o;bx=L?e-gap-w:e+gap;if(N.pos==='cap')by=hy-h/2;else{by=hy-gap-h;if(by<2)by=hy+gap}}
+    bx=clamp(bx,2,Math.max(2,cw-w-2));by=clamp(by,2,Math.max(2,ch-h-2));const col=S.ch[c].line,nc=N.colorBy==='tune'?(info.ok?'#2ee86e':'#ff9d2e'):col;
+    g.strokeStyle=col;g.lineWidth=1.5*dpr;g.beginPath();g.moveTo(hx,hy);g.lineTo(clamp(hx,bx,bx+w),clamp(hy,by,by+h));g.stroke();g.fillStyle=col;g.beginPath();g.arc(hx,hy,3.5*dpr,0,Math.PI*2);g.fill();
+    g.fillStyle='rgba(8,10,18,0.9)';g.lineWidth=1.2*dpr;g.beginPath();g.roundRect?g.roundRect(bx,by,w,h,6*sz):g.rect(bx,by,w,h);g.fill();g.stroke();
+    let y=by+pad+16*sz;g.font=fBig;g.fillStyle=nc;g.fillText(info.note,bx+pad,y);if(N.cents){g.font=fMid;g.fillStyle=info.ok?'#bff7d2':'#ffd2a6';g.fillText(cs,bx+pad+wn+6*sz,y)}
+    if(N.meter){const my=y+6*sz,mw=w-2*pad,cx=v=>bx+pad+(clamp(v,-50,50)+50)/100*mw;g.fillStyle='#1c1c28';g.fillRect(bx+pad,my,mw,mh);g.fillStyle='rgba(46,232,110,0.35)';g.fillRect(cx(-S.tol),my,cx(S.tol)-cx(-S.tol),mh);
+      g.fillStyle='rgba(255,255,255,0.4)';g.fillRect(cx(0)-0.5*dpr,my,dpr,mh);g.fillStyle=nc;g.fillRect(cx(info.err)-1.5*dpr,my-2*sz,3*dpr,mh+4*sz);y=my+mh}
+    g.font=fSm;g.fillStyle='#c9c7dc';for(const t of info.x){y+=lh;g.fillText(t,bx+pad,y-2*sz)}g.restore();nrHits.push({x:bx,y:by,w,h})}}
+function nrHitAt(cx,cy){if(!nrHits.length)return false;const r=cv.wf.getBoundingClientRect(),px=(cx-r.left)*dpr,py=(cy-r.top)*dpr;return nrHits.some(b=>px>=b.x-4*dpr&&px<=b.x+b.w+4*dpr&&py>=b.y-4*dpr&&py<=b.y+b.h+4*dpr)}
+function updateStats(){lastStats=voiceStats();
   let html='';if(NM&&dLv)for(let c=0;c<CHN;c++){if(!shownSpec(c))continue;const mx=colMax[c];let b=0;for(let x=1;x<W;x++)if(mx[x]>mx[b])b=x;const p=refinePeak(c,b);
     html+=`<span class="rc" style="color:${S.ch[c].line};margin-right:14px">${CHL[c]} `+(p&&p.db>S.floor+25?`<b>${noteName(f2m(p.f))}</b> ${centsStr((f2m(p.f)-Math.round(f2m(p.f)))*100)} · ${fmtHz(p.f)} · ${p.db.toFixed(0)} dB`:'<span style="color:#666">quiet</span>')+'</span>'}
   $('roCh').innerHTML=html||'<span style="color:#666">Not listening — press ▶ Start</span>';
@@ -932,7 +955,8 @@ function updateStats(){const st=voiceStats(),f=(v,fn)=>v===null||v===undefined?'
 const CV={sel:-1,drag:null,hover:null,bgT:0,bg:null};const cvc=$('cvCanvas'),cvx=cvc.getContext('2d'),CVP={l:92,r:16,t:14,b:40};
 function cvGeo(){const w=cvc.width,h=cvc.height,d=dpr,FX0=Math.log2(16),FX1=Math.log2(ac?sr/2:24000);return{w,h,FX0,FX1,L:CVP.l*d,R:w-CVP.r*d,T:CVP.t*d,B:h-CVP.b*d}}
 const cvX=(G,X)=>G.L+(X-G.FX0)/(G.FX1-G.FX0)*(G.R-G.L),cvY=(G,Y)=>G.B-(Y-10)/9*(G.B-G.T),cvXi=(G,px)=>G.FX0+(px-G.L)/(G.R-G.L)*(G.FX1-G.FX0),cvYi=(G,py)=>10+(G.B-py)/(G.B-G.T)*9;
-function openCurve(){$('curveDlg').classList.add('show');$('cvMode').value=S.curve.mode;const ps=$('cvPreset');ps.innerHTML='<option value="">Presets…</option>'+Object.entries(CURVE_PRESETS).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');requestAnimationFrame(cvResize)}
+function closeCurve(){$('curveDlg').classList.remove('show');dropLayer('curve');if(S.tab==='setup'&&S.ribbon)buildRibbon()}
+function openCurve(){pushLayer('curve',closeCurve);$('curveDlg').classList.add('show');$('cvMode').value=S.curve.mode;const ps=$('cvPreset');ps.innerHTML='<option value="">Presets…</option>'+Object.entries(CURVE_PRESETS).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');requestAnimationFrame(cvResize)}
 function cvResize(){const r=cvc.getBoundingClientRect();cvc.width=Math.max(10,Math.round(r.width*dpr));cvc.height=Math.max(10,Math.round(r.height*dpr));drawCurveDlg()}
 new ResizeObserver(()=>{if($('curveDlg').classList.contains('show'))requestAnimationFrame(cvResize)}).observe($('curveDlg'));
 function cqPts(c){return[16,40,100,250,640,1600,4000,10000,24000].map(f=>({f,n:clamp(48000/(f*(Math.pow(2,c/1200)-1)),1024,524288)}))}
@@ -943,7 +967,7 @@ const CURVE_PRESETS={def:{label:'Voice & piano (default)',gen:()=>clone(DEF_CURV
   flat:{label:'Flat 32k (like one fixed FFT)',gen:()=>[{f:16,n:32768},{f:24000,n:32768}]},
   view:{label:'Copy Adaptive mode at current zoom',gen:()=>{const spC=(V.hi-V.lo)/W*100;return[16,40,100,250,640,1600,4000,10000,24000].map(f=>{const cents=Math.max(0.2,spC/S.detail)/(LOBE[S.win]||1),bw=f*(Math.pow(2,cents/1200)-1);return{f,n:clamp(p2(sr/bw),1024,524288)}})}}};
 function curveChanged(){buildCurveLUT();if(S.res==='curve')invalidateLevels();save();drawCurveDlg();drawMiniCurve()}
-function drawCurveDlg(){if(!$('curveDlg').classList.contains('show'))return;const G=cvGeo(),g=cvx,d=dpr;g.fillStyle='#0b0b12';g.fillRect(0,0,G.w,G.h);
+function drawCurveDlg(){if(!$('curveDlg').classList.contains('show'))return;$('cvDel').disabled=!(CV.sel>=0&&S.curve.pts.length>2);const G=cvGeo(),g=cvx,d=dpr;g.fillStyle='#0b0b12';g.fillRect(0,0,G.w,G.h);
   const vx0=cvX(G,Math.log2(m2f(V.lo))),vx1=cvX(G,Math.log2(m2f(V.hi)));g.fillStyle='rgba(127,211,255,0.06)';g.fillRect(Math.max(G.L,vx0),G.T,Math.min(G.R,vx1)-Math.max(G.L,vx0),G.B-G.T);
   if(ac&&NM){const now=performance.now();if(now-CV.bgT>150){CV.bgT=now;const c=[...Array(CHN).keys()].find(c=>chLive(c));if(c!==undefined){CV.bg=CV.bg&&CV.bg.length===NM?CV.bg:new Float32Array(NM);masterRow(c,CV.bg,true)}else CV.bg=null}
     if(CV.bg){g.beginPath();g.moveTo(G.L,G.B);for(let j=0;j<NM;j+=2){const f=440*Math.pow(2,(U0+(j+0.5)/RES-69)/12);if(f<16)continue;const x=cvX(G,Math.log2(f));if(x>G.R)break;const t=clamp((CV.bg[j]-S.floor)/(S.top-S.floor),0,1);g.lineTo(x,G.B-t*(G.B-G.T)*0.9)}g.lineTo(G.R,G.B);g.closePath();g.fillStyle='rgba(255,204,51,0.1)';g.fill()}}
@@ -978,8 +1002,8 @@ cvc.addEventListener('contextmenu',e=>{e.preventDefault();const r=cvc.getBoundin
 cvc.addEventListener('pointerleave',()=>{CV.hover=null});
 $('cvMode').onchange=e=>{S.curve.mode=e.target.value;curveChanged()};
 $('cvPreset').onchange=e=>{const p=CURVE_PRESETS[e.target.value];if(p){S.curve.pts=p.gen();CV.sel=-1;curveChanged()}e.target.value=''};
-$('cvClose').onclick=()=>{$('curveDlg').classList.remove('show');if(S.tab==='analysis')buildRibbon()};
-{const hd=$('cvHead'),dl=$('curveDlg');hd.addEventListener('pointerdown',e=>{if(e.target.closest('select,button,label'))return;const r=dl.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;hd.setPointerCapture(e.pointerId);
+$('cvClose').onclick=closeCurve;$('cvX').onclick=closeCurve;$('cvDel').onclick=()=>{if(CV.sel>=0&&S.curve.pts.length>2){S.curve.pts.splice(CV.sel,1);CV.sel=-1;curveChanged()}};
+{const hd=$('cvHead'),dl=$('curveDlg');hd.addEventListener('pointerdown',e=>{if(MOBILE||e.target.closest('select,button,label'))return;const r=dl.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;hd.setPointerCapture(e.pointerId);
   const mv=ev=>{dl.style.transform='none';dl.style.left=clamp(ev.clientX-ox,0,innerWidth-80)+'px';dl.style.top=clamp(ev.clientY-oy,0,innerHeight-40)+'px'};const up=()=>{hd.removeEventListener('pointermove',mv);hd.removeEventListener('pointerup',up)};hd.addEventListener('pointermove',mv);hd.addEventListener('pointerup',up)})}
 
 /* ================= ribbon controls ================= */
@@ -988,7 +1012,7 @@ const tog=(key,label,tip,o={})=>({t:'tog',key,label,tip,...o}),sel=(key,label,ti
 const pow2=v=>Math.pow(2,Math.round(Math.log2(Math.max(1,v))));
 const parseK=s=>{s=String(s).trim().toLowerCase();const m=s.match(/^([\d.]+)\s*(k?)/);if(!m)return NaN;return parseFloat(m[1])*(m[2]?1024:1)};
 const offOr=(fmt)=>v=>v?fmt(v):'off',parseOff=s=>/off|none/i.test(s)?0:parseFloat(s);
-function mkItem(d){const it=document.createElement('div');it.className='it'+(d.big?' big':'');if(d.tip)it.dataset.tip=d.tip.includes('|')?d.tip:(d.label||'')+'|'+d.tip;
+function mkItem(d){const it=document.createElement('div');it.className='it'+(d.big?' big':'')+(d.span?' span3':'');if(d.tip)it.dataset.tip=d.tip.includes('|')?d.tip:(d.label||'')+'|'+d.tip;
   const get=d.get||(()=>GP(d.key)),set=d.set||(v=>setS(d.key,v));
   if(d.t==='btn'){const b=document.createElement('button');b.innerHTML=d.label;if(d.cls)b.className=d.cls;if(d.on&&d.on())b.classList.add('on');b.onclick=async()=>{await d.act(b);if(!d.keep)buildRibbon()};it.appendChild(b)}
   else{if(d.label&&d.t!=='el'){const s=document.createElement('span');s.className='lab';s.textContent=d.label;it.appendChild(s)}
@@ -1004,12 +1028,11 @@ function mkItem(d){const it=document.createElement('div');it.className='it'+(d.b
       t.onchange=commit;t.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){commit();t.blur()}else if(e.key==='Escape'){t.value=fmt(get());t.blur()}};t.onfocus=()=>t.select();
       it.append(r,t);if(d.unit){const u=document.createElement('span');u.className='unit';u.textContent=d.unit;it.appendChild(u)}}
     else if(d.t==='col'){const c=document.createElement('input');c.type='color';c.value=get();c.oninput=()=>set(c.value);c.onchange=()=>{if(d.rebuild)buildRibbon()};it.appendChild(c)}
-    else if(d.t==='stops'){stops4(d.ch).forEach((h,k)=>{const c=document.createElement('input');c.type='color';c.value=h;c.title=['quiet','medium','loud','loudest'][k];c.oninput=()=>{const s=stops4(d.ch).slice();s[k]=c.value;S.ch[d.ch].stops=s;S.ch[d.ch].preset='custom';save();buildTables();const gb=$('gb'+d.ch);if(gb)gb.style.background=`linear-gradient(90deg,${s.join(',')})`};c.onchange=()=>buildRibbon();it.appendChild(c)})}
+    else if(d.t==='stops'){stops4(d.ch).forEach((h,k)=>{const c=document.createElement('input');c.type='color';c.value=h;c.title=['quiet','medium','loud','loudest'][k];c.oninput=()=>{const s=stops4(d.ch).slice();s[k]=c.value;S.ch[d.ch].stops=s;S.ch[d.ch].preset='custom';save();buildTables();document.querySelectorAll('.gb'+d.ch).forEach(gb=>gb.style.background=gradCss(d.ch))};c.onchange=()=>buildRibbon();it.appendChild(c)})}
     else if(d.t==='el'){if(d.label){const s=document.createElement('span');s.className='lab';s.textContent=d.label;it.appendChild(s)}it.appendChild(d.make())}}
   if(d.dis&&d.dis())it.classList.add('dis');return it}
 function setS(key,v){SP(key,v);save();onSetting(key)}
-const TABS=[['home','Home'],['sources','Sources'],['analysis','Analysis'],['display','Display'],['waterfall','Waterfall'],['voice','Voice'],['help','Help']];
-const TABTIP={home:'Start/stop, view, markers, layout and setup presets.',sources:'Audio routing: wire inputs (microphones, Windows sound, files, demos, piano, reference tone) into analysis channels and speakers. Each channel’s colours and options live on its card.',analysis:'FFT resolution: adaptive, constant-Q, fixed, or your own frequency→window-length curve. Window shape, sample rate and tuning.',display:'Level scale, line drawing, peak hold, averages and grids.',waterfall:'Waterfall direction (down, or rotated scrolling left/right), layout, speed and contrast.',voice:'Singing tools: pitch, intonation, scales, overtones, vowels, reference tone and practice.',help:'Guide, pop-up help and reset.'};
+const TABTIP={inputs:'Where the sound comes from — microphones, the '+(MOBILE?'phone':'app')+' speaker output'+(IS_ELECTRON?', Windows sound':'')+', files and demos — and which coloured analysis channel each one feeds.',view:'Zoom, the blue cursor line, chart labels, panel layout, waterfall direction and frequency spacing.',colours:'Brightness range, waterfall colours and how they blend, each channel’s colours and the chart lines.',sing:'The note readout on the pitch line, pitch tracking, tuning, scales, overtones, vowels, reference tone and practice tools.',setup:'Frequency resolution (FFT), audio, saved setups, help and reset.'};
 function layoutTable(){const t=document.createElement('div');t.className='ltab';const fid=fillId(),key=VERT()?'w':'h',dim=VERT()?'Width':'Height';
   S.layout.forEach((p,i)=>{const sh=document.createElement('button');sh.className='tog'+(p.show?' on':'');sh.textContent=p.show?'On':'Off';sh.onclick=()=>{p.show=!p.show;save();buildStage();buildRibbon()};
     const nm=document.createElement('span');nm.className='nm';nm.textContent=PNAME[p.id];
@@ -1022,113 +1045,144 @@ function layoutTable(){const t=document.createElement('div');t.className='ltab';
     t.append(sh,nm,up,dn,h,f)});return t}
 function curveMini(){const c=document.createElement('canvas');c.id='cvMini';c.onclick=openCurve;requestAnimationFrame(drawMiniCurve);return c}
 let presetList=[];
-function panes_(){const isC=S.res==='curve';return{
- home:[
-  {name:'Listen',items:[btn(V.running?'■ Stop':'▶ Start','Start / stop listening|Starts or stops all sources wired to enabled channels.',()=>V.running?stopAll():startAll(),{big:true,cls:'primary'+(V.running?' on':'')}),
-    btn(V.paused?'▶ Resume':'⏸ Freeze','Freeze (Space)|Holds the picture still. Zoom, pan and the cursor still work.',()=>togglePause(),{on:()=>V.paused})]},
-  {name:'View',items:[sel('range','Range','Frequency range|Jump to a preset zoom. Voice C2–C6 covers almost every singer.',Object.entries(RANGES).map(([k,v])=>[k,v[0]]),{apply:v=>setRange(v)}),
-    btn('＋ Zoom in','Zoom in (+)|Zooms in around the cursor, or the centre if there is none.',()=>zoom(0.7)),btn('－ Zoom out','Zoom out (−)|Zooms out.',()=>zoom(1/0.7)),
-    btn('⟲ Reset view','Reset view (0)|Back to the full piano range and removes the cursor.',()=>{V.cursor=null;setRange('piano')}),btn('✕ Clear cursor','Clear cursor|Removes the blue line. Click the chart or waterfall to place it again; drag it to move.',()=>{V.cursor=null})]},
-  {name:'Markers',items:[num('peaks','Peak labels','Peak labels|How many of the strongest peaks of each channel to label with note, cents and exact frequency. 0 = off.',{min:0,max:20,step:1,fmt:offOr(v=>String(v)),parse:parseOff,w:80}),
-    tog('harm','Overtones','Overtone markers|Draws the harmonic series of the sung pitch, the cursor or the strongest peak.'),
+function nrFieldChips(){const w=document.createElement('div');w.className='chips2';for(const[k,l]of NRF){const b=document.createElement('button');b.textContent=l;b.className=S.nr[k]?'on':'';b.dataset.tip=l+'|'+NRTIP[k];b.onclick=()=>{S.nr[k]=!S.nr[k];save();b.className=S.nr[k]?'on':''};w.appendChild(b)}return w}
+function chanColours(){const w=document.createElement('div');w.style.cssText='display:flex;flex-direction:column;gap:6px';let any=false;
+  for(let c=0;c<CHN;c++){if(!S.ch[c].on)continue;any=true;const r=document.createElement('div');r.className='chrow';const d=document.createElement('span');d.className='dot';d.style.background=S.ch[c].line;const n=document.createElement('span');n.textContent=CHL[c]+' · '+chLabel(c);n.style.cssText='width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#cfcde0;font-size:11.5px';
+    const gb=document.createElement('div');gb.className='gradbar gb'+c;gb.style.background=gradCss(c);gb.style.width='60px';
+    r.append(d,n,mkItem(sel(`ch.${c}.preset`,'','Colour gradient|Channel '+CHL[c]+'’s waterfall colours from quiet to loud. Custom colour stops are on its card in Inputs.',PRESET_OPTS)),gb,mkItem(col(`ch.${c}.line`,'','Line colour|Colour of channel '+CHL[c]+'’s spectrum line, pitch line and note readout.',{rebuild:true})));w.appendChild(r)}
+  if(!any)w.textContent='No channels are switched on.';return w}
+function panes_(){const isC=S.res==='curve',vc=S.vch;return{
+ view:[
+  {name:'Frequency range',items:[sel('range','Show','Frequency range|Jump to a preset zoom. Voice C2–C6 covers almost every singer. You can also drag to pan, and pinch or scroll to zoom.',Object.entries(RANGES).map(([k,v])=>[k,v[0]]),{apply:v=>setRange(v)}),
+    btn('＋ Zoom in','Zoom in (+)|Zooms in around the blue cursor, or the centre if there is none.',()=>zoom(0.7)),btn('－ Zoom out','Zoom out (−)|Zooms out.',()=>zoom(1/0.7)),
+    btn('⟲ Reset view','Reset view (0)|Back to the full piano range and removes the cursor.',()=>{V.cursor=null;setRange('piano')}),
+    btn(V.paused?'▶ Resume':'⏸ Freeze picture','Freeze (Space)|Holds the picture still. Zoom, pan and the cursor still work on the frozen image.',()=>togglePause(),{on:()=>V.paused})]},
+  {name:'Blue cursor line',items:[sel('curInfo','Info label','Cursor info label|What the label on the draggable blue line shows. LINE ONLY removes the label completely and leaves just the line.',[['full','Full (levels + FFT size)'],['short','Note & frequency only'],['line','Line only — no info']]),
+    tog('curPlay','Play button','Play button|Shows a 🎹 button on the cursor that plays its exact pitch on the piano.'),
+    btn('✕ Remove cursor','Remove cursor (Esc)|Takes the blue line away. Tap the chart or waterfall to place it again; drag it to move.',()=>{V.cursor=null})]},
+  {name:'Labels on the chart',items:[num('peaks','Peak labels','Peak labels|How many of the strongest peaks of each channel to label with note, cents and exact frequency. 0 = off.',{min:0,max:20,step:1,fmt:offOr(v=>String(v)),parse:parseOff,w:80}),
     btn('📸 Snapshot','Snapshot|Keeps a copy of the current spectrum as a dashed line to compare against.',takeSnapshot),btn('Clear snapshot','Clear snapshot|Removes the dashed comparison lines.',()=>{snap=Array(CHN).fill(null)},{show:()=>snap.some(Boolean)})]},
-  {name:VERT()?'Layout — panels left to right':'Layout — panels top to bottom',items:[el(layoutTable),tog('panel','Voice panel','Voice panel|Shows the singing analysis panel on the right.')]},
-  {name:'Setup presets',items:[sel('presetName','Preset','Setup preset|Your saved complete setups (★ = built-in starting points). Choose one and press Load.',()=>presetOpts(),{set:v=>{S.presetName=v;save()}}),
-    btn('Load','Load preset|Replaces the whole setup with the chosen preset.',()=>loadPreset(S.presetName)),
-    btn('Save','Save|Overwrites the chosen preset with the current setup.',()=>savePreset(S.presetName),{show:()=>!!S.presetName&&!S.presetName.startsWith('★')}),
-    el(()=>{const w=document.createElement('div');w.className='row2';const t=document.createElement('input');t.type='text';t.className='txt';t.placeholder='New preset name';t.id='pName';t.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')saveNew()};const b=document.createElement('button');b.textContent='💾 Save as';b.onclick=saveNew;w.append(t,b);return w},'Save as new preset|Type a name and press Save as. Presets are plain text (JSON) files'+(HOST?' in Documents\\Piano Spectrometer\\Presets.':' stored in this browser.')),
-    btn('Delete','Delete preset|Deletes the chosen preset. Click twice to confirm.',async b=>{if(b.dataset.c){await deletePreset(S.presetName);buildRibbon()}else{b.dataset.c=1;b.textContent='Click again'}},{keep:true,show:()=>!!S.presetName&&!S.presetName.startsWith('★')}),
-    btn('Export…','Export|Saves the current setup to a .json text file you can back up, edit or share.',exportSetup),btn('Import…','Import|Loads a setup from a .json file (also adds it to your presets).',importSetup),
-    btn('📁 Folder','Open presets folder|Opens Documents\\Piano Spectrometer\\Presets in Explorer. Each preset is a readable text file.',()=>HOST.openFolder(),{show:()=>!!HOST})]}],
- analysis:[
-  {name:'Resolution',items:[sel('res','Mode','Resolution mode|Every FFT trades time for frequency detail. ADAPTIVE gives every pixel column its own FFT length (very long in the bass, short in the treble) and re-tunes as you zoom. CONSTANT-Q gives the same musical resolution (cents) everywhere. FIXED uses one FFT size. CUSTOM CURVE lets you draw window length against frequency yourself, like Photoshop Curves.',[['adaptive','Adaptive (per pixel)'],['cq','Constant-Q (musical)'],['fixed','Fixed FFT size'],['curve','Custom curve']]),
-    num('detail','Detail','Detail (adaptive)|How fine each pixel’s analysis is. ×1 = one FFT bin per pixel. Higher = longer windows: sharper lines, slower response. Lower = faster response (vibrato, consonants), wider lines.',{min:0.25,max:4,log:true,step:0.05,fmt:v=>'×'+v.toFixed(2),parse:s=>parseFloat(String(s).replace('×','')),show:()=>S.res==='adaptive'}),
-    num('cq','Resolution','Musical resolution|Constant-Q: the frequency detail every note gets, in cents (100 = one semitone). Smaller = longer windows.',{min:1,max:100,log:true,step:0.5,unit:'¢',show:()=>S.res==='cq'}),
-    el(curveMini,'FFT window curve|Your frequency → window-length curve. Click to open the editor.','',{show:()=>isC}),btn('✎ Edit curve','Edit FFT curve|Opens the curve editor: drag points, add with a click, delete with a double-click. Linear, smooth spline or Bézier shapes.',openCurve,{show:()=>isC,keep:true})]},
-  {name:'FFT',items:[num('N','Max size','Maximum FFT size|Longest window allowed. 128k samples at 48 kHz = 2.7 s and 0.37 Hz bins. Type a value like 64k or 65536.',{min:4096,max:524288,log:true,snap:pow2,fmt:v=>fmtN(v),parse:parseK,show:()=>!isC}),
-    num('pad','Zero padding','Zero padding|Evaluates the longest FFT at extra in-between points so very narrow bass peaks are drawn with their true shape and centre. Exact interpolation, not smoothing.',{min:1,max:8,log:true,snap:pow2,fmt:v=>v===1?'off':v+'×',parse:s=>/off/i.test(s)?1:parseFloat(s),w:70}),
-    sel('win','Window','Window shape|HANN: sharp peaks, good all-round. HAMMING: similar. BLACKMAN / BLACKMAN-HARRIS / NUTTALL: very clean background so quiet overtones next to loud ones show. FLAT-TOP: most accurate levels. RECTANGULAR: narrowest peaks, lots of leakage.',[['rect','Rectangular'],['hann','Hann'],['hamming','Hamming'],['blackman','Blackman'],['bh','Blackman-Harris'],['nuttall','Nuttall'],['flat','Flat-top']])]},
-  {name:'Signal',items:[sel('rate','Sample rate','Sample rate|Samples per second; the highest frequency shown is half of this. Changing it restarts audio.',[[0,'Device default'],[44100,'44.1 kHz'],[48000,'48 kHz'],[96000,'96 kHz'],[192000,'192 kHz']]),
-    num('a4','Tuning A4','Tuning reference|Frequency of A above middle C. All note names and cents use it. 440 Hz is standard; some orchestras use 442, baroque 415.',{min:400,max:480,step:0.1,unit:'Hz'}),
-    el(()=>{const d=document.createElement('div');d.className='txtnote';d.id='cpuTxt';return d},'Processing load|Analysis time per frame. If it stays high, lower the max FFT size, zero padding or curve.')]}],
- display:[
-  {name:'Level scale',items:[num('top','Top','Top of scale|Level at the top of the chart and brightest waterfall colour. 0 dB = full scale.',{min:-60,max:20,step:1,unit:'dB'}),
-    num('floor','Bottom','Bottom of scale|Quietest level shown. Lower to see faint overtones; raise to hide background noise.',{min:-200,max:-20,step:1,unit:'dB'}),
-    num('tilt','Slope','Slope|Tilts the display around 1 kHz. +3 dB/oct makes pink noise look flat so high overtones are easier to compare. 0 = true levels.',{min:-6,max:6,step:0.5,unit:'dB/oct'})]},
-  {name:'Frequency scale',items:[sel('fscale','Scale','Frequency scale|How frequencies are spread across the screen — the piano keys follow it. LOGARITHMIC: every octave the same width (musical). LOG + BASS COMPRESSION: squeezes the low end; set how much with the slider. MEL / ERB / BARK: hearing-based scales that make the bass narrower and the voice range wider. LINEAR: equal Hz per pixel (bass very narrow).',FSCALES),
-    num('bassK','Bass squeeze','Bass compression|How strongly the low end is squeezed. Near 1 Hz = plain logarithmic; around 700 Hz ≈ Mel; higher = narrower bass.',{min:1,max:3000,log:true,step:1,unit:'Hz',show:()=>S.fscale==='warp'})]},
-  {name:'Lines',items:[sel('lineMode','Drawing','Line drawing|RAW: every frequency bin is drawn exactly as measured — when many bins share a pixel the line spans their full range, so nothing is hidden or smoothed. PEAK ENVELOPE: only the highest bin per pixel.',[['raw','Raw (every bin)'],['env','Peak envelope']]),
-    tog('fill','Fill','Fill|Shades the area under each line.'),tog('semis','Semitone grid','Semitone grid|A faint line between every semitone when zoomed in enough.'),tog('fftBand','FFT size band','FFT size band|Adds a coloured strip to the frequency scale showing the window length used at each frequency (blue = short, orange = long).')]},
-  {name:'Peak hold',on:()=>S.holdOn,items:[tog('holdOn','Peak hold','Peak hold|A faint line that remembers the highest level each frequency reached.',{head:true}),num('holdRate','Fall rate','Fall rate|How fast the held line falls back. 0 = hold forever.',{min:0,max:60,step:0.5,unit:'dB/s',fmt:v=>v?v.toFixed(1):'hold',parse:s=>/hold|forever/i.test(s)?0:parseFloat(s)})]},
-  {name:'Average line',on:()=>S.avgOn,items:[tog('avgOn','Average line','Average line|Adds a separate white line averaged over time beside the raw line. The coloured line always stays raw.',{head:true}),num('avgSec','Time','Averaging time|How many seconds the white line averages over.',{min:0.1,max:30,log:true,step:0.1,unit:'s'})]}],
- waterfall:[
-  {name:'Orientation',items:[sel('wfDir','Layout','Orientation|CLASSIC: frequency runs left→right across the chart, piano and waterfall, with time flowing down. ROTATED: the whole display turns 90° — low notes at the bottom and high at the top, panels side by side — and the waterfall scrolls LEFT (newest on the right) or RIGHT (newest on the left).',[['down','Classic (horizontal)'],['left','Rotated · scrolls left'],['right','Rotated · scrolls right']]),
+  {name:VERT()?'Panels — left to right':'Panels — top to bottom',items:[el(layoutTable,'','',{span:true})]},
+  {name:'Waterfall direction',items:[sel('wfDir','Direction','Waterfall direction|CLASSIC: frequency runs left→right across the chart, piano and waterfall, with time flowing down. ROTATED: the whole display turns 90° — low notes at the bottom, high at the top, panels side by side — and the waterfall scrolls LEFT (newest on the right) or RIGHT (newest on the left).',[['down','Classic — time flows down'],['left','Rotated — scrolls left'],['right','Rotated — scrolls right']]),
     tog('rotFlip','Mirror','Mirror rotated layout|Peaks grow to the right instead of the left, and black keys sit on the right.',{show:()=>VERT()}),
     tog('wfSideAxis','Keys in waterfall','Keyboard inside the waterfall|Draws a slim keyboard and note labels inside the waterfall edge (handy when the piano panel is hidden).',{show:()=>VERT()})]},
-  {name:'Layout',items:[sel('wfLayout','Channels','Channel layout|OVERLAY: all channels share one waterfall, each in its own colours. STACKED: each channel gets its own strip.',[['overlay','Overlay'],['stack','Stacked']]),
-    sel('blend','Mixing','Colour mixing|ADD: overlapping channels mix (orange + blue → white). BRIGHTEST: whichever channel is brighter wins.',[['add','Add'],['max','Brightest']],{show:()=>S.wfLayout==='overlay'}),
-    sel('wfBasis','Levels','Level basis|EVEN BACKGROUND compensates for the different FFT lengths across the screen so the background looks even. TRUE TONE LEVELS draws every steady tone at its exact level. Applies to new rows.',[['even','Even background'],['tone','True tone levels']])]},
-  {name:'Motion & contrast',items:[num('speed','Speed','Scroll speed|How fast the waterfall moves. Faster = more time detail, less history on screen.',{min:0.25,max:8,log:true,step:0.05,fmt:v=>'×'+v.toFixed(2),parse:s=>parseFloat(String(s).replace('×',''))}),
+  {name:'Waterfall speed & channels',items:[num('speed','Scroll speed','Scroll speed|How fast the waterfall moves. Faster = more time detail, less history on screen.',{min:0.25,max:8,log:true,step:0.05,fmt:v=>'×'+v.toFixed(2),parse:s=>parseFloat(String(s).replace('×',''))}),
+    sel('wfLayout','Channels','Channel layout|SHARED: all channels share one waterfall, each in its own colours (see Colours ▸ blending). STACKED: each channel gets its own strip.',[['overlay','Shared waterfall'],['stack','Stacked strips']])]},
+  {name:'Frequency spacing',items:[sel('fscale','Scale','Frequency spacing|How frequencies are spread across the screen — the piano keys follow it. LOGARITHMIC: every octave the same width (musical). LOG + BASS COMPRESSION: squeezes the low end; set how much with the slider. MEL / ERB / BARK: hearing-based scales that make the bass narrower and the voice range wider. LINEAR: equal Hz per pixel (bass very narrow).',FSCALES),
+    num('bassK','Bass squeeze','Bass compression|How strongly the low end is squeezed. Near 1 Hz = plain logarithmic; around 700 Hz ≈ Mel; higher = narrower bass.',{min:1,max:3000,log:true,step:1,unit:'Hz',show:()=>S.fscale==='warp'})]}],
+ colours:[
+  {name:'Brightness range',items:[num('top','Loudest','Loudest level|Level at the top of the chart and the brightest waterfall colour. 0 dB = full scale.',{min:-60,max:20,step:1,unit:'dB'}),
+    num('floor','Quietest','Quietest level|Quietest level shown. Lower it to see faint overtones; raise it to hide background noise.',{min:-200,max:-20,step:1,unit:'dB'}),
     num('gamma','Contrast','Contrast (gamma)|Below 1 brings out quiet detail; above 1 darkens the background.',{min:0.3,max:3,log:true,step:0.01}),
-    el(()=>{const d=document.createElement('div');d.className='txtnote';d.textContent='Each channel’s colours are on its card in the Sources tab.';return d})]}],
- voice:[
-  {name:'Pitch tracking',items:[sel('vch','Voice','Voice channel|Which channel the singing tools analyse — usually your microphone.',()=>[...Array(CHN).keys()].map(c=>[c,CHL[c]+' · '+chLabel(c)+(S.ch[c].on?'':' (off)')])),
-    tog('voiceFocus','Voice focus','Voice focus|Makes the pitch line follow the singer instead of instruments: it only accepts notes in your voice range, filters out deep bass, ignores sounds without the brightness of a voice, and ignores sudden jumps to other notes unless they last.'),
-    sel('vRange','Voice range','Voice range|Range of notes the pitch tracker accepts when Voice focus is on. Pick your voice type, or Custom to type exact notes.',Object.entries(VRANGES).map(([k,v])=>[k,v[0]]),{show:()=>S.voiceFocus}),
+    num('tilt','Treble tilt','Treble tilt|Tilts the display around 1 kHz. +3 dB/oct makes pink noise look flat so high overtones are easier to compare. 0 = true levels.',{min:-6,max:6,step:0.5,unit:'dB/oct'})]},
+  {name:'Waterfall colour blending',items:[sel('gradMode','Colour ramp','Colour ramp blend|How each channel’s colours blend from quiet to loud. LINEAR: a straight mix between colour stops. SMOOTH: eased, softer transitions. PERCEPTUAL: even steps in perceived brightness, no muddy middle. HUE SWEEP: travels round the colour wheel for vivid rainbows. SOFT GLOW: lifts quiet detail. HARD: keeps quiet sound dark so only strong peaks glow.',GRADMODES),
+    num('bands','Banding','Banding (contours)|Splits the colour ramp into this many flat bands, like contour lines on a map, so regions of equal loudness are easy to compare. Off = continuous.',{min:0,max:24,step:1,fmt:offOr(v=>v+' bands'),parse:parseOff,w:80,snap:v=>{v=Math.round(v);return v===1?2:v}}),
+    sel('blend','Overlap','Channel overlap|How channels mix where they overlap in a shared waterfall. ADD: light adds up (orange + blue → white). SCREEN: like add but never harsh. BRIGHTEST: the brighter channel wins. LIGHTEN: the brightest of each colour. AVERAGE: an even mix. VOICE ON TOP: the voice channel covers the others where it is audible. DIFFERENCE: highlights where channels differ.',BLENDS,{show:()=>S.wfLayout==='overlay'}),
+    sel('wfBasis','Background','Background levelling|EVEN BACKGROUND compensates for the different FFT lengths across the screen so the background looks even. TRUE TONE LEVELS draws every steady tone at its exact level. Applies to new rows.',[['even','Even background'],['tone','True tone levels']])]},
+  {name:'Channel colours',items:[el(chanColours,'Channel colours|Each channel’s waterfall colours and line colour.','',{span:true})]},
+  {name:'Spectrum lines',items:[sel('lineMode','Drawing','Line drawing|RAW: every frequency bin is drawn exactly as measured — when many bins share a pixel the line spans their full range, so nothing is hidden or smoothed. PEAK ENVELOPE: only the highest bin per pixel.',[['raw','Raw (every bin)'],['env','Peak envelope']]),
+    tog('fill','Fill under line','Fill|Shades the area under each line.'),tog('semis','Semitone grid','Semitone grid|A faint line between every semitone when zoomed in enough.'),tog('fftBand','FFT size strip','FFT size strip|Adds a coloured strip to the frequency scale showing the window length used at each frequency (blue = short, orange = long).')]},
+  {name:'Peak hold line',on:()=>S.holdOn,items:[tog('holdOn','Peak hold','Peak hold|A faint line that remembers the highest level each frequency reached.',{head:true}),num('holdRate','Fall rate','Fall rate|How fast the held line falls back. 0 = hold forever.',{min:0,max:60,step:0.5,unit:'dB/s',fmt:v=>v?v.toFixed(1):'hold',parse:s=>/hold|forever/i.test(s)?0:parseFloat(s)})]},
+  {name:'Average line',on:()=>S.avgOn,items:[tog('avgOn','Average line','Average line|Adds a separate white line averaged over time beside the raw line. The coloured line always stays raw.',{head:true}),num('avgSec','Time','Averaging time|How many seconds the white line averages over.',{min:0.1,max:30,log:true,step:0.1,unit:'s'})]}],
+ sing:[
+  {name:'Note readout on the pitch line',id:'nr',on:()=>S.nr.on,items:[tog('nr.on','Readout','Note readout|A label at the leading end of the pitch line in the waterfall showing the note being sung. Tap the label any time to come back here. The ♪ button at the top switches it on and off.',{head:true}),
+    sel('nr.who','Show for','Which pitch lines|VOICE CHANNEL: only the singer. EVERY PITCH LINE: one label for each channel with its pitch line on.',[['voice','Voice channel'],['all','Every pitch line']]),
+    sel('nr.pos','Position','Position|BESIDE THE LINE: a tag next to the newest end of the line, so the line stays visible. ON THE LINE: centred over it.',[['side','Beside the line'],['cap','On the line']]),
+    num('nr.size','Size','Readout size|Scales the label.',{min:0.6,max:2.5,step:0.05,fmt:v=>Math.round(v*100)+'%',parse:s=>parseFloat(s)/100,w:80}),
+    sel('nr.colorBy','Note colour','Note colour|IN TUNE: green inside your in-tune window, orange outside it. CHANNEL: the channel’s line colour.',[['tune','Green / orange (in tune)'],['channel','Channel colour']]),
+    el(nrFieldChips,'Shown information|Tap to choose what the readout shows besides the note name.','Shows',{span:true})]},
+  {name:'Pitch line',items:[sel('vch','Voice channel','Voice channel|Which channel the singing tools follow — usually your microphone.',()=>[...Array(CHN).keys()].map(c=>[c,CHL[c]+' · '+chLabel(c)+(S.ch[c].on?'':' (off)')])),
+    tog(`ch.${vc}.trail`,'Draw pitch line','Pitch line|Draws the voice channel’s pitch as a line along the waterfall. Other channels can have their own line (switch it on their card in Inputs).'),
+    tog('voiceFocus','Voice focus','Voice focus|Makes the pitch line follow the singer instead of instruments: it only accepts notes in your voice range, filters out deep bass, ignores sounds without the brightness of a voice, and ignores sudden jumps unless they last.'),
+    sel('vRange','Voice range','Voice range|Notes the pitch tracker accepts when Voice focus is on. Pick your voice type, or Custom to type exact notes.',Object.entries(VRANGES).map(([k,v])=>[k,v[0]]),{show:()=>S.voiceFocus}),
     num('vLo','Lowest','Lowest note|Type a note such as E2.',{min:24,max:96,step:1,fmt:v=>noteName(v),parse:parseNote,w:80,show:()=>S.voiceFocus&&S.vRange==='custom'}),
     num('vHi','Highest','Highest note|Type a note such as C6.',{min:24,max:108,step:1,fmt:v=>noteName(v),parse:parseNote,w:80,show:()=>S.voiceFocus&&S.vRange==='custom'}),
     num('vClar','Strictness','Pitch strictness|How clear a tone must be before a pitch is shown. Higher ignores breath noise and background music; lower catches breathy singing.',{min:0.5,max:0.97,step:0.01}),
     num('vGate','Level gate','Level gate|Sounds quieter than this are ignored (room noise between phrases).',{min:-90,max:-20,step:1,unit:'dB'})]},
-  {name:'Intonation',items:[num('tol','In-tune window','In-tune window|How close (± cents) a note must be to count as in tune. ±10¢ is good intonation; beginners can start at ±25¢.',{min:1,max:50,step:1,unit:'¢'}),
-    sel('target','Tune to','Tune to|NEAREST NOTE: any semitone counts. NEAREST SCALE NOTE: only notes of the chosen scale count.',[['note','Nearest note'],['scale','Nearest scale note']],{show:()=>S.scale!=='off'}),btn('Reset stats','Reset statistics|Clears in-tune %, tendency, sustain and pitch history.',resetStats)]},
+  {name:'Tuning',items:[num('tol','In-tune window','In-tune window|How close (± cents) a note must be to count as in tune. ±10¢ is good intonation; beginners can start at ±25¢.',{min:1,max:50,step:1,unit:'¢'}),
+    sel('target','Tune to','Tune to|NEAREST NOTE: any semitone counts. NEAREST SCALE NOTE: only notes of the chosen scale count.',[['note','Nearest note'],['scale','Nearest scale note']],{show:()=>S.scale!=='off'}),
+    num('a4','A4 reference','Tuning reference|Frequency of A above middle C. All note names and cents use it. 440 Hz is standard; some orchestras use 442, baroque 415.',{min:400,max:480,step:0.1,unit:'Hz'}),
+    btn('Reset stats','Reset statistics|Clears in-tune %, steadiness, held time and pitch history.',resetStats)]},
   {name:'Key & scale',on:()=>S.scale!=='off',items:[sel('scale','Scale','Scale|Marks the scale notes on the keyboard and as guide lines — great for scale practice and staying in key. None hides the rest of this group.',[['off','None'],['major','Major'],['minor','Natural minor'],['harm','Harmonic minor'],['melo','Melodic minor'],['dorian','Dorian'],['mixo','Mixolydian'],['pmaj','Major pentatonic'],['pmin','Minor pentatonic'],['blues','Blues']],{head:true}),
     sel('root','Key','Key|Root (home note) of the scale.',NAMES.map((n,i)=>[i,n])),tog('guides','Guide lines','Scale guide lines|Faint green lines at the scale notes on the charts.'),tog('scaleDots','Keyboard dots','Keyboard dots|Small green dots on the keys of the scale.')]},
   {name:'Overtones',on:()=>S.harm,items:[tog('harm','Markers','Overtone markers|Draws the harmonic series of the sung pitch (or cursor/strongest peak), each labelled with its note and its distance from piano tuning.',{head:true}),
-    tog('hFollow','Follow voice','Follow sung pitch|Markers follow the pitch you sing. Off: they follow the cursor or strongest peak.'),num('hCount','How many','Number of overtones|How many harmonics to mark and show in the overtone ladder.',{min:2,max:32,step:1,w:80}),
-    num('hTarget','Target','Target overtone|For overtone singing: highlights one harmonic and shows its strength relative to the fundamental. 0 = none.',{min:0,max:32,step:1,fmt:offOr(v=>String(v)),parse:parseOff,w:80}),tog('hCents','Show tuning','Overtone tuning labels|Labels each harmonic with its note name and cents from equal temperament.')]},
-  {name:'Formants & vowels',on:()=>S.formants,items:[tog('formants','Formants','Formant tracking|Estimates your vocal-tract resonances (F1–F3), draws the resonance curve on the spectrum and your position on the vowel map. Most reliable below about 500 Hz pitch.',{head:true}),
-    sel('vtype','Voice type','Voice type|Scales the reference vowels on the map.',[['m','Adult male'],['f','Adult female'],['c','Child']])]},
-  {name:'Reference tone',on:()=>S.toneOn,items:[tog('toneOn','Tone','Reference tone|Plays a steady note to sing against. Its output is wired to the speakers in the Sources tab (you can also wire it into a channel).',{head:true,onTxt:'■ Playing',offTxt:'▶ Play'}),
+    tog('hFollow','Follow voice','Follow sung pitch|Markers follow the pitch you sing. Off: they follow the cursor or the strongest peak.'),num('hCount','How many','Number of overtones|How many harmonics to mark.',{min:2,max:32,step:1,w:80}),
+    num('hTarget','Target','Target overtone|For overtone singing: highlights one harmonic. Add “Overtone target” to the note readout to see its strength. 0 = none.',{min:0,max:32,step:1,fmt:offOr(v=>String(v)),parse:parseOff,w:80}),tog('hCents','Show tuning','Overtone tuning labels|Labels each harmonic with its note name and cents from equal temperament.')]},
+  {name:'Formants & vowels',on:()=>S.formants,items:[tog('formants','Formants','Formant tracking|Estimates your vocal-tract resonances (F1–F3) and draws the resonance curve on the spectrum. Add “Vowel” to the note readout to see the nearest vowel. Most reliable below about 500 Hz pitch.',{head:true}),
+    sel('vtype','Voice type','Voice type|Scales the reference vowels.',[['m','Adult male'],['f','Adult female'],['c','Child']])]},
+  {name:'Reference tone',on:()=>S.toneOn,items:[tog('toneOn','Tone','Reference tone|Plays a steady note to sing against through the speakers.',{head:true,onTxt:'■ Playing',offTxt:'▶ Play'}),
     num('refNote','Note','Reference note|Type a note name such as A3 or C#4, or use the slider.',{min:24,max:96,step:1,fmt:v=>noteName(v),parse:parseNote,w:110}),
     sel('refWave','Sound','Tone colour|SINE: pure, easiest to tune to. WARM: soft organ-like. BRIGHT: buzzy, easy to hear over your voice.',[['sine','Sine'],['warm','Warm'],['bright','Bright']]),num('refVol','Volume','Reference tone volume',{min:0,max:0.8,step:0.01,fmt:v=>Math.round(v*100)+'%',parse:s=>parseFloat(s)/100})]},
   {name:'Practice',items:[btn('▶ Replay 10 s','Replay last 10 seconds|Plays back the last 10 s of the voice channel (volume-normalised).',replay),btn('💾 Save 30 s','Save recording|Saves the last 30 s of the voice channel as a WAV file.',saveWav),
-    btn('Reset range','Reset range|Clears the lowest/highest notes found so far.',()=>{VS.lo=VS.hi=null}),tog('panel','Voice panel','Voice panel|Shows the singing analysis panel on the right.')]}],
- help:[
-  {name:'Help',items:[btn('📖 Quick guide','Quick guide|Karaoke setup, routing, reading the charts, singing tools and presets.',showGuide,{big:true}),tog('tips','Pop-up help','Pop-up help|Shows these explanations when you rest the mouse on a control.')]},
-  {name:'Keyboard',items:[el(()=>{const d=document.createElement('div');d.className='txtnote';d.innerHTML='Space = freeze · + / − = zoom · 0 = reset view · ← → = pan · Esc = clear cursor · Shift = sustain pedal · Delete = remove selected wire · F11 = full screen';return d})]},
-  {name:'Settings',items:[btn('Reset all settings','Reset all settings|Restores every setting to its default (your presets are kept). Click twice to confirm.',b=>{if(b.dataset.c){applySetup({},'');}else{b.dataset.c=1;b.textContent='Click again to confirm'}},{keep:true})]},
-  {name:'About',items:[el(()=>{const d=document.createElement('div');d.className='txtnote';d.textContent=`Piano Spectrometer ${APPVER} · ${IS_ELECTRON?'Windows app':'web'} · ${(navigator.userAgent.match(/Chrome\/[\d.]+/)||[''])[0]}`;return d})]}]}}
+    btn('Reset range','Reset range|Clears the lowest/highest notes found so far.',()=>{VS.lo=VS.hi=null})]}],
+ setup:[
+  {name:'Frequency resolution (FFT)',items:[sel('res','Mode','Resolution mode|Every FFT trades time for frequency detail. ADAPTIVE gives every pixel column its own FFT length (very long in the bass, short in the treble) and re-tunes as you zoom. CONSTANT-Q gives the same musical resolution (cents) everywhere. FIXED uses one FFT size. CUSTOM CURVE lets you draw window length against frequency yourself.',[['adaptive','Adaptive (per pixel)'],['cq','Constant-Q (musical)'],['fixed','Fixed FFT size'],['curve','Custom curve']]),
+    num('detail','Detail','Detail (adaptive)|How fine each pixel’s analysis is. ×1 = one FFT bin per pixel. Higher = longer windows: sharper lines, slower response. Lower = faster response (vibrato, consonants), wider lines.',{min:0.25,max:4,log:true,step:0.05,fmt:v=>'×'+v.toFixed(2),parse:s=>parseFloat(String(s).replace('×','')),show:()=>S.res==='adaptive'}),
+    num('cq','Resolution','Musical resolution|Constant-Q: the frequency detail every note gets, in cents (100 = one semitone). Smaller = longer windows.',{min:1,max:100,log:true,step:0.5,unit:'¢',show:()=>S.res==='cq'}),
+    el(curveMini,'FFT window curve|Your frequency → window-length curve. Tap to open the editor.','',{show:()=>isC}),btn('✎ Edit curve','Edit FFT curve|Opens the curve editor: drag points, tap to add, select a point and press 🗑 to delete. Linear, smooth spline or Bézier shapes.',openCurve,{show:()=>isC,keep:true}),
+    num('N','Longest window','Longest FFT window|Longest window allowed. 128k samples at 48 kHz = 2.7 s and 0.37 Hz bins. Type a value like 64k or 65536.',{min:4096,max:524288,log:true,snap:pow2,fmt:v=>fmtN(v),parse:parseK,show:()=>!isC}),
+    num('pad','Zero padding','Zero padding|Evaluates the longest FFT at extra in-between points so very narrow bass peaks are drawn with their true shape and centre. Exact interpolation, not smoothing.',{min:1,max:8,log:true,snap:pow2,fmt:v=>v===1?'off':v+'×',parse:s=>/off/i.test(s)?1:parseFloat(s),w:70}),
+    sel('win','Window shape','Window shape|HANN: sharp peaks, good all-round. HAMMING: similar. BLACKMAN / BLACKMAN-HARRIS / NUTTALL: very clean background so quiet overtones next to loud ones show. FLAT-TOP: most accurate levels. RECTANGULAR: narrowest peaks, lots of leakage.',[['rect','Rectangular'],['hann','Hann'],['hamming','Hamming'],['blackman','Blackman'],['bh','Blackman-Harris'],['nuttall','Nuttall'],['flat','Flat-top']])]},
+  {name:'Audio',items:[sel('rate','Sample rate','Sample rate|Samples per second; the highest frequency shown is half of this. Changing it restarts audio.',[[0,'Device default'],[44100,'44.1 kHz'],[48000,'48 kHz'],[96000,'96 kHz'],[192000,'192 kHz']]),
+    el(()=>{const d=document.createElement('div');d.className='txtnote';d.id='cpuTxt';return d},'Processing load|Analysis time per frame. If it stays high, lower the longest window, zero padding or curve.')]},
+  {name:'Saved setups (presets)',items:[sel('presetName','Preset','Setup preset|Your saved complete setups (★ = built-in starting points). Choose one and press Load.',()=>presetOpts(),{set:v=>{S.presetName=v;save()}}),
+    btn('Load','Load preset|Replaces the whole setup with the chosen preset.',()=>loadPreset(S.presetName)),
+    btn('Save','Save|Overwrites the chosen preset with the current setup.',()=>savePreset(S.presetName),{show:()=>!!S.presetName&&!S.presetName.startsWith('★')}),
+    el(()=>{const w=document.createElement('div');w.className='row2';const t=document.createElement('input');t.type='text';t.className='txt';t.placeholder='New preset name';t.id='pName';t.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')saveNew()};const b=document.createElement('button');b.textContent='💾 Save as';b.onclick=saveNew;w.append(t,b);return w},'Save as new preset|Type a name and press Save as. Presets are plain text (JSON) files'+(HOST?' in Documents\\Piano Spectrometer\\Presets.':' stored in this browser.')),
+    btn('Delete','Delete preset|Deletes the chosen preset. Tap twice to confirm.',async b=>{if(b.dataset.c){await deletePreset(S.presetName);buildRibbon()}else{b.dataset.c=1;b.textContent='Tap again to delete'}},{keep:true,show:()=>!!S.presetName&&!S.presetName.startsWith('★')}),
+    btn('Export…','Export|Saves the current setup to a .json text file you can back up, edit or share.',exportSetup),btn('Import…','Import|Loads a setup from a .json file (also adds it to your presets).',importSetup),
+    btn('📁 Folder','Open presets folder|Opens Documents\\Piano Spectrometer\\Presets in Explorer. Each preset is a readable text file.',()=>HOST.openFolder(),{show:()=>!!HOST})]},
+  {name:'Help',items:[btn('📖 Quick guide','Quick guide|Karaoke setup, routing, reading the charts, singing tools and presets.',showGuide,{keep:true}),tog('tips','Pop-up help','Pop-up help|Shows these explanations when you rest the mouse on a control or long-press it.')]},
+  {name:'Keyboard shortcuts',show:()=>!MOBILE,items:[el(()=>{const d=document.createElement('div');d.className='txtnote';d.innerHTML='Space = freeze · + / − = zoom · 0 = reset view · ← → = pan · Esc = close the top menu, then clear the cursor · Shift = sustain pedal · Delete = remove selected wire · F11 = full screen';return d})]},
+  {name:'Reset',items:[btn('Reset all settings','Reset all settings|Restores every setting to its default (your presets are kept). Tap twice to confirm.',b=>{if(b.dataset.c){applySetup({},'');}else{b.dataset.c=1;b.textContent='Tap again to confirm'}},{keep:true})]},
+  {name:'About',items:[el(()=>{const d=document.createElement('div');d.className='txtnote';d.textContent=`Piano Spectrometer ${APPVER} · ${IS_ELECTRON?'Windows app':MOBILE?'phone web app':'web'} · ${(navigator.userAgent.match(/Chrome\/[\d.]+/)||[''])[0]}`;return d})]}]}}
+/* menus, dialogs and the phone's Back button */
+const layers=[];let popSkip=0;
+function pushLayer(id,close){if(layers.find(l=>l.id===id))return;layers.push({id,close});if(MOBILE){try{history.pushState({ps:id},'')}catch(e){}}}
+function dropLayer(id){const i=layers.findIndex(l=>l.id===id);if(i<0)return;layers.splice(i,1);if(MOBILE&&history.state&&history.state.ps===id){popSkip++;history.back()}}
+window.addEventListener('popstate',()=>{if(popSkip>0){popSkip--;return}const l=layers.pop();if(l)l.close()});
+function closeTop(){const l=layers[layers.length-1];if(!l)return false;l.close();return true}
+function closeRibbon(){S.ribbon=false;save();buildRibbon()}
+function openGroup(tab,id){S.tab=tab;S.ribbon=true;save();buildRibbon();const g=document.querySelector(`#ribbon .grp[data-g="${id}"]`);if(g){g.scrollIntoView({block:'start',inline:'start'});g.classList.remove('flash');void g.offsetWidth;g.classList.add('flash')}}
+function sheetSwipe(el){el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const x0=e.clientX,y0=e.clientY,rb=$('ribbon'),land=matchMedia('(orientation:landscape)').matches;try{el.setPointerCapture(e.pointerId)}catch(er){}
+  const dd=ev=>land?Math.max(0,ev.clientX-x0):Math.max(0,ev.clientY-y0),mv=ev=>{const d=dd(ev);rb.style.transform=d?(land?`translateX(${d}px)`:`translateY(${d}px)`):''};
+  const up=ev=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);rb.style.transform='';if(ev.type==='pointerup'&&dd(ev)>70)closeRibbon()};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)})}
 function buildRibbon(){
   const tabs=$('tabs');tabs.innerHTML='';const rb=$('ribbon'),sx=rb.scrollLeft,sy=rb.scrollTop;rb.innerHTML='';rb.classList.toggle('open',!!S.ribbon);
-  let tabHost=tabs;if(MOBILE&&S.ribbon){tabHost=document.createElement('div');tabHost.className='sheethead';rb.appendChild(tabHost)}
-  for(const[k,t]of TABS){const b=document.createElement('button');b.textContent=t;b.className=(MOBILE?'tb':'')+(k===S.tab&&S.ribbon?' act':'');b.dataset.tip=t+'|'+TABTIP[k]+(MOBILE?'':' Click the active tab again to hide the ribbon.');
-    b.onclick=()=>{if(S.tab===k&&S.ribbon&&!MOBILE)S.ribbon=false;else{S.tab=k;S.ribbon=true}save();buildRibbon();if(MOBILE)rb.scrollTop=0};tabHost.appendChild(b)}
-  if(MOBILE&&S.ribbon){const x=document.createElement('button');x.className='x';x.textContent='✕ Close';x.onclick=()=>{S.ribbon=false;save();buildRibbon()};tabHost.appendChild(x)}
-  if(S.ribbon){if(S.tab==='sources')buildGraph(rb);else{const pane=document.createElement('div');pane.className='pane';
-    for(const grp of panes_()[S.tab]){const on=!grp.on||grp.on(),g=document.createElement('div');g.className='grp'+(on?'':' off');const body=document.createElement('div');body.className='gbody';
+  if(S.ribbon)pushLayer('ribbon',closeRibbon);else dropLayer('ribbon');
+  const mkTab=(k,t,ic)=>{const b=document.createElement('button');b.className=(MOBILE?'tb':'')+(k===S.tab&&S.ribbon?' act':'');b.dataset.tip=t+'|'+TABTIP[k]+(MOBILE?'':' Click the open tab again, or ✕, to hide the menu.');
+    if(MOBILE)b.innerHTML=`<span class="ic">${ic}</span><span>${t.replace(' & help','')}</span>`;else b.textContent=t;
+    b.onclick=()=>{if(S.tab===k&&S.ribbon&&!MOBILE)S.ribbon=false;else{S.tab=k;S.ribbon=true}save();buildRibbon();if(MOBILE)rb.scrollTop=0};return b};
+  if(MOBILE){if(S.ribbon){const head=document.createElement('div'),bar=document.createElement('div');head.className='sheethead';bar.className='sheettop';const tt=document.createElement('b'),cur=TABS.find(t=>t[0]===S.tab);tt.textContent=cur?cur[2]+'  '+cur[1]:'Menu';
+      const x=document.createElement('button');x.className='xbtn';x.textContent='✕';x.setAttribute('aria-label','Close menu');x.dataset.tip='Close|Closes the menu. The phone’s Back button, or swiping this bar down, also closes it.';x.onclick=closeRibbon;const fs=document.createElement('button');fs.className='fs';fs.textContent='⛶';fs.dataset.tip='Full screen|Hides the phone’s status and navigation bars.';fs.onclick=()=>$('bFull').click();bar.append(tt,fs,x);sheetSwipe(bar);
+      const tb=document.createElement('div');tb.className='sheettabs';for(const[k,t,ic]of TABS)tb.appendChild(mkTab(k,t,ic));head.append(bar,tb);rb.appendChild(head)}}
+  else{for(const[k,t,ic]of TABS)tabs.appendChild(mkTab(k,t,ic));if(S.ribbon){const x=document.createElement('button');x.className='tclose';x.textContent='✕';x.dataset.tip='Close menu (Esc)|Hides the settings ribbon.';x.onclick=closeRibbon;tabs.appendChild(x)}}
+  if(S.ribbon){if(S.tab==='inputs')buildGraph(rb);else{const pane=document.createElement('div');pane.className='pane';
+    for(const grp of panes_()[S.tab]||[]){if(grp.show&&!grp.show())continue;const on=!grp.on||grp.on(),g=document.createElement('div');g.className='grp'+(on?'':' off');if(grp.id)g.dataset.g=grp.id;const body=document.createElement('div');body.className='gbody';
       for(const d of grp.items){if(d.show&&!d.show())continue;if(!on&&!d.head)continue;body.appendChild(mkItem(d))}const cap=document.createElement('div');cap.className='gcap';cap.textContent=grp.name;g.append(body,cap);pane.appendChild(g)}
     rb.appendChild(pane);rb.scrollLeft=sx;if(MOBILE)rb.scrollTop=sy}}
   refreshTop();requestAnimationFrame(resize)}
 function onSetting(k){
   const m=k.match(/^ch\.(\d)\.(\w+)$/);
   if(m){const i=+m[1],f=m[2];if(f==='gain'&&chIn[i])chIn[i].gain.value=dbToGain(S.ch[i].gain);if(f==='on'){routesChanged();return}if(f==='preset'){if(S.ch[i].preset!=='custom')S.ch[i].stops=null;buildTables()}
-    if(['line','spec','wf','trail','vis'].includes(f)){wfDirty=true;renderChips();if(f==='line'&&S.tab==='sources')requestAnimationFrame(drawWires)}return}
+    if(['line','spec','wf','trail','vis'].includes(f)){wfDirty=true;renderChips();if(f==='line'&&S.tab==='inputs')requestAnimationFrame(drawWires)}return}
   if(['N','pad','win','res','detail','cq'].includes(k))invalidateLevels();
   if(k==='rate')rebuildCtx();if(k==='a4'){viewChanged();PN.cache.clear();PN.asked.clear();if(ac)startPianoPrerender()}
-  if(['top','floor','gamma'].includes(k)){buildTables();for(const h of hold)h.fill(-300)}if(k==='tilt'){mapsDirty=true;for(const h of hold)h.fill(-300)}
-  if(['wfLayout','blend','speed','wfDir'].includes(k))wfDirty=true;if(k==='wfDir'||k==='rotFlip'){buildStage();wfDirty=true}if(k==='fscale'||k==='bassK')viewChanged();if(['voiceFocus','vRange','vLo','vHi'].includes(k))setupPitchFilters();if(k==='panel')$('vpanel').classList.toggle('show',!!S.panel);
+  if(['top','floor','gamma','gradMode','bands'].includes(k)){buildTables();for(const h of hold)h.fill(-300)}if(k==='tilt'){mapsDirty=true;for(const h of hold)h.fill(-300)}
+  if(['wfLayout','blend','speed','wfDir'].includes(k))wfDirty=true;if(k==='wfDir'||k==='rotFlip'){buildStage();wfDirty=true}if(k==='fscale'||k==='bassK')viewChanged();if(['voiceFocus','vRange','vLo','vHi'].includes(k))setupPitchFilters();
   if(['holdOn','holdRate'].includes(k))for(const h of hold)h.fill(-300);if(k==='avgOn')for(const a of avg)a.fill(-300);
-  if(k==='vch'){resetStats();VS.lo=VS.hi=null;setupPitchFilters()}
+  if(k==='vch'){resetStats();VS.lo=VS.hi=null;setupPitchFilters();wfDirty=true}if(k.startsWith('nr.'))refreshTop();
   if(k==='toneOn'){if(S.toneOn)startDrone();else stopDrone()}if(k==='refNote'&&drone)drone.o.frequency.setTargetAtTime(m2f(S.refNote),ac.currentTime,0.02);if(k==='refVol'&&drone)drone.g.gain.setTargetAtTime(S.refVol,ac.currentTime,0.03);if(k==='refWave'&&drone)startDrone();
   if(k==='pianoVol'||k==='pianoRev')setPianoMix();if(k==='sustain')setPedal(PN.pedal);
   if(V.paused&&ac&&NM){rebuildMaps();updateLevels(true);computeDisplay()}}
 function resetStats(){if(VT.u)VT.u.fill(NaN);VT.count=0;VS.run=0;VS.best=0;VS.trail=[];VS.form=[]}
 function takeSnapshot(){if(!ac||!NM)return;for(let c=0;c<CHN;c++){if(!chLive(c)){snap[c]=null;continue}const a=new Float32Array(NM);masterRow(c,a,true);snap[c]=a}}
 function zoom(f){updPhi();zoomAt(V.cursor!==null?clamp(X(V.cursor)/W,0,1):0.5,f)}
-function togglePause(){V.paused=!V.paused;refreshTop();if(S.tab==='home'&&S.ribbon)buildRibbon()}
-function refreshTop(){const b=$('bStart');b.textContent=V.running?'■ Stop':'▶ Start';b.classList.toggle('on',V.running);const p=$('bPause');p.textContent=MOBILE?(V.paused?'▶':'⏸'):(V.paused?'▶ Resume':'⏸ Freeze');p.classList.toggle('on',V.paused)}
+function togglePause(){V.paused=!V.paused;refreshTop();if(S.tab==='view'&&S.ribbon)buildRibbon()}
+function refreshTop(){const nb=$('bNote');nb.classList.toggle('on',!!S.nr.on);nb.textContent=MOBILE?'♪':'♪ Note';const b=$('bStart');b.textContent=V.running?'■ Stop':'▶ Start';b.classList.toggle('on',V.running);const p=$('bPause');p.textContent=MOBILE?(V.paused?'▶':'⏸'):(V.paused?'▶ Resume':'⏸ Freeze');p.classList.toggle('on',V.paused)}
 function renderChips(){const box=$('chips');box.innerHTML='';for(let c=0;c<CHN;c++){if(!S.ch[c].on)continue;const errSrc=S.routes.filter(r=>r.d===c).map(r=>RT[r.s]).find(rt=>rt&&rt.err),d=document.createElement('div');
-  d.className='chip'+(S.ch[c].vis?'':' hid')+(errSrc?' err':'');d.dataset.tip=`Channel ${CHL[c]} · ${chLabel(c)}|${errSrc?'⚠ '+errSrc.err+'. ':''}Click to show or hide this channel on the charts (it keeps running). The bar shows its level. Wiring and colours are in the Sources tab.`;
+  d.className='chip'+(S.ch[c].vis?'':' hid')+(errSrc?' err':'');d.dataset.tip=`Channel ${CHL[c]} · ${chLabel(c)}|${errSrc?'⚠ '+errSrc.err+'. ':''}Click to show or hide this channel on the charts (it keeps running). The bar shows its level. Wiring and colours are in Inputs.`;
   d.innerHTML=`<span class="dot" style="background:${S.ch[c].line}"></span><span>${CHL[c]}<span class="cl"> · ${chLabel(c)}</span></span><span class="lvl"><i id="lv${c}" style="background:${S.ch[c].line}"></i></span>`;d.onclick=()=>{S.ch[c].vis=!S.ch[c].vis;save();wfDirty=true;renderChips()};box.appendChild(d)}}
 
 /* ================= routing graph (top-to-bottom) ================= */
@@ -1139,11 +1193,12 @@ function buildGraph(host){
   const wrap=document.createElement('div');wrap.className='graph';wrap.style.height=S.graphH+'px';
   const bar=document.createElement('div');bar.className='gbar';
   const add=document.createElement('button');add.className='mini';add.textContent='＋ Add source';add.dataset.tip='Add source|Add another microphone or audio interface, Windows sound, an audio file or a demo.';
-  add.onclick=e=>{e.stopPropagation();const old=bar.querySelector('.menu');if(old){old.remove();return}const m=document.createElement('div');m.className='menu';m.style.left='10px';m.style.right='auto';m.style.top='30px';
-    for(const t of(MOBILE?['mic','file','demo','demov']:['mic','system','file','demo','demov'])){const b=document.createElement('button');b.textContent=SRCICO[t]+'  '+SRCTYPES[t];b.onclick=()=>{m.remove();addSource(t)};m.appendChild(b)}bar.appendChild(m);setTimeout(()=>document.addEventListener('click',()=>m.remove(),{once:true}),0)};
+  add.onclick=e=>{e.stopPropagation();const old=bar.querySelector('.menu');if(old){old.remove();dropLayer('addmenu');return}const m=document.createElement('div');m.className='menu';m.style.left='10px';m.style.right='auto';m.style.top='30px';const close=()=>{m.remove();dropLayer('addmenu')};
+    for(const t of(MOBILE?['mic','spk','file','demo','demov']:['mic','system','spk','file','demo','demov']).filter(t=>t!=='spk'||!srcById('spk'))){const b=document.createElement('button');b.textContent=SRCICO[t]+'  '+SRCTYPES[t];b.onclick=()=>{close();addSource(t)};m.appendChild(b)}
+    const cx=document.createElement('button');cx.className='cancel';cx.textContent='✕  Close';cx.onclick=close;m.appendChild(cx);bar.appendChild(m);pushLayer('addmenu',close);setTimeout(()=>document.addEventListener('click',ev=>{if(m.isConnected&&!ev.target.closest('.menu'))close()},{once:true}),0)};
   const zb=(t,tip,fn)=>{const b=document.createElement('button');b.className='mini';b.textContent=t;b.dataset.tip=tip;b.onclick=fn;return b};
   const zl=document.createElement('span');zl.id='gzl';zl.className='txtnote';zl.style.minWidth='38px';zl.style.textAlign='center';zl.textContent=Math.round(gz()*100)+'%';
-  const hint=document.createElement('span');hint.className='txtnote';hint.style.maxWidth='none';hint.textContent='Drag from a ● port down to a channel or Speakers · click a wire then ✕ (or Delete) to remove · Ctrl + wheel to zoom';
+  const hint=document.createElement('span');hint.className='txtnote';hint.style.maxWidth='none';hint.textContent=MOBILE?'Drag from a ● port down to a channel · tap a wire, then ✕ to remove':'Drag from a ● port down to a channel or Speakers · click a wire then ✕ (or Delete) to remove · Ctrl + wheel to zoom';
   bar.append(add,zb('－','Zoom out|Make the routing view smaller (Ctrl + mouse wheel also zooms).',()=>setGraphZoom(gz()/1.15)),zl,zb('＋','Zoom in|Make the routing view larger.',()=>setGraphZoom(gz()*1.15)),
     zb('Fit','Fit|Zoom so all sources and channels fit in the routing area.',()=>{const ct=$('gcontent'),sc=wrap.querySelector('.gscroll');if(!ct||!sc)return;const r=ct.getBoundingClientRect(),z=gz(),nw=r.width/z,nh=r.height/z;setGraphZoom(Math.min((sc.clientWidth-8)/nw,(sc.clientHeight-8)/nh))}),hint);
   const sc=document.createElement('div');sc.className='gscroll';const ct=document.createElement('div');ct.className='gcontent';ct.id='gcontent';ct.style.zoom=gz();
@@ -1164,8 +1219,11 @@ function srcNode(s){const rt=RT[s.id]||{},d=document.createElement('div');d.clas
   if(s.type!=='piano'&&s.type!=='tone'){const x=document.createElement('button');x.className='mini';x.textContent='✕';x.dataset.tip='Remove source|Removes this source and its wires.';x.onclick=()=>removeSource(s.id);h.appendChild(x)}d.appendChild(h);
   const nb=document.createElement('div');nb.className='nb';const note=t=>{const e=document.createElement('div');e.className='txtnote';e.textContent=t;nb.appendChild(e)};
   if(s.type==='mic'){nb.appendChild(mkItem(sel('','Device','Input device|Which microphone or audio interface. “Windows default” follows the default recording device in Windows settings.',()=>[['','Windows default']].concat(devs.map(x=>[x.id,x.label])).concat(s.dev&&!devs.find(x=>x.id===s.dev)?[[s.dev,s.devLabel||'Saved device']]:[]),
-    {get:()=>s.dev,set:async v=>{s.dev=v;const dv=devs.find(x=>x.id===v);s.devLabel=dv?dv.label:'';save();if(RT[s.id]&&RT[s.id].live){closeSource(s.id);await openSource(s);rebuildRouting()}}})));note(`${s.nch} channel${s.nch>1?'s':''} detected`)}
-  else if(s.type==='system')note(IS_ELECTRON?'Everything playing on this PC. Don’t wire it to Speakers (echo).':MOBILE?'Phones don’t let apps capture other apps’ sound — use the microphone instead.':'Your browser will ask which tab or screen to share — tick “share audio”.');
+    {get:()=>s.dev,set:async v=>{s.dev=v;const dv=devs.find(x=>x.id===v);s.devLabel=dv?dv.label:'';save();if(RT[s.id]&&RT[s.id].live){closeSource(s.id);await openSource(s);rebuildRouting()}}})));
+    nb.appendChild(mkItem(tog('','Cancel speaker echo','Cancel speaker echo|Asks the '+(MOBILE?'phone':'computer')+' to remove what the speaker is playing (songs, piano) from this microphone, so its channel shows mostly your voice. On some phones this switches to “call” audio, which can sound quieter or lower quality.',{get:()=>!!s.aec,set:async v=>{s.aec=v;save();if(RT[s.id]&&RT[s.id].live){closeSource(s.id);await openSource(s);rebuildRouting()}}})));note(`${s.nch} channel${s.nch>1?'s':''} detected`)}
+  else if(s.type==='spk'){note(MOBILE?'Everything this app plays through the phone speaker — songs you open here, the piano keys and the reference tone — measured exactly, separate from the microphone. Phones don’t let web apps hear other apps (Spotify, YouTube), so play the song here.':'Everything this app plays through the speakers — songs, files, piano keys and the reference tone — measured exactly as it leaves.');
+    const b=document.createElement('button');b.className='mini';b.textContent='🎵 Play a song…';b.dataset.tip='Play a song|Choose a song or backing track on this device. It plays through the speaker and shows in this source’s channel colour; a player bar appears above the chart.';b.onclick=chooseSong;nb.appendChild(b);if(RT.spk&&RT.spk.fname)note('Loaded: '+RT.spk.fname)}
+  else if(s.type==='system')note(IS_ELECTRON?'Everything playing on this PC. Don’t wire it to Speakers (echo).':MOBILE?'Phones don’t let web apps capture other apps’ sound — use the 🔊 Phone speaker source and play the song in this app.':'Your browser will ask which tab or screen to share — tick “share audio”.');
   else if(s.type==='file'){const b=document.createElement('button');b.className='mini';b.textContent='📂 Open file…';b.onclick=()=>openFileFor(s);b.dataset.tip='Open file|Choose an audio or video file. A player bar appears above the chart.';nb.appendChild(b)}
   else if(s.type==='demo'||s.type==='demov')note(s.type==='demo'?'Synthetic piano notes across the keyboard.':'A synthetic singer with vibrato and changing vowels.');
   else if(s.type==='piano'){nb.appendChild(mkItem(num('pianoVol','Volume','Piano volume|Loudness of the on-screen piano keys and the cursor’s play button. Up to 400%; a limiter stops it distorting.',{min:0,max:4,step:0.01,fmt:v=>Math.round(v*100)+'%',parse:s=>parseFloat(s)/100,w:80})));
@@ -1182,13 +1240,13 @@ function srcNode(s){const rt=RT[s.id]||{},d=document.createElement('div');d.clas
 function chNode(c){const ch=S.ch[c],d=document.createElement('div');d.className='node ch'+(ch.on?'':' off');d.style.setProperty('--c',ch.line);d.dataset.drop=c;
   const dot=document.createElement('span');dot.className='pdot in top'+(S.routes.some(r=>r.d===c)?' on':'');dot.dataset.in=c;dot.style.setProperty('--c',ch.line);dot.dataset.tip=`Channel ${CHL[c]} input|Drop a wire here. Several sources can feed one channel (they are mixed).`;d.appendChild(dot);
   const h=document.createElement('div');h.className='nh';h.insertAdjacentHTML('beforeend',`<span style="width:10px;height:10px;border-radius:50%;background:${ch.line};flex:0 0 auto"></span><b>${ch.on?'Channel ':''}${CHL[c]}</b><small>${chLabel(c)}</small>`);
-  if(ch.on){const v=document.createElement('button');v.className='mini'+(c===S.vch?' on':'');v.textContent='🎤';v.dataset.tip='Voice channel|Use this channel for the singing tools (pitch, tuner, vowels…).';v.onclick=()=>{setS('vch',c);buildRibbon()};h.appendChild(v)}
+  if(ch.on){const v=document.createElement('button');v.className='mini'+(c===S.vch?' on':'');v.textContent='🎤';v.dataset.tip='Voice channel|Use this channel for the singing tools (pitch line, note readout, tuning, vowels…).';v.onclick=()=>{setS('vch',c);buildRibbon()};h.appendChild(v)}
   h.appendChild(mkItem(tog(`ch.${c}.on`,'',`Channel ${CHL[c]} on/off|When off, this channel isn’t analysed and its settings are hidden.`)));d.appendChild(h);
   if(!ch.on)return d;
   const nb=document.createElement('div');nb.className='nb';
   nb.appendChild(mkItem(num(`ch.${c}.gain`,'Gain','Gain|Boosts or cuts this channel before analysis (does not change what you hear).',{min:-24,max:48,step:0.5,unit:'dB',w:90})));
   const r1=document.createElement('div');r1.className='row2';r1.appendChild(mkItem(sel(`ch.${c}.preset`,'Colours','Colour gradient|Waterfall colours for this channel from quiet to loud. Choose a preset or click the boxes to make your own.',PRESET_OPTS)));
-  const gb=document.createElement('div');gb.className='gradbar';gb.id='gb'+c;gb.style.background=`linear-gradient(90deg,${getStops(c).join(',')})`;gb.style.width='56px';r1.appendChild(gb);nb.appendChild(r1);
+  const gb=document.createElement('div');gb.className='gradbar gb'+c;gb.style.background=gradCss(c);gb.style.width='56px';r1.appendChild(gb);nb.appendChild(r1);
   const r2=document.createElement('div');r2.className='row2';r2.appendChild(mkItem({t:'stops',ch:c,label:'Custom',tip:'Custom colours|quiet · medium · loud · loudest. Keep the quiet end black so channels mix cleanly.'}));r2.appendChild(mkItem(col(`ch.${c}.line`,'Line','Line colour|Colour of this channel’s spectrum line, pitch trail and wires.',{rebuild:true})));nb.appendChild(r2);
   const r3=document.createElement('div');r3.className='row2';for(const[k,l,tp]of[['spec','Spectrum','Show this channel’s line on the spectrum chart.'],['wf','Waterfall','Show this channel in the waterfall.'],['trail','Pitch','Track the pitch of this channel and draw it on the waterfall (one voice or melody at a time).'],['vis','Visible','Show this channel at all (same as clicking its chip).']])r3.appendChild(mkItem(tog(`ch.${c}.${k}`,l,l+'|'+tp)));nb.appendChild(r3);
   d.appendChild(nb);return d}
@@ -1210,15 +1268,15 @@ function wireDragStart(e){const port=e.target.closest('.port'),ind=e.target.clos
   const up=ev=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);tmp.remove();document.querySelectorAll('.pdot.hot').forEach(x=>x.classList.remove('hot'));const t=document.elementFromPoint(ev.clientX,ev.clientY);
     if(port){const tg=t&&t.closest('[data-drop]');if(tg)addRoute(port.dataset.s,+port.dataset.p,tg.dataset.drop==='out'?'out':+tg.dataset.drop)}else{const tg=t&&t.closest('.port');if(tg)addRoute(tg.dataset.s,+tg.dataset.p,ind.dataset.in==='out'?'out':+ind.dataset.in)}};
   window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up)}
-function addRoute(s,p,d){if(S.routes.some(r=>r.s===s&&r.p===p&&r.d===d))return;const src=srcById(s);
+function addRoute(s,p,d){if(S.routes.some(r=>r.s===s&&r.p===p&&r.d===d))return;const src=srcById(s);if(d==='out'&&src&&src.type==='spk'){showMsg('The speaker output is what the speakers already play — it can’t be wired back into Speakers.',4500);return}
   if(d==='out'&&src&&(src.type==='mic'||src.type==='system'))showMsg(`Careful: ${src.type==='mic'?'a microphone':'Windows sound'} wired to Speakers can cause ${src.type==='mic'?'feedback howl':'an echo'}. Use headphones or remove that wire.`,6000);
   if(d!=='out')S.ch[d].on=true;S.routes.push({s,p,d});selWire=null;routesChanged()}
 function removeRoute(i){S.routes.splice(i,1);selWire=null;routesChanged()}
 function freeChannel(){for(let c=0;c<CHN;c++)if(!S.routes.some(r=>r.d===c)&&!S.ch[c].on)return c;for(let c=0;c<CHN;c++)if(!S.routes.some(r=>r.d===c))return c;return null}
-function addSource(type){const id=type+Date.now().toString(36),s={id,type,dev:'',devLabel:'',nch:type==='demo'||type==='demov'?1:2};S.srcs.splice(S.srcs.findIndex(x=>x.type==='piano'),0,s);
+function addSource(type){if(type==='spk'&&srcById('spk'))return;if(type==='spk'&&ac&&spkBus){RT.spk=Object.assign(RT.spk||{},{out:spkBus,live:true,nch:2,nodes:[]});if(!RT.spk.split)makeSplit('spk')}const id=type==='spk'?'spk':type+Date.now().toString(36),s={id,type,dev:'',devLabel:'',nch:type==='demo'||type==='demov'?1:2};S.srcs.splice(S.srcs.findIndex(x=>x.type==='piano'),0,s);
   const fc=freeChannel();if(fc!==null){S.routes.push({s:id,p:-1,d:fc});S.ch[fc].on=true}if(['file','demo','demov'].includes(type))S.routes.push({s:id,p:-1,d:'out'});
   if(type==='file')openFileFor(s);routesChanged()}
-function removeSource(id){closeSource(id);const rt=RT[id];if(rt&&rt.el){rt.el.pause();rt.el.remove()}delete RT[id];S.srcs=S.srcs.filter(s=>s.id!==id);S.routes=S.routes.filter(r=>r.s!==id);renderPlayers();routesChanged()}
+function removeSource(id){closeSource(id);const rt=RT[id];if(id!=='spk'){if(rt&&rt.el){rt.el.pause();rt.el.remove()}delete RT[id]}S.srcs=S.srcs.filter(s=>s.id!==id);S.routes=S.routes.filter(r=>r.s!==id);renderPlayers();routesChanged()}
 function splitSource(s){const prev=S.routes.filter(r=>r.s===s.id&&r.d!=='out').map(r=>r.d);S.routes=S.routes.filter(r=>!(r.s===s.id&&r.d!=='out'));const used=new Set();
   for(let p=0;p<s.nch;p++){let c=null;if(p<prev.length)c=prev[p];if(c===null){for(let k=0;k<CHN;k++)if(!used.has(k)&&!S.routes.some(r=>r.d===k)&&!prev.includes(k)){c=k;break}}if(c===null)break;used.add(c);S.ch[c].on=true;S.routes.push({s:s.id,p,d:c})}routesChanged()}
 function graphStatus(){for(const s of S.srcs){const e=$('st_'+s.id),rt=RT[s.id]||{};if(e)e.className='st'+(rt.live?' live':rt.err?' err':'')}if($('gcontent'))drawWires()}
@@ -1249,7 +1307,7 @@ async function applySetup(set,name){const was=V.running,oldRate=S.rate;stopDrone
   S=normalize(set);S.presetName=name||'';save();buildTables();invalidateLevels();
   if(ac&&S.rate!==oldRate){V.running=false;await rebuildCtx()}V.lo=(RANGES[S.range]||RANGES.piano)[1];V.hi=(RANGES[S.range]||RANGES.piano)[2];if(V.hi>200)V.hi=ac?f2m(sr/2*0.995):132;if(S.range==='custom'){V.lo=20.5;V.hi=108.5;S.range='piano'}
   viewChanged();$('selRange').value=S.range;for(let c=0;c<CHN;c++)if(chIn[c])chIn[c].gain.value=dbToGain(S.ch[c].gain);setPianoMix();resetStats();
-  $('vpanel').classList.toggle('show',!!S.panel);buildStage();buildRibbon();renderPresetSelect();
+  buildStage();buildRibbon();renderPresetSelect();refreshTop();
   if(was)await startAll();else rebuildRouting();renderChips();renderPlayers()}
 
 /* ================= tooltips, messages, guide ================= */
@@ -1262,16 +1320,17 @@ document.addEventListener('pointerout',e=>{if(e.pointerType!=='touch'&&tipFor&&!
 document.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;if(tipEl.style.display==='block')setTimeout(hideTip,2600);else{clearTimeout(tipT);tipFor=null}});document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')hideTip()});
 let msgT=null;function showMsg(h,ms){const m=$('msg');m.innerHTML=h;m.classList.remove('hide');clearTimeout(msgT);if(ms)msgT=setTimeout(hideMsg,ms)}
 function hideMsg(){$('msg').classList.add('hide')}
-function showGuide(){$('modalBox').innerHTML=`<button class="close" id="gClose">Close</button><h2>Quick guide</h2>
-<h3>1 · Start listening</h3><p>Press <b>▶ Start</b>. By default channel <b>A</b> is your microphone (orange/yellow) and channel <b>B</b> is whatever Windows is playing (blue).</p>
-<h3>2 · Routing (Sources tab)</h3><ul><li>Sources are in the top row; Speakers and the analysis channels are in the row below. Wires flow down. Zoom with the − / + / Fit buttons or Ctrl + wheel.</li><li>Drag from a <b>●</b> port to a channel to connect it. Stereo inputs have <b>L</b> and <b>R</b> ports — wire them to different channels, or press <b>⑂ Split</b>, to see each side in its own colour.</li><li>Each channel’s colours, gain and options are on its card; a channel that is off collapses.</li><li>Click a wire and press ✕ (or Delete) to remove it.</li></ul>
-<h3>3 · Karaoke</h3><ul><li>Wear headphones so the microphone hears only you.</li><li>Play the backing track on the PC — it appears in blue; your voice in orange, with your pitch drawn as a line down the waterfall.</li><li>Waterfall ▸ Channels ▸ Stacked gives each source its own strip.</li></ul>
-<h3>4 · Panels</h3><ul><li>The chart, frequency scale, piano and waterfall can be reordered: drag the <b>⠿</b> handle at the top of a panel, or use Home ▸ Layout.</li><li>Drag the bars between panels to resize them. One panel “fills” the remaining space.</li><li>Waterfall ▸ Orientation rotates the whole display 90°: low notes at the bottom, panels side by side, and the waterfall scrolling left or right.</li><li>Display ▸ Frequency scale changes how frequencies are spread (logarithmic, bass compression, Mel, ERB, Bark or linear); the piano keys follow it.</li><li>Click the chart or waterfall to place the blue cursor; drag it to move, and press its 🎹 button to hear that exact pitch. Click the piano keys to play them (hold Shift for the sustain pedal).</li></ul>
-<h3>5 · Resolution</h3><p><b>Adaptive</b> gives every pixel its own FFT length. <b>Custom curve</b> lets you draw window length against frequency (Analysis ▸ ✎ Edit curve) with linear, spline or Bézier shapes. The cursor label shows the FFT size used at that point.</p>
-<h3>6 · Singing tools (Voice tab and panel)</h3><p>Tuner, pitch history, in-tune %, tendency, steadiness, vibrato, clarity (HNR), ring (SPR), overtone ladder, vowel map, scale guides, reference tone, replay and save, and your range.</p>
-<h3>7 · Presets</h3><p>Home ▸ Setup presets saves the <b>whole</b> setup — routing, colours, layout, analysis and voice settings. ${HOST?'Presets are plain-text JSON files in <b>Documents\\Piano Spectrometer\\Presets</b>; your current settings autosave to <b>settings.json</b> in the same folder.':'Presets are stored in this browser; use Export to save a file.'} Files are forward compatible: missing settings use defaults and unknown ones are kept.</p>`;
-  $('modal').classList.add('show');$('gClose').onclick=()=>$('modal').classList.remove('show')}
-$('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('show')};
+function closeGuide(){$('modal').classList.remove('show');dropLayer('guide')}
+function showGuide(){const M=MOBILE;$('modalBox').innerHTML=`<div class="mhead"><h2>Quick guide</h2><button class="xbtn" id="gClose">✕ Close</button></div>
+<h3>1 · Start listening</h3><p>Press <b>▶ Start</b>. Channel <b>A</b> is your microphone (yellow line, fire colours). ${M?'Channel <b>B</b> is the <b>phone speaker output</b> (blue): everything this app plays — songs, the piano and the reference tone.':'Channel <b>B</b> is whatever '+(IS_ELECTRON?'Windows':'the shared tab')+' is playing (blue).'}</p>
+<h3>2 · Menus</h3><ul><li><b>Inputs</b> — sources and routing. <b>View</b> — zoom, the blue cursor, panels and direction. <b>Colours</b> — brightness, colour blending and channel colours. <b>Singing</b> — the note readout, pitch line, tuning, scales, overtones and practice. <b>Setup &amp; help</b> — FFT resolution, presets and help.</li><li>Every menu has a <b>✕</b> close button${M?'; the phone’s <b>Back</b> button and swiping the menu bar down also close it':'; Esc also closes it'}.</li></ul>
+<h3>3 · Karaoke</h3><ul>${M?'<li>Open <b>Inputs</b> and press <b>🎵 Play a song…</b> on the 🔊 Phone speaker card. The song plays through the speaker and shows in blue, separate from your voice.</li><li>Phones don’t let web apps listen to other apps (Spotify, YouTube), so play the backing track here.</li><li>Headphones keep the song out of the microphone. On speaker, try <b>Cancel speaker echo</b> on the microphone card.</li>':'<li>Wear headphones so the microphone hears only you.</li><li>Play the backing track — it appears in blue; your voice in yellow/orange, with your pitch drawn as a line along the waterfall.</li>'}<li>Colours ▸ Waterfall colour blending ▸ Overlap changes how the two mix (for example <b>Voice on top</b> or <b>Screen</b>); View ▸ Channels ▸ Stacked gives each its own strip.</li></ul>
+<h3>4 · The pitch line and note readout</h3><p>Your pitch is drawn along the waterfall. At its newest end a <b>note readout</b> shows the note and how many cents sharp or flat you are. The <b>♪</b> button turns it on and off; tap the readout itself to choose what it shows (frequency, tuning meter, vibrato, clarity, vowel and more).</p>
+<h3>5 · Panels and the cursor</h3><ul><li>Drag the <b>⠿</b> handle on a panel to move it, and the bars between panels to resize them (or View ▸ Panels).</li><li>View ▸ Waterfall direction rotates the whole display 90°.</li><li>Tap the chart or waterfall to place the blue cursor; drag it to move, and press 🎹 to hear that pitch. View ▸ Blue cursor line ▸ Info label ▸ <b>Line only</b> removes its label.</li><li>Tap the piano keys to play them${M?'':' (hold Shift for the sustain pedal)'}.</li></ul>
+<h3>6 · Resolution</h3><p><b>Adaptive</b> gives every pixel its own FFT length. <b>Custom curve</b> lets you draw window length against frequency (Setup &amp; help ▸ ✎ Edit curve).</p>
+<h3>7 · Presets</h3><p>Setup &amp; help ▸ Saved setups stores the <b>whole</b> setup — routing, colours, layout, analysis and singing settings. ${HOST?'Presets are plain-text JSON files in <b>Documents\\Piano Spectrometer\\Presets</b>.':'Presets are stored in this browser; use Export to save a file.'} Files are forward compatible.</p>`;
+  $('modal').classList.add('show');pushLayer('guide',closeGuide);$('gClose').onclick=closeGuide}
+$('modal').onclick=e=>{if(e.target.id==='modal')closeGuide()};
 
 /* ================= gestures ================= */
 const pts=new Map();let gst=null,lastTap=0,kbDown=null,cursorNote=null;
@@ -1284,10 +1343,11 @@ function beginG(t){const p=[...pts.values()];if(!t)return;updPhi();
   if(p.length===1){const lx=fpos(t,p[0].x,p[0].y);if(V.cursor!==null&&Math.abs(lx-X(V.cursor))<9*dpr)gst={type:'cursor',t};else gst={type:'pan',x0:p[0].x,y0:p[0].y,a:PLo,b:PHi,moved:false,t}}
   else if(p.length>=2){const vert=VERT(),mid=fpos(t,(p[0].x+p[1].x)/2,(p[0].y+p[1].y)/2),d=Math.max(20,vert?Math.abs(p[0].y-p[1].y):Math.abs(p[0].x-p[1].x));gst={type:'pinch',d0:d,fr:mid/W,anc:PLo+mid/W*(PHi-PLo),span:PHi-PLo,t}}}
 stage.addEventListener('pointerdown',e=>{if(!isView(e.target))return;
+  if(e.target===cv.wf&&nrHitAt(e.clientX,e.clientY)){e.preventDefault();openGroup('sing','nr');return}
   if(hitBtn(e.target,e.clientX,e.clientY)){e.preventDefault();playCursor();const up=()=>{stopCursorNote();window.removeEventListener('pointerup',up)};window.addEventListener('pointerup',up);return}
   stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});beginG(e.target)});
 stage.addEventListener('pointermove',e=>{
-  if(!pts.has(e.pointerId)){if(isView(e.target)){if(hitBtn(e.target,e.clientX,e.clientY)){stage.style.cursor='pointer';return}const near=V.cursor!==null&&Math.abs(fpos(e.target,e.clientX,e.clientY)-X(V.cursor))<9*dpr;stage.style.cursor=near?(VERT()?'ns-resize':'ew-resize'):'crosshair'}else if(e.target===cv.keys)stage.style.cursor='pointer';return}
+  if(!pts.has(e.pointerId)){if(isView(e.target)){if(hitBtn(e.target,e.clientX,e.clientY)||(e.target===cv.wf&&nrHitAt(e.clientX,e.clientY))){stage.style.cursor='pointer';return}const near=V.cursor!==null&&Math.abs(fpos(e.target,e.clientX,e.clientY)-X(V.cursor))<9*dpr;stage.style.cursor=near?(VERT()?'ns-resize':'ew-resize'):'crosshair'}else if(e.target===cv.keys)stage.style.cursor='pointer';return}
   if(!gst)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const p=[...pts.values()],vert=VERT();
   if(gst.type==='cursor'&&p.length===1)V.cursor=mAtX(fpos(gst.t,p[0].x,p[0].y));
   else if(gst.type==='pan'&&p.length===1){const dx=p[0].x-gst.x0,dy=p[0].y-gst.y0;if(Math.abs(dx)>5||Math.abs(dy)>5)gst.moved=true;if(gst.moved){const d=(vert?dy:-dx)*dpr/W*(gst.b-gst.a);setViewPhi(gst.a+d,gst.b+d)}}
@@ -1305,14 +1365,14 @@ const kbUp=e=>{const m0=kbMap.get(e.pointerId);if(m0!==undefined){releaseKey(m0)
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b)b.blur()});
 document.addEventListener('keydown',e=>{if(e.key==='Shift'&&!e.repeat){setPedal(true);return}const tg=e.target.tagName;if(tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA')return;
   if(e.code==='Space'){e.preventDefault();togglePause()}else if(e.key==='+'||e.key==='=')zoom(0.7);else if(e.key==='-')zoom(1/0.7);else if(e.key==='0'){V.cursor=null;setRange('piano')}
-  else if(e.key==='Escape'){V.cursor=null;$('modal').classList.remove('show');$('curveDlg').classList.remove('show');selWire=null;if($('gcontent'))drawWires()}
-  else if((e.key==='Delete'||e.key==='Backspace')&&selWire!==null&&S.tab==='sources'){removeRoute(selWire)}
+  else if(e.key==='Escape'){if(!closeTop())V.cursor=null;selWire=null;if($('gcontent'))drawWires()}
+  else if((e.key==='Delete'||e.key==='Backspace')&&selWire!==null&&S.tab==='inputs'){removeRoute(selWire)}
   else if(e.key==='ArrowLeft'||e.key==='ArrowRight')panBy(e.key==='ArrowLeft'?-0.1:0.1);else if(e.key==='ArrowUp'||e.key==='ArrowDown'){if(VERT())panBy(e.key==='ArrowDown'?-0.1:0.1)}});
 document.addEventListener('keyup',e=>{if(e.key==='Shift')setPedal(false)});
 window.addEventListener('blur',()=>setPedal(false));
 $('bStart').onclick=()=>V.running?stopAll():startAll();$('bPause').onclick=togglePause;
 let orT=null;if(MOBILE)window.addEventListener('resize',()=>{clearTimeout(orT);orT=setTimeout(buildStage,250)});
-$('bSet').onclick=()=>{S.ribbon=!S.ribbon;save();buildRibbon()};$('bVoice').onclick=()=>{setS('panel',!S.panel);$('bVoice').classList.toggle('on',!!S.panel)};
+$('bSet').onclick=()=>{S.ribbon=!S.ribbon;save();buildRibbon()};$('bNote').onclick=()=>{S.nr.on=!S.nr.on;save();refreshTop();if(S.ribbon&&S.tab==='sing')buildRibbon();if(S.nr.on&&!V.running)showMsg('Note readout on — it appears at the newest end of the pitch line once you press ▶ Start and sing. Tap it to choose what it shows.',4500)};
 $('bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'})}catch(e){}};
 let wakeLock=null;async function wake(on){try{if(on&&'wakeLock'in navigator&&!wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null})}else if(!on&&wakeLock){await wakeLock.release();wakeLock=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&V.running)wake(true)});
@@ -1326,11 +1386,10 @@ function frame(t){updPhi();const dt=Math.min(0.25,(t-lastT)/1000);lastT=t;const 
     if(!V.paused&&pendBlocks>0&&!(MOBILE&&cpu>16&&(fcount&1))){const nb=pendBlocks;pendBlocks=0;runPitch();updateLevels(false);computeDisplay();added=pushRows(nb);
       for(let c=0;c<CHN;c++){if(!chLive(c))continue;const mx=colMax[c],h=hold[c],a=avg[c];if(S.holdOn){const dec=S.holdRate>0?S.holdRate*dt:0;for(let x=0;x<W;x++)h[x]=Math.max(mx[x],h[x]-dec)}
         if(S.avgOn){const k=Math.exp(-dt/S.avgSec);for(let x=0;x<W;x++)a[x]=a[x]<-299?mx[x]:k*a[x]+(1-k)*mx[x]}}
-      if(S.panel||S.harm)voiceSpectrum();if(S.formants&&(fcount%(MOBILE?3:2)===1))formants()}
+      if(S.nr.on&&(S.nr.ring||S.nr.bright||S.nr.ovt))voiceSpectrum();if(S.formants&&(fcount%(MOBILE?3:2)===1))formants()}
     updateWaterfall(added)}
   drawSpectrum();drawFreq();drawKeys();drawWaterfall();
-  if(t-statT>120){statT=t;updateStats();if(S.panel)drawVoice();const ct=$('cpuTxt');if(ct)ct.textContent=`Load: ${cpu.toFixed(1)} ms per frame`;if($('curveDlg').classList.contains('show'))drawCurveDlg();if(graphDirty&&S.tab==='sources'&&S.ribbon){graphDirty=false;buildRibbon()}}
-  else if(S.panel&&(fcount&1))drawVoice();
+  if(t-statT>120){statT=t;updateStats();const ct=$('cpuTxt');if(ct)ct.textContent=`Load: ${cpu.toFixed(1)} ms per frame`;if($('curveDlg').classList.contains('show'))drawCurveDlg();if(graphDirty&&S.tab==='inputs'&&S.ribbon){graphDirty=false;buildRibbon()}}
   for(let c=0;c<CHN;c++){const e=$('lv'+c);if(e)e.style.width=clamp((chRms[c]+60)/60*100,0,100)+'%';chRms[c]-=0.5}
   }catch(err){console.error(err)}
   cpu=cpu*0.9+(performance.now()-t0)*0.1;fcount++;requestAnimationFrame(frame)}
@@ -1338,14 +1397,13 @@ function frame(t){updPhi();const dt=Math.min(0.25,(t-lastT)/1000);lastT=t;const 
 /* ================= init ================= */
 S=await loadInitial();buildTables();buildCurveLUT();
 V.lo=(RANGES[S.range]||RANGES.piano)[1];V.hi=(RANGES[S.range]||RANGES.piano)[2];if(V.hi>200)V.hi=132;if(S.range==='custom'){V.lo=20.5;V.hi=108.5;S.range='piano'}
-$('selRange').value=S.range;$('vpanel').classList.toggle('show',!!S.panel);
+$('selRange').value=S.range;
 buildStage();buildRibbon();renderChips();await refreshPresetList();
 if(navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices)listDevices();
-showMsg(`<b>Press ▶ Start to begin.</b><br>${S.ch.map((c,i)=>c.on?`<span style="color:${c.line}">${CHL[i]}</span>: ${chLabel(i)}`:'').filter(Boolean).join(' · ')}<br><span style="color:#8b88a3;font-size:12px">Rest the mouse on any control for help · click the piano keys to play · Help ▸ Quick guide</span>`);
+showMsg(`<b>Press ▶ Start to begin.</b><br>${S.ch.map((c,i)=>c.on?`<span style="color:${c.line}">${CHL[i]}</span>: ${chLabel(i)}`:'').filter(Boolean).join(' · ')}<br><span style="color:#8b88a3;font-size:12px">${MOBILE?'Long-press any control for help · tap the piano keys to play · ⚙ ▸ Setup & help ▸ Quick guide':'Rest the mouse on any control for help · click the piano keys to play · Setup & help ▸ Quick guide'}</span>`);
 if(location.protocol==='https:'){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
-if(MOBILE)$('bVoice').classList.toggle('on',!!S.panel);
 requestAnimationFrame(frame);
-window.__ps={keyAt,get W(){return W},X,mAtX,get S(){return S},V,RT,VS,get ac(){return ac},startAll,setS,lastP,applySetup,serialize,openCurve,PN,openFileFor,srcById,loadPreset};
+window.__ps={nrHits,chRms,get cvwf(){return cv.wf},get dpr(){return dpr},keyAt,get W(){return W},X,mAtX,get S(){return S},V,RT,VS,get ac(){return ac},startAll,setS,lastP,applySetup,serialize,openCurve,PN,openFileFor,srcById,loadPreset};
 })();
 </script>
 </body>
